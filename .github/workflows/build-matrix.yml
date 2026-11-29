@@ -97,6 +97,11 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
+    env:
+      # Windows runner 的 Python 默认 cp1252，脚本里的中文输出会 UnicodeEncodeError
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: 'utf-8'
+
     # 两个实例用同一套算法（run 的 created_at），故输出值一致；publish 取其中一个即可
     outputs:
       tag: ${{ steps.info.outputs.tag }}

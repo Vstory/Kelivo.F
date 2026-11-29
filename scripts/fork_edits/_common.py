@@ -11,6 +11,11 @@ import re
 import sys
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):
+    # Windows runner 的 Python 默认 cp1252，打印中文进度会 UnicodeEncodeError
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 # (相对仓库根的路径, 期望原文, 替换文本, 期望命中次数；-1 表示至少命中一次)
 Edit = tuple[str, str, str, int]
 
