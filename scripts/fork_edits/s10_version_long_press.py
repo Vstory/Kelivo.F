@@ -37,9 +37,7 @@ _TAP_HANDLER_OLD = """\
 
 """
 
-_ROW_COMMENT_OLD = "              // Version (tap 7x to unlock easter egg) — logic unchanged\n"
-_ROW_COMMENT_NEW = "              // Version (long-press to unlock easter egg)\n"
-
+# 上游 2026-11 已删掉版本行上方的注释，不再需要改写它
 _ROW_BINDING_OLD = "                onTap: _onVersionTap,\n"
 _ROW_BINDING_NEW = "                onLongPress: _showEasterEgg,\n"
 
@@ -153,7 +151,6 @@ def build_edits():
     return [
         (ABOUT_PAGE, _STATE_FIELDS_OLD, "", 1),
         (ABOUT_PAGE, _TAP_HANDLER_OLD, "", 1),
-        (ABOUT_PAGE, _ROW_COMMENT_OLD, _ROW_COMMENT_NEW, 1),
         (ABOUT_PAGE, _ROW_BINDING_OLD, _ROW_BINDING_NEW, 1),
         (ABOUT_PAGE, _TACTILE_FIELDS_OLD, _TACTILE_FIELDS_NEW, 1),
         (ABOUT_PAGE, _TACTILE_GESTURE_OLD, _TACTILE_GESTURE_NEW, 1),
