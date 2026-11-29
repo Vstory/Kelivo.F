@@ -156,6 +156,7 @@ jobs:
       # 只改工作区，不入库：身份落进仓库会让每次 rebase 上游都撞冲突。
       # Windows 侧改的是窗口标题 / 互斥体 / exe 属性，Android 侧改包名与显示名
       - name: Apply fork identity
+        shell: bash
         run: ${{ matrix.py }} scripts/ci-fork-identity.py --app-id "$EXPECT_PACKAGE" --label "$FORK_LABEL"
 
       - name: Set up JDK
@@ -231,6 +232,7 @@ jobs:
       # 不回退 debug 签名 —— 「构建成功、签名不对」要等覆盖安装时才暴露
       - name: Prepare signing
         if: matrix.platform == 'android'
+        shell: bash
         env:
           KEY_BASE64: ${{ secrets.KEY_BASE64 }}
           STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
@@ -259,6 +261,7 @@ jobs:
 
       - name: Build Android
         if: matrix.platform == 'android'
+        shell: bash
         run: |
           set -euo pipefail
           flutter pub get
@@ -274,6 +277,7 @@ jobs:
       # 断言产物真的可用：全是静默失败模式（包照样装，只是身份或签名不对）
       - name: Verify APK
         if: matrix.platform == 'android'
+        shell: bash
         run: |
           set -euo pipefail
           APK="dist/${ARTIFACT_NAME}"
@@ -426,7 +430,8 @@ jobs:
   # 汇总发布：一个 tag 一页，两个平台的产物都挂上去
   publish:
     needs: build
-    if: ${{ inputs.publish_release }}
+    # 任一平台失败，build 整体就是 failure —— 缺一个平台的包不发预发布
+    if: ${{ inputs.publish_release && needs.build.result == 'success' }}
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
