@@ -37,10 +37,8 @@ on:
         type: boolean
         default: true
 
-# 手动构建不互相取消：中途取消会留下传了一半的 release 页
-concurrency:
-  group: build-matrix-${{ github.ref }}
-  cancel-in-progress: false
+# 并发不设在 workflow 级：那会在 run 启动前就排队（cancel-in-progress: false），
+# 新的触发根本等不到"顶掉"的机会。抢占放在 build job 上，publish 不受影响。
 
 permissions:
   contents: write   # 发布 Release 需要写权限
