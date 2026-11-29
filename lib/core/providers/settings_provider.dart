@@ -4,6 +4,7 @@ import '../services/media/modelscope_models.dart';
 import '../models/image_upload_quality.dart';
 export '../models/image_upload_quality.dart';
 import '../models/attachment_retention.dart';
+import '../models/text_attachment_limit.dart';
 import '../models/native_compaction.dart';
 import '../../l10n/app_language.dart';
 import '../models/compression_config.dart';
@@ -71,6 +72,8 @@ import '../models/translation_language.dart';
 import '../services/app_exit_flush.dart';
 import '../services/linux_window_service.dart';
 import '../services/provider_balance_refresh.dart';
+import '../services/usage/usage_recorder.dart';
+import '../utils/model_cost.dart';
 import '../../desktop/desktop_startup_service.dart';
 
 // Desktop: topic list position
@@ -228,6 +231,8 @@ class SettingsProvider extends ChangeNotifier {
   static const String _displayShowTokenStatsKey = 'display_show_token_stats_v1';
   static const String _displayShowTotalTokensKey =
       'display_show_total_tokens_v1';
+  static const String _usageCurrencyKey = 'usage_display_currency_v1';
+  static const String _usageCnyPerUsdKey = 'usage_cny_per_usd_v1';
   static const String _displayShowUserNameTimestampKey =
       'display_show_user_name_timestamp_v1';
   static const String _displayShowUserNameKey = 'display_show_user_name_v1';
@@ -293,7 +298,7 @@ class SettingsProvider extends ChangeNotifier {
       'display_haptics_on_card_tap_v1';
   static const String _displayKeepScreenOnDuringGenerationKey =
       'display_keep_screen_on_during_generation_v1';
-  static const String _displayShowAppUpdatesKey = 'display_show_app_updates_v1';
+  static const String _autoCheckAppUpdatesKey = 'display_show_app_updates_v1';
   static const String _displayKeepSidebarOpenOnAssistantTapKey =
       'display_keep_sidebar_open_on_assistant_tap_v1';
   static const String _displayKeepSidebarOpenOnTopicTapKey =
@@ -312,6 +317,8 @@ class SettingsProvider extends ChangeNotifier {
       'display_long_paste_as_file_v1';
   static const String _displayLongPasteAsFileThresholdKey =
       'display_long_paste_as_file_threshold_v1';
+  static const String _textAttachmentLimitMiBKey =
+      'display_text_attachment_limit_mib_v1';
   static const String _desktopSendShortcutKey = 'desktop_send_shortcut_v1';
   static const String _displayDesktopFullWidthChatKey =
       'display_desktop_full_width_chat_v1';
@@ -1121,6 +1128,14 @@ class SettingsProvider extends ChangeNotifier {
         prefs.getBool(_displayShowModelNameTimestampKey) ?? true;
     _showTokenStats = prefs.getBool(_displayShowTokenStatsKey) ?? true;
     _showTotalTokens = prefs.getBool(_displayShowTotalTokensKey) ?? false;
+    final usageCurrency = prefs.getString(_usageCurrencyKey);
+    _usageCurrency = UsageCurrency(
+      display: UsageCurrency.supported.contains(usageCurrency)
+          ? usageCurrency!
+          : 'USD',
+      cnyPerUsd: prefs.getDouble(_usageCnyPerUsdKey),
+    );
+    UsageRecorder.instance.currency = _usageCurrency;
     _showUserNameTimestamp =
         prefs.getBool(_displayShowUserNameTimestampKey) ?? true;
     // new split settings: default to the legacy combined setting value for backward compat
@@ -1191,7 +1206,7 @@ class SettingsProvider extends ChangeNotifier {
     _keepScreenOnDuringGeneration =
         prefs.getBool(_displayKeepScreenOnDuringGenerationKey) ?? false;
     ScreenWakelock.setEnabled(_keepScreenOnDuringGeneration);
-    _showAppUpdates = prefs.getBool(_displayShowAppUpdatesKey) ?? true;
+    _autoCheckAppUpdates = prefs.getBool(_autoCheckAppUpdatesKey) ?? true;
     _keepSidebarOpenOnAssistantTap =
         prefs.getBool(_displayKeepSidebarOpenOnAssistantTapKey) ?? false;
     _mobileSidebarLayout = SidebarLayout.fromPreferences(
@@ -1256,6 +1271,11 @@ class SettingsProvider extends ChangeNotifier {
       _enterToSendOnMobile = enterToSendPref;
     }
     _longPasteAsFile = prefs.getBool(_displayLongPasteAsFileKey) ?? true;
+    final limitMiB = prefs.get(_textAttachmentLimitMiBKey);
+    _textAttachmentLimitMiB =
+        limitMiB is int && TextAttachmentLimit.isValidMiB(limitMiB)
+        ? limitMiB
+        : TextAttachmentLimit.defaultMiB;
     _longPasteAsFileThreshold =
         (prefs.getInt(_displayLongPasteAsFileThresholdKey) ??
                 defaultLongPasteAsFileThreshold)
@@ -1356,6 +1376,11 @@ class SettingsProvider extends ChangeNotifier {
     _linuxHideTitleBar =
         LinuxWindowService.isSupported &&
         (localPreferences.getBool(LinuxWindowService.hideTitleBarKey) ?? false);
+    _desktopShowWindowPinButton =
+        localPreferences.getBool(
+          BusinessKeyRegistry.desktopShowWindowPinButtonKey,
+        ) ??
+        false;
 
     _desktopAutostartHidden = await DesktopStartupService.readHidden();
 
@@ -5394,6 +5419,22 @@ Requirements:
     await _preferences.setBool(_displayShowTotalTokensKey, v);
   }
 
+  // Statistics: the currency costs are shown in, and its exchange rate.
+  UsageCurrency _usageCurrency = const UsageCurrency();
+  UsageCurrency get usageCurrency => _usageCurrency;
+  Future<void> setUsageCurrency(UsageCurrency value) async {
+    _usageCurrency = value;
+    UsageRecorder.instance.currency = value;
+    notifyListeners();
+    await _preferences.setString(_usageCurrencyKey, value.display);
+    final rate = value.cnyPerUsd;
+    if (rate == null) {
+      await _preferences.remove(_usageCnyPerUsdKey);
+    } else {
+      await _preferences.setDouble(_usageCnyPerUsdKey, rate);
+    }
+  }
+
   // Display: show thinking-process cards in chat (default on)
   bool _showThinkingCards = true;
   bool get showThinkingCards => _showThinkingCards;
@@ -5691,6 +5732,20 @@ Requirements:
     notifyListeners();
     final prefs = _preferences;
     await prefs.setInt(_displayLongPasteAsFileThresholdKey, next);
+  }
+
+  int _textAttachmentLimitMiB = TextAttachmentLimit.defaultMiB;
+  int get textAttachmentLimitMiB => _textAttachmentLimitMiB;
+  int get textAttachmentLimitBytes =>
+      _textAttachmentLimitMiB * TextAttachmentLimit.bytesPerMiB;
+  Future<void> setTextAttachmentLimitMiB(int value) async {
+    if (!TextAttachmentLimit.isValidMiB(value) ||
+        value == _textAttachmentLimitMiB) {
+      return;
+    }
+    _textAttachmentLimitMiB = value;
+    notifyListeners();
+    await _preferences.setInt(_textAttachmentLimitMiBKey, value);
   }
 
   // Desktop: send shortcut (Enter or Ctrl/Cmd+Enter)
@@ -6165,6 +6220,19 @@ Requirements:
     await prefs.setBool(_displayDesktopAutoSwitchTopicsKey, v);
   }
 
+  bool _desktopShowWindowPinButton = false;
+  bool get desktopShowWindowPinButton => _desktopShowWindowPinButton;
+  Future<void> setDesktopShowWindowPinButton(bool value) async {
+    if (_desktopShowWindowPinButton == value) return;
+    _desktopShowWindowPinButton = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(
+      BusinessKeyRegistry.desktopShowWindowPinButtonKey,
+      value,
+    );
+  }
+
   bool _linuxHideTitleBar = false;
   bool get linuxHideTitleBar => _linuxHideTitleBar;
   Future<void> setLinuxHideTitleBar(bool value) async {
@@ -6348,15 +6416,15 @@ Requirements:
     await prefs.setBool(_displayHapticsOnCardTapKey, v);
   }
 
-  // Display: show app updates notification
-  bool _showAppUpdates = true;
-  bool get showAppUpdates => _showAppUpdates;
-  Future<void> setShowAppUpdates(bool v) async {
-    if (_showAppUpdates == v) return;
-    _showAppUpdates = v;
+  // Check for a software update once at startup.
+  bool _autoCheckAppUpdates = true;
+  bool get autoCheckAppUpdates => _autoCheckAppUpdates;
+  Future<void> setAutoCheckAppUpdates(bool v) async {
+    if (_autoCheckAppUpdates == v) return;
+    _autoCheckAppUpdates = v;
     notifyListeners();
     final prefs = _preferences;
-    await prefs.setBool(_displayShowAppUpdatesKey, v);
+    await prefs.setBool(_autoCheckAppUpdatesKey, v);
   }
 
   // Sidebar layout and entry preferences.
@@ -6810,6 +6878,7 @@ Requirements:
     copy._showUserTimestamp = _showUserTimestamp;
     copy._showModelName = _showModelName;
     copy._showModelTimestamp = _showModelTimestamp;
+    copy._usageCurrency = _usageCurrency;
     copy._showThinkingCards = _showThinkingCards;
     copy._showToolCards = _showToolCards;
     copy._inlineChatImages = _inlineChatImages;
@@ -6840,7 +6909,7 @@ Requirements:
     copy._hapticsIosSwitch = _hapticsIosSwitch;
     copy._hapticsOnListItemTap = _hapticsOnListItemTap;
     copy._hapticsOnCardTap = _hapticsOnCardTap;
-    copy._showAppUpdates = _showAppUpdates;
+    copy._autoCheckAppUpdates = _autoCheckAppUpdates;
     copy._keepSidebarOpenOnAssistantTap = _keepSidebarOpenOnAssistantTap;
     copy._mobileSidebarLayout = _mobileSidebarLayout;
     copy._mobileSidebarEntries = _mobileSidebarEntries;
@@ -6865,6 +6934,7 @@ Requirements:
     copy._newChatAfterDelete = _newChatAfterDelete;
     copy._longPasteAsFile = _longPasteAsFile;
     copy._longPasteAsFileThreshold = _longPasteAsFileThreshold;
+    copy._textAttachmentLimitMiB = _textAttachmentLimitMiB;
     copy._mobileBackground = _mobileBackground;
     copy._desktopSendShortcut = _desktopSendShortcut;
     copy._desktopMessageNavButtonsMode = _desktopMessageNavButtonsMode;
@@ -6886,6 +6956,7 @@ Requirements:
     copy._collapseLongUserMessageChars = _collapseLongUserMessageChars;
     copy._desktopAutoSwitchTopics = _desktopAutoSwitchTopics;
     copy._linuxHideTitleBar = _linuxHideTitleBar;
+    copy._desktopShowWindowPinButton = _desktopShowWindowPinButton;
     copy._desktopAutostartEnabled = _desktopAutostartEnabled;
     copy._desktopAutostartSupported = _desktopAutostartSupported;
     copy._desktopAutostartHidden = _desktopAutostartHidden;
@@ -7139,6 +7210,7 @@ class ProviderConfig {
   final DateTime? oauthModelsSyncedAt;
   final String? oauthModelsClientVersion;
   bool get isOAuth => oauthProvider != null;
+  ProviderKind get kind => classify(id, explicitType: providerType);
   bool get isFal => id == 'fal' || usesOfficialFalQueue;
 
   // Shared configurations receive a new provider ID when imported.
@@ -7161,6 +7233,11 @@ class ProviderConfig {
   final String? chatPath; // openai only
   final bool? useResponseApi; // openai only
   final bool promptCacheKeyEnabled; // openai only
+  // Statistics: what this provider bills against the model's list price, and
+  // what one unit of its credit cost, in the currency it was paid in.
+  final double priceRate;
+  final double? topUpRate;
+  final String? topUpCurrency;
   final bool? vertexAI; // google only
   final String? location; // google vertex ai only
   final String? projectId; // google vertex ai only
@@ -7295,6 +7372,9 @@ class ProviderConfig {
     this.chatPath,
     this.useResponseApi,
     this.promptCacheKeyEnabled = false,
+    this.priceRate = 1,
+    this.topUpRate,
+    this.topUpCurrency,
     this.vertexAI,
     this.location,
     this.projectId,
@@ -7358,6 +7438,9 @@ class ProviderConfig {
     String? chatPath,
     bool? useResponseApi,
     bool? promptCacheKeyEnabled,
+    double? priceRate,
+    Object? topUpRate = _sentinel,
+    Object? topUpCurrency = _sentinel,
     bool? vertexAI,
     String? location,
     String? projectId,
@@ -7410,6 +7493,13 @@ class ProviderConfig {
     chatPath: chatPath ?? this.chatPath,
     useResponseApi: useResponseApi ?? this.useResponseApi,
     promptCacheKeyEnabled: promptCacheKeyEnabled ?? this.promptCacheKeyEnabled,
+    priceRate: priceRate ?? this.priceRate,
+    topUpRate: identical(topUpRate, _sentinel)
+        ? this.topUpRate
+        : topUpRate as double?,
+    topUpCurrency: identical(topUpCurrency, _sentinel)
+        ? this.topUpCurrency
+        : topUpCurrency as String?,
     vertexAI: vertexAI ?? this.vertexAI,
     location: location ?? this.location,
     projectId: projectId ?? this.projectId,
@@ -7474,6 +7564,9 @@ class ProviderConfig {
     'chatPath': chatPath,
     'useResponseApi': useResponseApi,
     'promptCacheKeyEnabled': promptCacheKeyEnabled,
+    if (priceRate != 1) 'priceRate': priceRate,
+    if (topUpRate != null) 'topUpRate': topUpRate,
+    if (topUpCurrency != null) 'topUpCurrency': topUpCurrency,
     'vertexAI': vertexAI,
     'location': location,
     'projectId': projectId,
@@ -7541,6 +7634,9 @@ class ProviderConfig {
     chatPath: json['chatPath'] as String?,
     useResponseApi: json['useResponseApi'] as bool?,
     promptCacheKeyEnabled: json['promptCacheKeyEnabled'] as bool? ?? false,
+    priceRate: (json['priceRate'] as num?)?.toDouble() ?? 1,
+    topUpRate: (json['topUpRate'] as num?)?.toDouble(),
+    topUpCurrency: json['topUpCurrency'] as String?,
     vertexAI: json['vertexAI'] as bool?,
     location: json['location'] as String?,
     projectId: json['projectId'] as String?,

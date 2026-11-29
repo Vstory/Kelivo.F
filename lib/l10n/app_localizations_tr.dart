@@ -420,13 +420,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statsPageRangeAllTime => 'Tüm Zamanlar';
 
   @override
-  String get statsPageRangeLast30Days => 'Son 30 Gün';
-
-  @override
-  String get statsPageRangePreviousMonth => 'Geçen Ay';
-
-  @override
-  String get statsPageRangePreviousQuarter => 'Geçen Çeyrek';
+  String get statsPageRangeLast30Days => '30 Gün';
 
   @override
   String get statsPageRangeCustom => 'Özel';
@@ -441,77 +435,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statsPageHeatmapMore => 'Çok';
 
   @override
-  String get statsPageSummaryTitle => 'Genel Bakış';
-
-  @override
-  String get statsPageTotalConversations => 'Toplam Sohbet';
-
-  @override
-  String get statsPageTotalMessages => 'Toplam Mesaj';
-
-  @override
-  String get statsPageInputTokens => 'Giriş Tokenları';
-
-  @override
-  String get statsPageOutputTokens => 'Çıkış Tokenları';
-
-  @override
-  String get statsPageCachedTokens => 'Önbellek Tokenları';
-
-  @override
-  String get statsPageLaunchCount => 'Uygulama Başlatmaları';
-
-  @override
-  String statsPageCost(String currency) {
-    return 'Maliyet ($currency)';
-  }
-
-  @override
-  String statsPageModelsWithoutPricing(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count model fiyatlandırmasız',
-      one: '$count model fiyatlandırmasız',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get statsPageUsageTrendTitle => 'Kullanım Eğilimi';
-
-  @override
-  String get statsPageModelUsageTitle => 'Model Kullanımı';
-
-  @override
-  String get statsPageAssistantUsageTitle => 'Asistan Kullanımı';
-
-  @override
-  String get statsPageTopicVolumeTitle => 'Konu Hacmi';
-
-  @override
   String get statsPageModelColumn => 'Model';
 
   @override
   String get statsPageAssistantColumn => 'Asistan';
 
   @override
-  String get statsPageTopicColumn => 'Konu';
-
-  @override
-  String get statsPageMessagesColumn => 'Mesajlar';
-
-  @override
-  String get statsPageTopicsColumn => 'Konular';
-
-  @override
-  String get statsPageEmptyTitle => 'Henüz istatistik yok';
-
-  @override
-  String get statsPageShowAllTooltip => 'Tümünü göster';
-
-  @override
-  String get statsPageClose => 'Kapat';
+  String get statsPageEmptyTitle => 'Kayıtlı kullanım yok';
 
   @override
   String get statsPageUnknownProvider => 'Bilinmeyen Sağlayıcı';
@@ -3364,51 +3294,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sideDrawerDateFullPattern => 'd MMM yyyy';
 
   @override
-  String get sideDrawerSearchHint => 'Mevcut asistanda ara';
-
-  @override
   String get sideDrawerSearchAssistantsHint => 'Asistan ara';
-
-  @override
-  String get sideDrawerTopicSearchModeLabel => 'Konu modu';
-
-  @override
-  String get sideDrawerGlobalSearchModeLabel => 'Genel mod';
-
-  @override
-  String get sideDrawerSearchModeSwipeToTopicHint =>
-      'Konu araması için arama çubuğunu kaydırın';
-
-  @override
-  String get sideDrawerSearchModeSwipeToGlobalHint =>
-      'Genel arama için arama çubuğunu kaydırın';
-
-  @override
-  String get sideDrawerGlobalSearchHint => 'Tüm oturumlarda ara';
-
-  @override
-  String get sideDrawerGlobalSearchEmptyHint => 'Başlıklarda ve mesajlarda ara';
-
-  @override
-  String get sideDrawerGlobalSearchNoResults => 'Eşleşen oturum yok';
-
-  @override
-  String sideDrawerGlobalSearchResultCount(int count) {
-    return '$count sonuç';
-  }
-
-  @override
-  String sideDrawerUpdateTitle(String version) {
-    return 'Yeni sürüm: $version';
-  }
-
-  @override
-  String sideDrawerUpdateTitleWithBuild(String version, int build) {
-    return 'Yeni sürüm: $version ($build)';
-  }
-
-  @override
-  String get sideDrawerLinkCopied => 'Bağlantı kopyalandı';
 
   @override
   String get sideDrawerPinnedLabel => 'Sabitlenenler';
@@ -4563,6 +4449,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get providerDetailPageModelsTab => 'Modeller';
+
+  @override
+  String get providerDetailPageMore => 'Daha fazla';
 
   @override
   String get providerDetailPageCustomRequestTitle => 'Özel İstek';
@@ -5873,9 +5762,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kenar çubuğu kapanırken asistan listesini daraltma';
 
   @override
-  String get displaySettingsPageShowUpdatesTitle => 'Güncellemeleri Göster';
-
-  @override
   String get displaySettingsPageShowUpdatesSubtitle =>
       'Uygulama güncelleme bildirimlerini göster';
 
@@ -5977,6 +5863,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get displaySettingsPageLongPasteAsFileThresholdUnit => 'karakter';
 
   @override
+  String get textAttachmentReadLimitTitle => 'Metin eki okuma sınırı (MiB)';
+
+  @override
+  String get textAttachmentReadLimitHint =>
+      'Pozitif bir tam sayı girin. Daha büyük dosyalarda yalnızca başlangıç kısmı gönderilir.';
+
+  @override
   String get displaySettingsPageSendShortcutTitle => 'Gönderme Kısayolu';
 
   @override
@@ -6043,6 +5936,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get linuxHideTitleBarTitle => 'Sistem başlık çubuğunu gizle';
+
+  @override
+  String get desktopShowWindowPinButton => 'Pencere sabitleme düğmesini göster';
+
+  @override
+  String get desktopShowWindowPinButtonDescription =>
+      'Sabitleme, düğmeyi gizleseniz bile siz sabitlemeyi kaldırana veya Kelivo\'dan çıkana kadar sürer.';
+
+  @override
+  String get desktopPinWindow => 'Pencereyi üstte tut';
+
+  @override
+  String get desktopUnpinWindow => 'Pencere sabitlemesini kaldır';
+
+  @override
+  String get desktopWindowPinError =>
+      'Pencerenin her zaman üstte olma durumu değiştirilemedi.';
 
   @override
   String get linuxHideTitleBarDescription =>
@@ -17271,6 +17181,337 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themePaletteCustom => 'Özel';
 
   @override
+  String get statsPageClose => 'Kapat';
+
+  @override
+  String get statsPageRangeToday => 'Bugün';
+
+  @override
+  String get statsPageRangeLast7Days => '7 Gün';
+
+  @override
+  String get statsPageRangeThisMonth => 'Bu Ay';
+
+  @override
+  String get statsPageTabOverview => 'Genel Bakış';
+
+  @override
+  String get statsPageTabRequests => 'İstekler';
+
+  @override
+  String get statsPageHeatMessages => 'Mesajlar';
+
+  @override
+  String get statsPageMetricTokens => 'Token';
+
+  @override
+  String get statsPageMetricCost => 'Maliyet';
+
+  @override
+  String get statsPageMetricRequests => 'İstekler';
+
+  @override
+  String statsPageHeatmapSummary(int active, int streak) {
+    return 'Son bir yıl · $active aktif gün · en uzun seri $streak gün';
+  }
+
+  @override
+  String get statsPageCostTitle => 'Harcanan';
+
+  @override
+  String statsPageCostChange(String change) {
+    return 'Önceki döneme göre $change';
+  }
+
+  @override
+  String statsPageRequestCount(String count) {
+    return '$count istek';
+  }
+
+  @override
+  String statsPageRequestTimes(String count) {
+    return '$count×';
+  }
+
+  @override
+  String statsPageTokenCount(String count) {
+    return '$count token';
+  }
+
+  @override
+  String statsPageCacheHit(String rate) {
+    return 'Önbellek isabeti $rate';
+  }
+
+  @override
+  String get statsPageByProvider => 'Sağlayıcıya Göre';
+
+  @override
+  String get statsPageByModel => 'Modele Göre';
+
+  @override
+  String get statsPageByPurpose => 'Amaca Göre';
+
+  @override
+  String get statsPageByAssistant => 'Asistana Göre';
+
+  @override
+  String get statsPageDimensionProvider => 'Sağlayıcı';
+
+  @override
+  String get statsPageOther => 'Diğer';
+
+  @override
+  String get statsPageTrendTitle => 'Eğilim';
+
+  @override
+  String get statsPageCompositionTitle => 'Token Dağılımı';
+
+  @override
+  String get statsPageUncachedInput => 'Önbelleksiz giriş';
+
+  @override
+  String get statsPageCacheRead => 'Önbellek okuma';
+
+  @override
+  String get statsPageCacheWrite => 'Önbellek yazma';
+
+  @override
+  String get statsPageOutput => 'Çıkış';
+
+  @override
+  String get statsPageReasoning => 'Bunun içinde akıl yürütme';
+
+  @override
+  String get statsPageCacheHint =>
+      'Önbellek okumaları önbellek fiyatından ücretlendirilir; isabet oranı yükseldikçe aynı giriş daha ucuza gelir.';
+
+  @override
+  String get statsPagePurposeTitle => 'Amaç';
+
+  @override
+  String get statsPagePurposeHint =>
+      'Sohbet dışındaki istekler de burada sayılır';
+
+  @override
+  String get statsPagePurposeChat => 'Sohbet';
+
+  @override
+  String get statsPagePurposeToolRound => 'Araç turları';
+
+  @override
+  String get statsPagePurposeTitleGeneration => 'Başlıklar';
+
+  @override
+  String get statsPagePurposeSummary => 'Özetler';
+
+  @override
+  String get statsPagePurposeTranslate => 'Çeviri';
+
+  @override
+  String get statsPagePurposeOcr => 'OCR';
+
+  @override
+  String get statsPagePurposeSuggestion => 'Öneriler';
+
+  @override
+  String get statsPagePurposeMemory => 'Bellek';
+
+  @override
+  String get statsPagePurposeCompression => 'Bağlam sıkıştırma';
+
+  @override
+  String get statsPagePurposeScheduled => 'Zamanlanmış görevler';
+
+  @override
+  String get statsPagePurposeMedia => 'Oluşturma';
+
+  @override
+  String get statsPageModelTitle => 'Modeller';
+
+  @override
+  String get statsPageRequestsColumn => 'İstekler';
+
+  @override
+  String get statsPageInputColumn => 'Girdi';
+
+  @override
+  String get statsPageOutputColumn => 'Çıktı';
+
+  @override
+  String get statsPageCacheHitColumn => 'Önbellek isabeti';
+
+  @override
+  String get statsPageSpeedColumn => 'Hız';
+
+  @override
+  String get statsPageCostColumn => 'Maliyet';
+
+  @override
+  String get statsPageTimeColumn => 'Zaman';
+
+  @override
+  String get statsPageDurationColumn => 'Süre';
+
+  @override
+  String statsPageSpeedValue(String speed) {
+    return '$speed tok/s';
+  }
+
+  @override
+  String get statsPageEstimatedHint =>
+      '≈, sağlayıcının bildirmediği ve yerel olarak tahmin edilen kullanımı gösterir.';
+
+  @override
+  String get statsPageUnpriced => 'Fiyat yok';
+
+  @override
+  String get statsPageSetPrice => 'Fiyat belirle';
+
+  @override
+  String get statsPageShowMore => 'Daha fazla göster';
+
+  @override
+  String get statsPageShowLess => 'Daha az göster';
+
+  @override
+  String get statsPageConversationTitle => 'En Çok Maliyetli Sohbetler';
+
+  @override
+  String get statsPageModelUsageTitle => 'Model Kullanımı';
+
+  @override
+  String get statsPageAssistantUsageTitle => 'Asistan Kullanımı';
+
+  @override
+  String get statsPageTopicVolumeTitle => 'Konu Hacmi';
+
+  @override
+  String get statsPageTopicColumn => 'Konu';
+
+  @override
+  String get statsPageMessagesColumn => 'Mesajlar';
+
+  @override
+  String get statsPageTopicsColumn => 'Konular';
+
+  @override
+  String get statsPageShowAll => 'Tümünü göster';
+
+  @override
+  String get statsPageRankEmpty => 'Henüz bir şey yok';
+
+  @override
+  String get statsPageDeletedConversation => 'Silinmiş sohbet';
+
+  @override
+  String get statsPageDeletedAssistant => 'Silinmiş asistan';
+
+  @override
+  String get statsPageQuotaTitle => 'Abonelik Kotası';
+
+  @override
+  String get statsPageEmptyBody =>
+      'Kullanım bir sonraki mesajınızdan itibaren kaydedilir. Bir sohbeti silmek, onun zaten kullandığı miktarı silmez.';
+
+  @override
+  String statsPageUnpricedNotice(int count, String tokens) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modelin fiyatı yok',
+      one: '1 modelin fiyatı yok',
+    );
+    return '$_temp0; $tokens token maliyete dahil edilmedi.';
+  }
+
+  @override
+  String statsPageOtherCurrencyNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count istek',
+      one: '1 istek',
+    );
+    return '$_temp0 başka bir para biriminde fiyatlandırılmış ve dahil edilmemiştir. Dahil etmek için bir döviz kuru ayarlayın.';
+  }
+
+  @override
+  String get statsPageFootnote =>
+      'Maliyetler, fiyatlarınız, oranlarınız ve döviz kurunuz kullanılarak yerel olarak tahmin edilir. Sağlayıcınızın faturası esas alınır.';
+
+  @override
+  String get statsPageReprice => 'Güncel fiyatlarla yeniden hesapla';
+
+  @override
+  String get statsPageRepriceBody =>
+      'Seçilen tarih aralığındaki maliyetler, günümüz model fiyatları, sağlayıcı oranları ve döviz kuru ile yeniden hesaplanacak. Modeli artık fiyatı olmayan istekler maliyetlerini korur.';
+
+  @override
+  String get statsPageCurrencyTitle => 'Görüntüleme para birimi';
+
+  @override
+  String get statsPageCurrencyRateLabel => 'Döviz kuru';
+
+  @override
+  String get statsPageCurrencyRateHint =>
+      'Diğer para biriminde listelenen fiyatları dönüştürmek için kullanılır. Dönüştürülmeden bırakmak için boş bırakın.';
+
+  @override
+  String get statsPageRequestStopped => 'Durduruldu';
+
+  @override
+  String get statsPageRequestFailed => 'Başarısız';
+
+  @override
+  String get statsPageRequestBackfilled => 'Geçmiş';
+
+  @override
+  String providerPricingTitle(String name) {
+    return 'Fiyatlandırma · $name';
+  }
+
+  @override
+  String get providerPricingEntry => 'Fiyatlandırma';
+
+  @override
+  String get providerPricingRateLabel => 'Fiyat oranı';
+
+  @override
+  String get providerPricingRateSuffix => '× liste fiyatı';
+
+  @override
+  String get providerPricingRateHint =>
+      'Bu sağlayıcının modelin liste fiyatına göre faturalandırdığı oran. 1, liste fiyatı anlamına gelir.';
+
+  @override
+  String get providerPricingTopUpLabel => 'Kredi yükleme oranı';
+
+  @override
+  String get providerPricingTopUpSuffix => '= 1 kredi';
+
+  @override
+  String get providerPricingTopUpHint =>
+      'Bu sağlayıcının bir birim kredisinin size maliyeti. Liste para birimini kullanmak için boş bırakın.';
+
+  @override
+  String get providerPricingExampleTitle =>
+      'Milyon token başına \$1.00 liste fiyatlı bir modelin maliyeti';
+
+  @override
+  String get providerPricingExampleList => 'Liste fiyatı';
+
+  @override
+  String providerPricingExampleRate(String rate) {
+    return '× fiyat oranı $rate';
+  }
+
+  @override
+  String providerPricingExampleTopUp(String rate) {
+    return '× kredi yükleme oranı $rate';
+  }
+
+  @override
   String get compressionNativeImported => 'Sunucu tarafı sıkıştırma yüklendi';
 
   @override
@@ -19155,4 +19396,383 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get creationChatImageReady => 'Görsel oluşturuldu';
+
+  @override
+  String get conversationSearchHint => 'Konuları ve mesajları ara';
+
+  @override
+  String get conversationSearchCancel => 'İptal';
+
+  @override
+  String get conversationSearchScopeAll => 'Tüm asistanlar';
+
+  @override
+  String get conversationSearchRecentQueries => 'Son aramalar';
+
+  @override
+  String get conversationSearchClearRecent => 'Temizle';
+
+  @override
+  String get conversationSearchRecentTopics => 'Son konular';
+
+  @override
+  String get conversationSearchTopicsSection => 'Konular';
+
+  @override
+  String get conversationSearchMessagesSection => 'Mesajlar';
+
+  @override
+  String conversationSearchShowAllTopics(int count) {
+    return 'Tüm $count konuyu göster';
+  }
+
+  @override
+  String conversationSearchMoreMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşleşme daha',
+      one: '1 eşleşme daha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conversationSearchCollapse => 'Daralt';
+
+  @override
+  String conversationSearchHiddenMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşleşme daha gösterilmiyor',
+      one: '1 eşleşme daha gösterilmiyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conversationSearchRoleUser => 'Sen: ';
+
+  @override
+  String get conversationSearchRoleAssistant => 'Asistan: ';
+
+  @override
+  String get conversationSearchIndexingTitle => 'Mesaj geçmişin dizinleniyor';
+
+  @override
+  String get conversationSearchIndexingBody =>
+      'Bu yalnızca bir kez yapılır. Yazmaya devam edebilir veya ayrılabilirsin; şimdiye kadar dizinlenen mesajlar aşağıda görünür.';
+
+  @override
+  String conversationSearchNoResultsTitle(String query) {
+    return '“$query” için sonuç yok';
+  }
+
+  @override
+  String conversationSearchNoResultsInAssistant(String assistant) {
+    return '$assistant asistanının hiçbir konu başlığında veya mesajında bu ifade geçmiyor.';
+  }
+
+  @override
+  String get conversationSearchNoResultsAnywhere =>
+      'Hiçbir konu başlığında veya mesajda bu ifade geçmiyor.';
+
+  @override
+  String get conversationSearchSearchAll => 'Tüm asistanlarda ara';
+
+  @override
+  String conversationSearchTruncated(int count) {
+    return 'En son eşleşen $count mesaj gösteriliyor. Aramayı daraltmak için kelime ekle.';
+  }
+
+  @override
+  String conversationSearchSummary(int topics, String messages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      topics,
+      locale: localeName,
+      other: '$topics konu',
+      one: '1 konu',
+    );
+    return '$_temp0 · $messages mesaj';
+  }
+
+  @override
+  String get conversationSearchKeySelect => 'Seç';
+
+  @override
+  String get conversationSearchKeyOpen => 'Aç';
+
+  @override
+  String get conversationSearchKeyScope => 'Kapsamı değiştir';
+
+  @override
+  String get conversationSearchKeyClose => 'Kapat';
+
+  @override
+  String get appUpdateSection => 'Yazılım güncellemesi';
+
+  @override
+  String appUpdateAboutVersion(String version, String build, String system) {
+    return 'Sürüm $version ($build) · $system';
+  }
+
+  @override
+  String get appUpdateOther => 'Diğer';
+
+  @override
+  String get appUpdateCheck => 'Güncellemeleri kontrol et';
+
+  @override
+  String get appUpdateChecking => 'Kontrol ediliyor…';
+
+  @override
+  String appUpdateLastCheck(String time) {
+    return 'Son kontrol: $time';
+  }
+
+  @override
+  String get appUpdateLatest => 'Güncel';
+
+  @override
+  String get appUpdateCheckFailed => 'Güncelleme sunucusuna ulaşılamadı';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return '$version mevcut';
+  }
+
+  @override
+  String get appUpdateAuto => 'Güncellemeleri otomatik kontrol et';
+
+  @override
+  String get appUpdateAutoHint =>
+      'Başlangıçta bir kez kontrol et ve yeni sürümleri kenar çubuğunda göster';
+
+  @override
+  String appUpdateNew(String version) {
+    return 'Yeni sürüm $version';
+  }
+
+  @override
+  String appUpdateCurrent(String version) {
+    return 'Mevcut $version';
+  }
+
+  @override
+  String get appUpdateView => 'Görüntüle';
+
+  @override
+  String get appUpdateUpdate => 'Güncelle';
+
+  @override
+  String get appUpdateStoreHint => 'App Store\'dan güncelle';
+
+  @override
+  String get appUpdateReleaseHint => 'Sürüm sayfasından güncelle';
+
+  @override
+  String appUpdateDownloading(String version) {
+    return '$version indiriliyor';
+  }
+
+  @override
+  String get appUpdateProgress => 'İndiriliyor';
+
+  @override
+  String appUpdateRemaining(int seconds) {
+    return 'Yaklaşık $seconds sn kaldı';
+  }
+
+  @override
+  String get appUpdateReady => 'Güncelleme hazır';
+
+  @override
+  String appUpdateRestartHint(String version) {
+    return '$version sürümüne güncellemek için yeniden başlat';
+  }
+
+  @override
+  String appUpdateInstallHint(String version) {
+    return '$version sürümüne güncellemek için yükle';
+  }
+
+  @override
+  String get appUpdateRestart => 'Yeniden başlat';
+
+  @override
+  String get appUpdateInstall => 'Yükle';
+
+  @override
+  String appUpdateManualTitle(String version) {
+    return '$version indirildi';
+  }
+
+  @override
+  String get appUpdateManualHint => 'Manuel yükleme gerekli';
+
+  @override
+  String get appUpdateInterrupted => 'İndirme kesildi';
+
+  @override
+  String appUpdatePartial(String size) {
+    return '$size indirildi · Devam edilebilir';
+  }
+
+  @override
+  String get appUpdateResume => 'Devam et';
+
+  @override
+  String get appUpdateCancelDownload => 'İndirmeyi iptal et';
+
+  @override
+  String get appUpdateSkip => 'Bu sürümü atla';
+
+  @override
+  String get appUpdateLater => 'Daha sonra';
+
+  @override
+  String get appUpdateDownload => 'Güncellemeyi indir';
+
+  @override
+  String get appUpdateDownloadInstall => 'İndir ve yükle';
+
+  @override
+  String get appUpdateStore => 'App Store\'dan güncelle';
+
+  @override
+  String get appUpdateBackground => 'Arka planda devam et';
+
+  @override
+  String get appUpdateDownloaded => 'İndirildi';
+
+  @override
+  String get appUpdateRestartInstall => 'Yeniden başlat ve güncelle';
+
+  @override
+  String appUpdateInterruptedHint(String size) {
+    return 'İndirme durdu. İndirilen $size korunacak, böylece devam edebilirsiniz.';
+  }
+
+  @override
+  String get appUpdateResumeDownload => 'İndirmeye devam et';
+
+  @override
+  String get appUpdateReleaseLink => 'Sürüm sayfasından indir';
+
+  @override
+  String get appUpdateManual => 'Otomatik kurulum kullanılamıyor';
+
+  @override
+  String get appUpdateManualMac =>
+      'İndirilen disk imajını açın ve Kelivo\'yu Applications klasörüne sürükleyin.';
+
+  @override
+  String get appUpdateManualDesktop =>
+      'Bu güncellemeyi kurmayı tamamlamak için indirilen paketi açın.';
+
+  @override
+  String get appUpdateOpenPackage => 'Paketi aç';
+
+  @override
+  String appUpdateInstalling(String version) {
+    return '$version yükleniyor';
+  }
+
+  @override
+  String get appUpdateReopen => 'Kelivo otomatik olarak yeniden açılacak';
+
+  @override
+  String get appUpdateAndroidHint =>
+      'Sorulursa Paket yükleyiciyi seçin. Kelivo kurulum sırasında kapanacaktır. Kurulum tamamlandıktan sonra sohbetinize dönmek için Aç\'a dokunun.';
+
+  @override
+  String get appUpdatePermission =>
+      'Kelivo\'nun güncellemeleri yüklemesine izin verin';
+
+  @override
+  String get appUpdatePermissionHint =>
+      'Android, Kelivo\'nun kendi güncellemelerini yüklemesi için “Bilinmeyen uygulamaları yükle” iznini gerektirir.';
+
+  @override
+  String get appUpdatePermissionOpen => 'Ayarları aç';
+
+  @override
+  String get appUpdatePermissionLater => 'Şimdi değil';
+
+  @override
+  String appUpdateBusy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yanıt oluşturuluyor',
+      one: 'Bir yanıt oluşturuluyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appUpdateBusyHint =>
+      'Şimdi yeniden başlatmak yanıtları kesintiye uğratır. Kelivo, yanıtlar bitene kadar bekleyip ardından yeniden başlatıp güncelleyebilir.';
+
+  @override
+  String get appUpdateRestartNow => 'Yine de yeniden başlat';
+
+  @override
+  String get appUpdateWait => 'Yanıtlar bitince yeniden başlat';
+
+  @override
+  String get appUpdateWaiting => 'Yanıtların bitmesi bekleniyor';
+
+  @override
+  String appUpdateInstalled(String version) {
+    return '$version sürümüne güncellendi';
+  }
+
+  @override
+  String get appUpdateWhatsNew => 'Nelerin değiştiğini görün';
+
+  @override
+  String appUpdateNotes(String version) {
+    return 'Kelivo $version sürümündeki yenilikler';
+  }
+
+  @override
+  String get appUpdateAllNotes => 'Tam sürümü GitHub\'da görün';
+
+  @override
+  String get appUpdateDone => 'Anladım';
+
+  @override
+  String appUpdateDate(String date) {
+    return '$date tarihinde yayımlandı';
+  }
+
+  @override
+  String get appUpdateOpenFailed =>
+      'Yükleyici veya bağlantı açılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get appUpdateInvalidPackage => 'Geçersiz güncelleme paketi';
+
+  @override
+  String get appUpdateInvalidHint =>
+      'Bu paket bu güncelleme için kullanılamadı. Tekrar denemek için yeni bir kopya indirin.';
+
+  @override
+  String get appUpdateDownloadAgain => 'Yeniden indir';
+
+  @override
+  String get appUpdateManualLinux =>
+      'Klasörü açın ve yeni AppImage dosyasını Kelivo\'yu sakladığınız yazılabilir bir konuma taşıyın. Oradan başlatın.';
+
+  @override
+  String get appUpdateOpenFolder => 'Klasörü aç';
+
+  @override
+  String get appUpdateCannotRead => 'Disk görüntüsü açılamadı';
+
+  @override
+  String get appUpdateCannotReadHint =>
+      'İndirilen dosya hâlâ mevcut. Kurulumu yeniden deneyin veya yeni bir kopya indirin.';
 }

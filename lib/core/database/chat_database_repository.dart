@@ -2,6 +2,7 @@ import 'package:Kelivo/utils/utf16_safe_cut.dart';
 import '../models/carried_original.dart';
 import '../models/attachment_retention.dart';
 import 'compression_repository.dart';
+import 'message_search_index.dart';
 import 'conversation_session_copy.dart';
 import 'extension_entity_store.dart';
 import '../models/compression_config.dart';
@@ -55,6 +56,7 @@ import '../models/memory_entry.dart';
 import '../models/user_profile_field.dart';
 import 'app_database.dart';
 import 'media_repository.dart';
+import 'usage_ledger_repository.dart';
 import 'empty_database_recovery_guard.dart';
 import 'empty_database_permission.dart';
 import 'message_timeline_index.dart';
@@ -215,10 +217,25 @@ class ChatDatabaseRepository {
        _observer = observer ?? ChatDatabaseObserver.instance;
 
   final AppDatabase _db;
+  bool get _readOnly => _db is TimelineReadDatabase;
+  ChatDatabaseRepository? _navigationReader;
+
+  ChatDatabaseRepository get timelineReader {
+    final file = _databaseFile;
+    if (file == null) return this;
+    if (_closeFuture != null) throw StateError('database_closed');
+    return _navigationReader ??= ChatDatabaseRepository(
+      TimelineReadDatabase(file.path),
+      observer: _observer,
+    );
+  }
+
   late final MediaRepository mediaRepository = MediaRepository(_db);
+  late final UsageLedgerRepository usageLedger = UsageLedgerRepository(_db);
   late final compression = CompressionRepository(ExtensionEntityStore(_db));
   late final _timelineIndex = MessageTimelineIndex(_db);
   late final _contextIndex = ContextOperationIndex(_db);
+  late final messageSearch = MessageSearchIndex(_db);
   ({String id, String revision, List<ContextOperation> operations})?
   _contextOperationCache;
   final Zone _lifetimeZone = Zone.current;
@@ -245,10 +262,23 @@ class ChatDatabaseRepository {
 
   Future<T> _writeTransaction<T>(Future<T> Function() action) =>
       genUiStates.transaction(action);
+
+  // Drift starts SQLite transactions with BEGIN IMMEDIATE. Use a deferred
+  // snapshot for related SELECTs so a WAL writer can keep its lock. A
+  // savepoint also works inside a caller's existing transaction.
+  Future<T> _readSnapshot<T>(Future<T> Function() read) =>
+      _db.exclusively(() async {
+        await _db.customStatement('SAVEPOINT kelivo_read_snapshot');
+        try {
+          return await read();
+        } finally {
+          await _db.customStatement('RELEASE kelivo_read_snapshot');
+        }
+      });
+
   final File? _databaseFile;
   File? get databaseFile => _databaseFile;
   final ChatDatabaseObserver _observer;
-  bool _messageSearchFtsReady = false;
 
   static ChatDatabaseRepository open({
     File? file,
@@ -369,6 +399,9 @@ class ChatDatabaseRepository {
           database.execute(sql);
         }
         for (final sql in ContextOperationIndex.discardStatements) {
+          database.execute(sql);
+        }
+        for (final sql in MessageSearchIndex.discardStatements) {
           database.execute(sql);
         }
         // A newer index's WHERE clause may depend on a column we must drop.
@@ -926,6 +959,9 @@ class ChatDatabaseRepository {
         for (final sql in ContextOperationIndex.discardStatements) {
           database.execute(sql);
         }
+        for (final sql in MessageSearchIndex.discardStatements) {
+          database.execute(sql);
+        }
         database.execute(
           // Terminating an abandoned stream is a real state change; stamp
           // updated_at in the same statement so LWW/sync consumers see the
@@ -1326,6 +1362,47 @@ class ChatDatabaseRepository {
       'state_json',
       'search_text',
       'updated_at',
+    ],
+    'usage_event_rows': [
+      'id',
+      'timestamp',
+      'local_day',
+      'purpose',
+      'provider_id',
+      'model_id',
+      'assistant_id',
+      'conversation_id',
+      'message_id',
+      'input_tokens',
+      'output_tokens',
+      'cache_read_tokens',
+      'cache_write_tokens',
+      'reasoning_tokens',
+      'estimated',
+      'status',
+      'duration_ms',
+      'ttft_ms',
+      'cost_micros',
+      'currency',
+      'source',
+    ],
+    'usage_day_rows': [
+      'local_day',
+      'provider_id',
+      'model_id',
+      'purpose',
+      'assistant_id',
+      'currency',
+      'requests',
+      'estimated_requests',
+      'input_tokens',
+      'output_tokens',
+      'cache_read_tokens',
+      'cache_write_tokens',
+      'reasoning_tokens',
+      'cost_micros',
+      'speed_tokens',
+      'speed_ms',
     ],
   };
 
@@ -1751,7 +1828,11 @@ class ChatDatabaseRepository {
       } finally {
         composerDrafts.dispose();
         genUiStates.discardAfterCutover();
-        await _db.close();
+        try {
+          await _navigationReader?._db.close();
+        } finally {
+          await _db.close();
+        }
       }
     }
   });
@@ -2345,9 +2426,23 @@ class ChatDatabaseRepository {
 
   Future<int> getMessageCount(String conversationId) async {
     return _observer.measure(ChatDatabaseOperation.queryMessageCount, () async {
-      await _timelineIndex.ensureConversation(conversationId);
+      if ((await _timelineSource(conversationId)).isNotEmpty) {
+        final row = await _db
+            .customSelect(
+              'SELECT COUNT(*) AS n FROM message_rows WHERE conversation_id=?',
+              variables: [Variable<String>(conversationId)],
+            )
+            .getSingle();
+        return row.read<int>('n');
+      }
       return _indexedMessageCount(conversationId);
     }, resultCount: (count) => count);
+  }
+
+  Future<String> _timelineSource(String id) async {
+    if (_readOnly) return _timelineIndex.readSource(id);
+    await _timelineIndex.ensureConversation(id);
+    return '';
   }
 
   Future<int> _indexedMessageCount(String conversationId) async {
@@ -3541,16 +3636,18 @@ ORDER BY m.message_order DESC LIMIT 20
     String condition,
     List<Variable<Object>> values,
     bool descending,
-    int size,
-  ) {
+    int size, {
+    String source = '',
+  }) {
     final direction = descending ? 'DESC' : 'ASC';
     return _db
         .customSelect(
-          'SELECT g.group_id,g.anchor_order,g.version_count,'
+          '${source}SELECT g.group_id,g.anchor_order,g.version_count,t.group_count,'
           '${MessageTimelineIndex.selectedRevision('g')} AS revision_id '
           'FROM timeline_group_rows g '
+          'JOIN timeline_state t ON t.conversation_id=g.conversation_id '
           'LEFT JOIN timeline_selection_rows s ON s.conversation_id=g.conversation_id AND s.group_id=g.group_id '
-          'WHERE g.conversation_id = ? $condition '
+          'WHERE g.conversation_id = ?1 $condition '
           'ORDER BY g.anchor_order $direction,g.group_id $direction LIMIT ?',
           variables: [
             Variable<String>(conversationId),
@@ -3625,16 +3722,8 @@ ORDER BY m.message_order DESC LIMIT 20
     if (cursors.length > 1 || (fromStart && cursors.isNotEmpty)) {
       throw ArgumentError('Only one linear message cursor may be supplied.');
     }
-    await _timelineIndex.ensureConversation(conversationId);
-    return _db.transaction(() async {
-      final state = await _db
-          .customSelect(
-            'SELECT group_count FROM timeline_state WHERE conversation_id = ?',
-            variables: [Variable<String>(conversationId)],
-          )
-          .getSingleOrNull();
-      final total = state?.read<int>('group_count') ?? 0;
-      if (total == 0) return empty;
+    final source = await _timelineSource(conversationId);
+    Future<LinearMessageWindow> readWindow() async {
       Future<List<QueryRow>> readPage(
         String condition,
         List<Variable<Object>> values,
@@ -3646,11 +3735,15 @@ ORDER BY m.message_order DESC LIMIT 20
         values,
         descending,
         size,
+        source: source,
       );
       int index = 0;
+      final int total;
       List<QueryRow> rows;
       if (cursors.isEmpty) {
         rows = await readPage('', [], !fromStart, limit);
+        if (rows.isEmpty) return empty;
+        total = rows.first.read<int>('group_count');
         if (!fromStart) {
           rows = rows.reversed.toList();
           index = total - rows.length;
@@ -3658,9 +3751,10 @@ ORDER BY m.message_order DESC LIMIT 20
       } else {
         final cursor = await _db
             .customSelect(
-              'SELECT g.group_id,g.anchor_order FROM message_rows m '
+              '${source}SELECT g.group_id,g.anchor_order,t.group_count FROM message_rows m '
               'JOIN timeline_group_rows g ON g.conversation_id=m.conversation_id AND g.group_id=COALESCE(m.group_id,m.id) '
-              'WHERE m.conversation_id=? AND m.id=?',
+              'JOIN timeline_state t ON t.conversation_id=g.conversation_id '
+              'WHERE m.conversation_id=?1 AND m.id=?',
               variables: [
                 Variable<String>(conversationId),
                 Variable<String>(cursors.single),
@@ -3668,6 +3762,7 @@ ORDER BY m.message_order DESC LIMIT 20
             )
             .getSingleOrNull();
         if (cursor == null) return empty;
+        total = cursor.read<int>('group_count');
         final cursorValues = <Variable<Object>>[
           Variable<int>(cursor.read<int>('anchor_order')),
           Variable<String>(cursor.read<String>('group_id')),
@@ -3676,7 +3771,7 @@ ORDER BY m.message_order DESC LIMIT 20
         // never hydrates history or performs window-function ranking/sorting.
         final suffix = await _db
             .customSelect(
-              'SELECT COUNT(*) AS n FROM timeline_group_rows WHERE conversation_id=? '
+              '${source}SELECT COUNT(*) AS n FROM timeline_group_rows WHERE conversation_id=?1 '
               'AND (anchor_order,group_id)>(?,?)',
               variables: [Variable<String>(conversationId), ...cursorValues],
             )
@@ -3745,7 +3840,39 @@ ORDER BY m.message_order DESC LIMIT 20
         hasMoreBefore: index > 0,
         hasMoreAfter: index + slots.length < total,
       );
-    });
+    }
+
+    // The first page and its count come from one SELECT. A Drift transaction
+    // would acquire SQLite's write lock just to display an existing chat.
+    return cursors.isEmpty ? readWindow() : _readSnapshot(readWindow);
+  }
+
+  Future<(LinearMessageWindow, List<ChatMessage>)> loadTimelineMessages({
+    required String conversationId,
+    String? beforeRevisionId,
+    String? afterRevisionId,
+    String? aroundRevisionId,
+    required bool fromStart,
+    required int limit,
+  }) {
+    Future<(LinearMessageWindow, List<ChatMessage>)> read() async {
+      final window = await loadLinearMessageWindow(
+        conversationId: conversationId,
+        beforeRevisionId: beforeRevisionId,
+        afterRevisionId: afterRevisionId,
+        aroundRevisionId: aroundRevisionId,
+        fromStart: fromStart,
+        limit: limit,
+      );
+      final messages = await getMessagesByIds([
+        for (final slot in window.slots) slot.revisionId,
+      ]);
+      return (window, messages);
+    }
+
+    // A writer can delete a selected revision between the header and body
+    // queries. Hold the reader's WAL snapshot until both have been hydrated.
+    return _readOnly ? _readSnapshot(read) : read();
   }
 
   Future<List<ChatMessage>> getMessagesByIds(
@@ -3970,38 +4097,14 @@ ORDER BY m.message_order DESC LIMIT 20
         .toSet()
         .toList();
     if (cleanTokens.isEmpty || limit <= 0) return const [];
-    await _ensureMessageSearchFts();
+    final tokenJson = MessageSearchIndex.tokenBindings(
+      cleanTokens,
+      prefix: false,
+    );
+    if (tokenJson == null) return const [];
+    await messageSearch.catchUp();
     await _genUiSearch.ensure();
-    final useSubstringFallback = cleanTokens.any(_requiresCjkFallback);
     Future<List<ConversationSearchMatch>> read() => _db.transaction(() async {
-      String escapeLike(String value) => value
-          .replaceAll(r'\', r'\\')
-          .replaceAll('%', r'\%')
-          .replaceAll('_', r'\_');
-      final tokenJson = jsonEncode([
-        for (final token in cleanTokens)
-          {
-            'pattern': '%${escapeLike(token)}%',
-            'fts': '"${token.replaceAll('"', '""')}"',
-          },
-      ]);
-      // Two fixed SELECTs, independent of token count. One UNION per token hits
-      // SQLite's compound SELECT ceiling for an otherwise valid long query.
-      final hits = useSubstringFallback
-          ? '''
-      SELECT t.token_index, p.revision_id FROM tokens t CROSS JOIN message_part_rows p
-      WHERE p.kind='text' AND LOWER(p.payload) LIKE t.pattern ESCAPE '\\'
-      UNION
-      SELECT t.token_index, s.revision_id FROM tokens t CROSS JOIN gen_ui_surface_state_rows s
-      WHERE LOWER(s.search_text) LIKE t.pattern ESCAPE '\\'
-    '''
-          : '''
-      SELECT t.token_index, f.revision_id FROM tokens t CROSS JOIN message_search_fts f
-      WHERE f.payload MATCH t.fts
-      UNION
-      SELECT t.token_index, s.revision_id FROM tokens t CROSS JOIN gen_ui_surface_search f
-      JOIN gen_ui_surface_state_rows s ON s.rowid=f.rowid WHERE f.search_text MATCH t.fts
-    ''';
       final scopeArgs = <Variable>[];
       var scopeSql = '';
       if (conversationId != null && conversationId.isNotEmpty) {
@@ -4037,10 +4140,10 @@ ORDER BY m.message_order DESC LIMIT 20
         FROM message_rows m LEFT JOIN selections s
           ON s.conversation_id=m.conversation_id AND s.group_id=COALESCE(m.group_id,m.id)
         GROUP BY m.conversation_id, COALESCE(m.group_id,m.id)
-      ), tokens AS (
-        SELECT CAST(key AS INTEGER) AS token_index, json_extract(value,'\$.pattern') AS pattern,
-          json_extract(value,'\$.fts') AS fts FROM json_each(?)
-      ), token_hits AS ($hits)
+      ), ${MessageSearchIndex.tokensCte}, token_hits AS (
+        SELECT h.token_index, h.revision_id FROM (${MessageSearchIndex.hitsSql}) h
+        JOIN message_rows hm ON hm.id = h.revision_id WHERE hm.is_streaming = 0
+      )
       SELECT c.id AS conversation_id, c.title AS conversation_title, c.updated_at,
         m.id AS message_id, m.role AS message_role, m.group_id, m.version,
         (SELECT GROUP_CONCAT(payload, '') FROM (
@@ -4239,9 +4342,33 @@ ORDER BY m.message_order DESC LIMIT 20
       }
       return matches;
     });
-    return useSubstringFallback
-        ? read()
-        : _genUiSearch.retryOnFtsCorruption(read);
+    return _genUiSearch.retryOnFtsCorruption(read);
+  }
+
+  /// Newest visible messages containing every one of [tokens].
+  ///
+  /// Searches whatever is indexed so far; call [MessageSearchIndex.catchUp]
+  /// on [messageSearch] to finish indexing.
+  Future<List<MessageSearchHit>> searchMessages({
+    required List<String> tokens,
+    Set<String>? assistantIds,
+    Set<String> excludedConversationIds = const {},
+    int limit = 2000,
+  }) async {
+    await messageSearch.ensureInstalled();
+    await _genUiSearch.ensure();
+    return _observer.measure(
+      ChatDatabaseOperation.querySearch,
+      () => _genUiSearch.retryOnFtsCorruption(
+        () => messageSearch.search(
+          tokens: tokens,
+          assistantIds: assistantIds,
+          excludedConversationIds: excludedConversationIds,
+          limit: limit,
+        ),
+      ),
+      resultCount: (rows) => rows.length,
+    );
   }
 
   Future<Map<String, UiSearchText>> _searchTextForCandidates(
@@ -4263,184 +4390,6 @@ ORDER BY m.message_order DESC LIMIT 20
       }
     }
     return result;
-  }
-
-  Future<ChatStatsAggregate> queryStatsAggregate({
-    required DateTime? rangeStart,
-    required DateTime? rangeEndExclusive,
-    required DateTime heatmapStart,
-    required DateTime trendStart,
-    required DateTime trendEndExclusive,
-  }) async {
-    final start = rangeStart?.microsecondsSinceEpoch;
-    final end = rangeEndExclusive?.microsecondsSinceEpoch;
-    final rangeClause = <String>[
-      if (start != null) 'm.timestamp >= ?',
-      if (end != null) 'm.timestamp < ?',
-    ].join(' AND ');
-    final rangeWhere = rangeClause.isEmpty ? '' : 'AND $rangeClause';
-    final rangeVariables = <Variable>[
-      if (start != null) Variable<int>(start),
-      if (end != null) Variable<int>(end),
-    ];
-    final conversationRangeClause = <String>[
-      if (start != null) 'c.created_at >= ?',
-      if (end != null) 'c.created_at < ?',
-    ].join(' AND ');
-
-    final summary = await _db
-        .customSelect(
-          '''
-      SELECT
-        (SELECT COUNT(*) FROM conversation_rows c
-          ${conversationRangeClause.isEmpty ? '' : 'WHERE $conversationRangeClause'}) AS conversations,
-        COUNT(*) AS messages,
-        COALESCE(SUM(prompt_tokens), 0) AS input_tokens,
-        COALESCE(SUM(completion_tokens), 0) AS output_tokens,
-        COALESCE(SUM(cached_tokens), 0) AS cached_tokens
-      FROM message_rows m WHERE 1 = 1 $rangeWhere;
-    ''',
-          variables: [...rangeVariables, ...rangeVariables],
-        )
-        .getSingle();
-
-    final heatmapRows = await _db
-        .customSelect(
-          '''
-      SELECT strftime('%Y-%m-%d', m.timestamp / 1000000.0,
-          'unixepoch', 'localtime') AS day,
-        COUNT(*) AS message_count
-      FROM message_rows m
-      WHERE m.timestamp >= ?
-      GROUP BY day ORDER BY day;
-    ''',
-          variables: [Variable<int>(heatmapStart.microsecondsSinceEpoch)],
-        )
-        .get();
-
-    final trendRows = await _db
-        .customSelect(
-          '''
-      SELECT strftime('%Y-%m-%d', m.timestamp / 1000000.0,
-          'unixepoch', 'localtime') AS day,
-        COALESCE(NULLIF(TRIM(m.provider_id), ''), '_unknown') AS provider_id,
-        COUNT(*) AS activity_count,
-        COALESCE(SUM(m.prompt_tokens), 0) AS input_tokens,
-        COALESCE(SUM(m.completion_tokens), 0) AS output_tokens,
-        COALESCE(SUM(m.cached_tokens), 0) AS cached_tokens,
-        COALESCE(SUM(MAX(COALESCE(m.total_tokens, 0)
-          - COALESCE(m.prompt_tokens, 0)
-          - COALESCE(m.completion_tokens, 0), 0)), 0) AS uncategorized_tokens
-      FROM message_rows m
-      WHERE m.timestamp >= ? AND m.timestamp < ?
-        AND (NULLIF(TRIM(m.provider_id), '') IS NOT NULL
-          OR COALESCE(m.prompt_tokens, 0) != 0
-          OR COALESCE(m.completion_tokens, 0) != 0
-          OR COALESCE(m.cached_tokens, 0) != 0
-          OR COALESCE(m.total_tokens, 0) != 0)
-      GROUP BY day, provider_id ORDER BY day, provider_id;
-    ''',
-          variables: [
-            Variable<int>(trendStart.microsecondsSinceEpoch),
-            Variable<int>(trendEndExclusive.microsecondsSinceEpoch),
-          ],
-        )
-        .get();
-
-    final modelRows = await _db.customSelect('''
-      SELECT m.model_id AS id, NULLIF(TRIM(m.provider_id), '') AS provider_id,
-        CASE WHEN MIN(m.provider_id) = MAX(m.provider_id)
-          THEN MIN(m.provider_id) END AS original_provider_id,
-        COUNT(*) AS item_count,
-        COALESCE(SUM(m.prompt_tokens), 0) AS input_tokens,
-        COALESCE(SUM(m.completion_tokens), 0) AS output_tokens,
-        COALESCE(SUM(m.cached_tokens), 0) AS cached_tokens,
-        COALESCE(SUM(CAST(json_extract(m.extras_json, '\$."tokens.cacheWrite"')
-          AS INTEGER)), 0) AS cache_write_tokens
-      FROM message_rows m
-      WHERE NULLIF(TRIM(m.model_id), '') IS NOT NULL $rangeWhere
-      GROUP BY m.model_id, NULLIF(TRIM(m.provider_id), '')
-      ORDER BY item_count DESC, id, provider_id;
-    ''', variables: rangeVariables).get();
-    final topicRows = await _db.customSelect('''
-      SELECT c.id AS id, c.title AS label, COUNT(*) AS item_count
-      FROM message_rows m
-      JOIN conversation_rows c ON c.id = m.conversation_id
-      WHERE 1 = 1 $rangeWhere
-      GROUP BY c.id, c.title ORDER BY item_count DESC, c.id;
-    ''', variables: rangeVariables).get();
-    final conversationRange = <String>[
-      if (start != null) 'created_at >= ?',
-      if (end != null) 'created_at < ?',
-    ].join(' AND ');
-    final assistantRows = await _db.customSelect('''
-      SELECT COALESCE(NULLIF(TRIM(assistant_id), ''), '_default') AS id,
-        COUNT(*) AS item_count
-      FROM conversation_rows
-      ${conversationRange.isEmpty ? '' : 'WHERE $conversationRange'}
-      GROUP BY id ORDER BY item_count DESC, id;
-    ''', variables: rangeVariables).get();
-
-    return ChatStatsAggregate(
-      conversations: summary.read<int>('conversations'),
-      totals: ChatStatsTotals(
-        messages: summary.read<int>('messages'),
-        inputTokens: summary.read<int>('input_tokens'),
-        outputTokens: summary.read<int>('output_tokens'),
-        cachedTokens: summary.read<int>('cached_tokens'),
-      ),
-      heatmap: [
-        for (final row in heatmapRows)
-          ChatStatsDayCount(
-            day: DateTime.parse(row.read<String>('day')),
-            count: row.read<int>('message_count'),
-          ),
-      ],
-      trend: [
-        for (final row in trendRows)
-          ChatStatsTrendBucket(
-            day: DateTime.parse(row.read<String>('day')),
-            providerId: row.read<String>('provider_id'),
-            activityCount: row.read<int>('activity_count'),
-            inputTokens: row.read<int>('input_tokens'),
-            outputTokens: row.read<int>('output_tokens'),
-            cachedTokens: row.read<int>('cached_tokens'),
-            uncategorizedTokens: row.read<int>('uncategorized_tokens'),
-          ),
-      ],
-      models: [
-        for (final row in modelRows)
-          ChatStatsRank(
-            id: row.read<String>('id'),
-            label: row.read<String>('id'),
-            count: row.read<int>('item_count'),
-            providerId: row.readNullable<String>('provider_id'),
-            originalProviderId: row.readNullable<String>(
-              'original_provider_id',
-            ),
-            inputTokens: row.read<int>('input_tokens'),
-            outputTokens: row.read<int>('output_tokens'),
-            cachedTokens: row.read<int>('cached_tokens'),
-            cacheWriteTokens: row.read<int>('cache_write_tokens'),
-          ),
-      ],
-      assistants: [
-        for (final row in assistantRows)
-          ChatStatsRank(
-            id: row.read<String>('id'),
-            label: row.read<String>('id'),
-            count: row.read<int>('item_count'),
-          ),
-      ],
-      topics: [
-        for (final row in topicRows)
-          ChatStatsRank(
-            id: row.read<String>('id'),
-            label: row.read<String>('label'),
-            count: row.read<int>('item_count'),
-          ),
-      ],
-    );
   }
 
   Future<void> registerAsset({
@@ -4989,188 +4938,6 @@ ORDER BY m.message_order DESC LIMIT 20
     });
   }
 
-  bool _requiresCjkFallback(String token) {
-    return RegExp(
-      r'[\u3400-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]',
-    ).hasMatch(token);
-  }
-
-  Future<void> _ensureMessageSearchFts() async {
-    if (_messageSearchFtsReady) return;
-    final existing = await _db
-        .customSelect(
-          "SELECT sql FROM sqlite_master "
-          "WHERE type = 'table' AND name = 'message_search_fts';",
-        )
-        .getSingleOrNull();
-    final existingSql = existing?.readNullable<String>('sql') ?? '';
-    final externalContent =
-        existingSql.contains("content='message_part_rows'") &&
-        existingSql.contains("content_rowid='part_id'");
-    if (existing != null && !externalContent) {
-      await _db.transaction(() async {
-        await _db.customStatement(
-          'DROP TRIGGER IF EXISTS message_search_fts_insert;',
-        );
-        await _db.customStatement(
-          'DROP TRIGGER IF EXISTS message_search_fts_delete;',
-        );
-        await _db.customStatement(
-          'DROP TRIGGER IF EXISTS message_search_fts_update;',
-        );
-        await _db.customStatement(
-          'DROP TRIGGER IF EXISTS message_search_fts_finalize;',
-        );
-        await _db.customStatement(
-          'DROP TRIGGER IF EXISTS message_search_fts_unindex;',
-        );
-        await _db.customStatement(
-          'DROP TRIGGER IF EXISTS message_search_fts_message_delete;',
-        );
-        await _db.customStatement('DROP TABLE message_search_fts;');
-      });
-    }
-    final needsRebuild = existing == null || !externalContent;
-    await _db.customStatement('''
-      CREATE VIRTUAL TABLE IF NOT EXISTS message_search_fts USING fts5(
-        revision_id UNINDEXED,
-        conversation_id UNINDEXED,
-        payload,
-        content='message_part_rows',
-        content_rowid='part_id',
-        tokenize = 'unicode61 remove_diacritics 2'
-      );
-    ''');
-    // Index only finalized text parts. Positive EXISTS (not NOT EXISTS) so a
-    // deferred part insert that races ahead of its message_rows parent stays
-    // out of the index until a later finalize/rebuild path can see is_streaming=0.
-    await _db.customStatement('''
-      CREATE TRIGGER IF NOT EXISTS message_search_fts_insert
-      AFTER INSERT ON message_part_rows
-      WHEN new.kind = 'text'
-       AND EXISTS (
-         SELECT 1 FROM message_rows m
-         WHERE m.id = new.revision_id AND m.is_streaming = 0
-       )
-      BEGIN
-        INSERT INTO message_search_fts(
-          rowid, revision_id, conversation_id, payload
-        ) VALUES (
-          new.part_id, new.revision_id, new.conversation_id, new.payload
-        );
-      END;
-    ''');
-    // Symmetric with insert: only reverse-delete postings that were indexed.
-    // During ON DELETE CASCADE the parent message_rows row is already gone, so
-    // this WHEN fails — message_search_fts_message_delete covers that path.
-    await _db.customStatement('''
-      CREATE TRIGGER IF NOT EXISTS message_search_fts_delete
-      AFTER DELETE ON message_part_rows
-      WHEN old.kind = 'text'
-       AND EXISTS (
-         SELECT 1 FROM message_rows m
-         WHERE m.id = old.revision_id AND m.is_streaming = 0
-       )
-      BEGIN
-        INSERT INTO message_search_fts(
-          message_search_fts, rowid, revision_id, conversation_id, payload
-        ) VALUES (
-          'delete', old.part_id, old.revision_id, old.conversation_id,
-          old.payload
-        );
-      END;
-    ''');
-    // Payload updates include streaming checkpoints and sandbox path rewrites.
-    await _db.customStatement('''
-      CREATE TRIGGER IF NOT EXISTS message_search_fts_update
-      AFTER UPDATE OF payload, conversation_id, kind ON message_part_rows
-      WHEN (old.kind = 'text' OR new.kind = 'text')
-       AND EXISTS (
-         SELECT 1 FROM message_rows m
-         WHERE m.id = new.revision_id AND m.is_streaming = 0
-       )
-      BEGIN
-        INSERT INTO message_search_fts(
-          message_search_fts, rowid, revision_id, conversation_id, payload
-        )
-        SELECT
-          'delete', old.part_id, old.revision_id, old.conversation_id,
-          old.payload
-        WHERE old.kind = 'text';
-        INSERT INTO message_search_fts(
-          rowid, revision_id, conversation_id, payload
-        )
-        SELECT
-          new.part_id, new.revision_id, new.conversation_id, new.payload
-        WHERE new.kind = 'text';
-      END;
-    ''');
-    // Streaming checkpoints defer FTS; when is_streaming flips to 0, index the
-    // text parts present at that moment. The subsequent part rewrite (if any)
-    // then updates changed parts under the finalized gate.
-    await _db.customStatement('''
-      CREATE TRIGGER IF NOT EXISTS message_search_fts_finalize
-      AFTER UPDATE OF is_streaming ON message_rows
-      WHEN old.is_streaming <> 0 AND new.is_streaming = 0
-      BEGIN
-        INSERT INTO message_search_fts(
-          rowid, revision_id, conversation_id, payload
-        )
-        SELECT
-          p.part_id, p.revision_id, p.conversation_id, p.payload
-        FROM message_part_rows p
-        WHERE p.revision_id = new.id AND p.kind = 'text';
-      END;
-    ''');
-    // Symmetric with finalize: reopening a finished revision (0→1) must drop
-    // its postings before streaming checkpoints rewrite parts under the
-    // is_streaming≠0 gate that would otherwise leave orphan FTS rows.
-    await _db.customStatement('''
-      CREATE TRIGGER IF NOT EXISTS message_search_fts_unindex
-      AFTER UPDATE OF is_streaming ON message_rows
-      WHEN old.is_streaming = 0 AND new.is_streaming <> 0
-      BEGIN
-        INSERT INTO message_search_fts(
-          message_search_fts, rowid, revision_id, conversation_id, payload
-        )
-        SELECT
-          'delete', p.part_id, p.revision_id, p.conversation_id, p.payload
-        FROM message_part_rows p
-        WHERE p.revision_id = new.id AND p.kind = 'text';
-      END;
-    ''');
-    // Cascade deletes remove parts after the parent row is invisible to the
-    // part DELETE trigger's EXISTS gate. Clean FTS here first, and only for
-    // revisions that were eligible to be indexed (is_streaming = 0).
-    await _db.customStatement('''
-      CREATE TRIGGER IF NOT EXISTS message_search_fts_message_delete
-      BEFORE DELETE ON message_rows
-      WHEN old.is_streaming = 0
-      BEGIN
-        INSERT INTO message_search_fts(
-          message_search_fts, rowid, revision_id, conversation_id, payload
-        )
-        SELECT
-          'delete', p.part_id, p.revision_id, p.conversation_id, p.payload
-        FROM message_part_rows p
-        WHERE p.revision_id = old.id AND p.kind = 'text';
-      END;
-    ''');
-    if (needsRebuild) {
-      await _db.customStatement('''
-        INSERT INTO message_search_fts(
-          rowid, revision_id, conversation_id, payload
-        )
-        SELECT
-          p.part_id, p.revision_id, p.conversation_id, p.payload
-        FROM message_part_rows p
-        INNER JOIN message_rows m ON m.id = p.revision_id
-        WHERE p.kind = 'text' AND m.is_streaming = 0;
-      ''');
-    }
-    _messageSearchFtsReady = true;
-  }
-
   Future<void> _invalidateEmptyAcknowledgement() async {
     final file = _databaseFile;
     if (file != null) {
@@ -5220,6 +4987,9 @@ ORDER BY m.message_order DESC LIMIT 20
             ),
           );
       if (updated == 0) {
+        // The insert trigger initializes the empty timeline in this write.
+        // Its first reader can then open the chat without taking a write lock.
+        await _timelineIndex.ensureInstalled();
         await _db
             .into(_db.conversationRows)
             .insert(_conversationCompanion(conversation));
@@ -6538,6 +6308,9 @@ ORDER BY m.message_order DESC LIMIT 20
         }
       }
 
+      await usageLedger.backfillFromMessages(
+        conversations.map((conversation) => conversation.id),
+      );
       await businessRepository.transformSnapshot(
         transformBusiness,
         writeReceipt: true,
@@ -6559,6 +6332,9 @@ ORDER BY m.message_order DESC LIMIT 20
         messages: messages,
         toolEventsByMessageId: toolEventsByMessageId,
         geminiSignaturesByMessageId: geminiSignaturesByMessageId,
+      );
+      await usageLedger.backfillFromMessages(
+        conversations.map((conversation) => conversation.id),
       );
       await _writeMigrationCompleteReceipt();
       await _acknowledgeIntentionalEmptyState();
@@ -6712,6 +6488,9 @@ ORDER BY m.message_order DESC LIMIT 20
         if (foreignKeyFailures.isNotEmpty) {
           throw StateError('foreign_key_check');
         }
+        // The source's own ledger has no identity to merge by; the imported
+        // messages carry the usage that can be told apart.
+        await usageLedger.backfillFromMessages(importedIds);
         final creationSources = await _db
             .customSelect(
               'SELECT DISTINCT message_id FROM merge_source.generation_batch_rows WHERE message_id IS NOT NULL',
@@ -8513,8 +8292,6 @@ ORDER BY m.message_order DESC LIMIT 20
           updates: {_db.generationRunRows},
         );
       }
-      // Clearing is_streaming fires message_search_fts_finalize, which indexes
-      // the checkpointed text parts left by the abandoned stream.
       final recovered = await _db.customWriteReturning(
         'UPDATE message_rows SET is_streaming = 0, updated_at = ? '
         'WHERE is_streaming = 1 RETURNING id',
@@ -8530,7 +8307,10 @@ ORDER BY m.message_order DESC LIMIT 20
   }
 
   Future<void> markMigrationComplete() async {
-    await _writeMigrationCompleteReceipt();
+    await _writeTransaction(() async {
+      await usageLedger.backfillFromMessages();
+      await _writeMigrationCompleteReceipt();
+    });
   }
 
   Future<void> _writeMigrationCompleteReceipt() async {
@@ -8777,7 +8557,7 @@ ORDER BY m.message_order DESC LIMIT 20
   Future<List<ChatMessage>> _messagesFromRowsWithParts(
     List<MessageRow> rows, {
     bool background = false,
-  }) => _db.transaction(() async {
+  }) => _readSnapshot(() async {
     if (rows.isEmpty) return const [];
     final ids = rows.map((row) => row.id).toSet();
     final parts = await _readMessageParts(ids);
@@ -9950,88 +9730,6 @@ class ConversationSearchMatch {
   final String? groupId;
   final int? version;
   final int? maxVersion;
-}
-
-final class ChatStatsTotals {
-  const ChatStatsTotals({
-    required this.messages,
-    required this.inputTokens,
-    required this.outputTokens,
-    required this.cachedTokens,
-  });
-
-  final int messages;
-  final int inputTokens;
-  final int outputTokens;
-  final int cachedTokens;
-}
-
-final class ChatStatsDayCount {
-  const ChatStatsDayCount({required this.day, required this.count});
-  final DateTime day;
-  final int count;
-}
-
-final class ChatStatsTrendBucket {
-  const ChatStatsTrendBucket({
-    required this.day,
-    required this.providerId,
-    required this.activityCount,
-    required this.inputTokens,
-    required this.outputTokens,
-    required this.cachedTokens,
-    required this.uncategorizedTokens,
-  });
-  final DateTime day;
-  final String providerId;
-  final int activityCount;
-  final int inputTokens;
-  final int outputTokens;
-  final int cachedTokens;
-  final int uncategorizedTokens;
-}
-
-final class ChatStatsRank {
-  const ChatStatsRank({
-    required this.id,
-    required this.label,
-    required this.count,
-    this.providerId,
-    this.originalProviderId,
-    this.inputTokens = 0,
-    this.outputTokens = 0,
-    this.cachedTokens = 0,
-    this.cacheWriteTokens = 0,
-  });
-  final String id;
-  final String label;
-  final int count;
-  final String? providerId;
-  // The original key is known only if the model group has one provider ID.
-  final String? originalProviderId;
-  final int inputTokens;
-  final int outputTokens;
-  final int cachedTokens;
-  final int cacheWriteTokens;
-}
-
-final class ChatStatsAggregate {
-  const ChatStatsAggregate({
-    required this.conversations,
-    required this.totals,
-    required this.heatmap,
-    required this.trend,
-    required this.models,
-    required this.assistants,
-    required this.topics,
-  });
-  final int conversations;
-  final ChatStatsTotals totals;
-  final List<ChatStatsDayCount> heatmap;
-  final List<ChatStatsTrendBucket> trend;
-  final List<ChatStatsRank> models;
-  final List<ChatStatsRank> assistants;
-  final List<ChatStatsRank> topics;
 }
 
 List<String> assetLocalPaths(String extrasJson) {

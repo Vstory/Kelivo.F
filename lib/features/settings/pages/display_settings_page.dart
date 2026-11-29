@@ -1,4 +1,5 @@
 import '../widgets/settings_search_target.dart';
+import '../widgets/text_attachment_limit_row.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'mobile_background_settings_page.dart';
 import 'sidebar_settings_page.dart';
@@ -1979,15 +1980,6 @@ class BehaviorStartupSettingsPage extends StatelessWidget {
                     .read<SettingsProvider>()
                     .setKeepThinkingAndToolCardsWhenEditingAssistant(v),
               ),
-              _iosDivider(context),
-              _iosSwitchRow(
-                context,
-                icon: Lucide.BadgeInfo,
-                label: l10n.displaySettingsPageShowUpdatesTitle,
-                value: sp.showAppUpdates,
-                onChanged: (v) =>
-                    context.read<SettingsProvider>().setShowAppUpdates(v),
-              ),
               if (defaultTargetPlatform == TargetPlatform.android ||
                   defaultTargetPlatform == TargetPlatform.iOS) ...[
                 _iosDivider(context),
@@ -2111,6 +2103,8 @@ class BehaviorStartupSettingsPage extends StatelessWidget {
                 _iosDivider(context),
                 const _LongPasteAsFileThresholdRow(),
               ],
+              _iosDivider(context),
+              const TextAttachmentLimitRow(),
             ],
           ),
         ],

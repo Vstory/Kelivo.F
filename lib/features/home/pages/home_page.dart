@@ -1,3 +1,4 @@
+import '../../../core/providers/update_provider.dart';
 import '../../media/pages/media_creation_page.dart';
 import '../../media/providers/media_creation_controller.dart';
 import '../services/composer_document_route.dart';
@@ -207,6 +208,9 @@ class _HomePageState extends State<HomePage>
   // ============================================================================
 
   late HomePageController _controller;
+  UpdateProvider? _updates;
+  int _activeUpdateReplies() =>
+      _controller.chatController.loadingConversationIds.length;
   late final QuoteInteractionController _quoteInteractions;
   bool _quoteSyncScheduled = false;
   (String?, int)? _quoteSourceVersion;
@@ -415,7 +419,8 @@ class _HomePageState extends State<HomePage>
     onOpen: _openConversationFind,
     child: Focus(
       focusNode: _chatFocus,
-      autofocus: true,
+      // Capturing the covered chat's theme reattaches this focus node.
+      autofocus: ModalRoute.isCurrentOf(context) ?? true,
       skipTraversal: true,
       child: body,
     ),
@@ -541,6 +546,8 @@ class _HomePageState extends State<HomePage>
       scrollController: _scrollController,
     );
 
+    _updates = context.read<UpdateProvider?>();
+    _updates?.activeReplyCount = _activeUpdateReplies;
     _find = ConversationFindController(
       search: _searchConversation,
       onReveal: _revealFind,
@@ -632,6 +639,9 @@ class _HomePageState extends State<HomePage>
     _findFocus.dispose();
     _findField.dispose();
     _chatFocus.dispose();
+    if (_updates?.activeReplyCount == _activeUpdateReplies) {
+      _updates?.activeReplyCount = null;
+    }
     _controller.removeListener(_onControllerChanged);
     _drawerController.removeListener(_onDrawerValueChanged);
     _controller.dispose();
@@ -1188,16 +1198,9 @@ class _HomePageState extends State<HomePage>
         temporaryConversationEnabled: _controller.isTemporaryConversation,
         onSelectModel: () =>
             showModelSelectSheet(context, controller: _controller),
-        globalSearchMode: _controller.isGlobalSearchMode,
-        globalSearchQuery: _controller.globalSearchQuery,
-        onGlobalSearchQueryChanged: _controller.setGlobalSearchQuery,
-        onEnterGlobalSearch: () =>
-            _controller.enterGlobalSearchMode(preserveQuery: false),
-        onExitGlobalSearch: () =>
-            _controller.exitGlobalSearchMode(clearQuery: true),
-        onOpenGlobalSearchResult: (convId, msgId, surfaceKey) async {
+        onOpenSearchResult: (convId, msgId, surfaceKey) async {
           _openChatSurface();
-          await _controller.openGlobalSearchResult(
+          await _controller.openSearchResult(
             conversationId: convId,
             messageId: msgId,
             surfaceKey: surfaceKey,
@@ -1338,12 +1341,9 @@ class _HomePageState extends State<HomePage>
       canToggleTemporaryConversation:
           _controller.canToggleTemporaryConversation,
       temporaryConversationEnabled: _controller.isTemporaryConversation,
-      globalSearchMode: _controller.isGlobalSearchMode,
-      globalSearchQuery: _controller.globalSearchQuery,
-      onGlobalSearchQueryChanged: _controller.setGlobalSearchQuery,
-      onOpenGlobalSearchResult: (convId, msgId, surfaceKey) {
+      onOpenSearchResult: (convId, msgId, surfaceKey) {
         _controller.closeCompactSidebar();
-        return _controller.openGlobalSearchResult(
+        return _controller.openSearchResult(
           conversationId: convId,
           messageId: msgId,
           surfaceKey: surfaceKey,

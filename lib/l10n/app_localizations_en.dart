@@ -417,13 +417,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsPageRangeAllTime => 'All Time';
 
   @override
-  String get statsPageRangeLast30Days => 'Last 30 Days';
-
-  @override
-  String get statsPageRangePreviousMonth => 'Last Month';
-
-  @override
-  String get statsPageRangePreviousQuarter => 'Last Quarter';
+  String get statsPageRangeLast30Days => '30 Days';
 
   @override
   String get statsPageRangeCustom => 'Custom';
@@ -438,77 +432,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsPageHeatmapMore => 'More';
 
   @override
-  String get statsPageSummaryTitle => 'Overview';
-
-  @override
-  String get statsPageTotalConversations => 'Total Conversations';
-
-  @override
-  String get statsPageTotalMessages => 'Total Messages';
-
-  @override
-  String get statsPageInputTokens => 'Input Tokens';
-
-  @override
-  String get statsPageOutputTokens => 'Output Tokens';
-
-  @override
-  String get statsPageCachedTokens => 'Cached Tokens';
-
-  @override
-  String get statsPageLaunchCount => 'App Launches';
-
-  @override
-  String statsPageCost(String currency) {
-    return 'Cost ($currency)';
-  }
-
-  @override
-  String statsPageModelsWithoutPricing(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count models without pricing',
-      one: '$count model without pricing',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get statsPageUsageTrendTitle => 'Usage Trend';
-
-  @override
-  String get statsPageModelUsageTitle => 'Model Usage';
-
-  @override
-  String get statsPageAssistantUsageTitle => 'Assistant Usage';
-
-  @override
-  String get statsPageTopicVolumeTitle => 'Topic Volume';
-
-  @override
   String get statsPageModelColumn => 'Model';
 
   @override
   String get statsPageAssistantColumn => 'Assistant';
 
   @override
-  String get statsPageTopicColumn => 'Topic';
-
-  @override
-  String get statsPageMessagesColumn => 'Messages';
-
-  @override
-  String get statsPageTopicsColumn => 'Topics';
-
-  @override
-  String get statsPageEmptyTitle => 'No statistics yet';
-
-  @override
-  String get statsPageShowAllTooltip => 'Show all';
-
-  @override
-  String get statsPageClose => 'Close';
+  String get statsPageEmptyTitle => 'No usage recorded';
 
   @override
   String get statsPageUnknownProvider => 'Unknown Provider';
@@ -3337,52 +3267,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sideDrawerDateFullPattern => 'MMM d, yyyy';
 
   @override
-  String get sideDrawerSearchHint => 'Search current assistant';
-
-  @override
   String get sideDrawerSearchAssistantsHint => 'Search assistants';
-
-  @override
-  String get sideDrawerTopicSearchModeLabel => 'Topic mode';
-
-  @override
-  String get sideDrawerGlobalSearchModeLabel => 'Global mode';
-
-  @override
-  String get sideDrawerSearchModeSwipeToTopicHint =>
-      'Swipe the search bar for topic search';
-
-  @override
-  String get sideDrawerSearchModeSwipeToGlobalHint =>
-      'Swipe the search bar for global search';
-
-  @override
-  String get sideDrawerGlobalSearchHint => 'Search all sessions';
-
-  @override
-  String get sideDrawerGlobalSearchEmptyHint =>
-      'Search across titles and messages';
-
-  @override
-  String get sideDrawerGlobalSearchNoResults => 'No matching sessions';
-
-  @override
-  String sideDrawerGlobalSearchResultCount(int count) {
-    return '$count results';
-  }
-
-  @override
-  String sideDrawerUpdateTitle(String version) {
-    return 'New version: $version';
-  }
-
-  @override
-  String sideDrawerUpdateTitleWithBuild(String version, int build) {
-    return 'New version: $version ($build)';
-  }
-
-  @override
-  String get sideDrawerLinkCopied => 'Link copied';
 
   @override
   String get sideDrawerPinnedLabel => 'Pinned';
@@ -4532,6 +4417,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerDetailPageModelsTab => 'Models';
+
+  @override
+  String get providerDetailPageMore => 'More';
 
   @override
   String get providerDetailPageCustomRequestTitle => 'Custom Request';
@@ -5826,9 +5714,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Don\'t collapse assistant list when closing sidebar';
 
   @override
-  String get displaySettingsPageShowUpdatesTitle => 'Show Updates';
-
-  @override
   String get displaySettingsPageShowUpdatesSubtitle =>
       'Show app update notifications';
 
@@ -5923,6 +5808,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get displaySettingsPageLongPasteAsFileThresholdUnit => 'characters';
 
   @override
+  String get textAttachmentReadLimitTitle => 'Text attachment read limit (MiB)';
+
+  @override
+  String get textAttachmentReadLimitHint =>
+      'Enter a positive whole number. For larger files, only the beginning is sent.';
+
+  @override
   String get displaySettingsPageSendShortcutTitle => 'Send Shortcut';
 
   @override
@@ -5987,6 +5879,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linuxHideTitleBarTitle => 'Hide system title bar';
+
+  @override
+  String get desktopShowWindowPinButton => 'Show window pin button';
+
+  @override
+  String get desktopShowWindowPinButtonDescription =>
+      'Pinning lasts until you unpin or quit Kelivo, even if you hide the button.';
+
+  @override
+  String get desktopPinWindow => 'Keep window on top';
+
+  @override
+  String get desktopUnpinWindow => 'Unpin window';
+
+  @override
+  String get desktopWindowPinError =>
+      'Could not change the window’s always-on-top state.';
 
   @override
   String get linuxHideTitleBarDescription =>
@@ -17166,6 +17075,337 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themePaletteCustom => 'Custom';
 
   @override
+  String get statsPageClose => 'Close';
+
+  @override
+  String get statsPageRangeToday => 'Today';
+
+  @override
+  String get statsPageRangeLast7Days => '7 Days';
+
+  @override
+  String get statsPageRangeThisMonth => 'This Month';
+
+  @override
+  String get statsPageTabOverview => 'Overview';
+
+  @override
+  String get statsPageTabRequests => 'Requests';
+
+  @override
+  String get statsPageHeatMessages => 'Messages';
+
+  @override
+  String get statsPageMetricTokens => 'Tokens';
+
+  @override
+  String get statsPageMetricCost => 'Cost';
+
+  @override
+  String get statsPageMetricRequests => 'Requests';
+
+  @override
+  String statsPageHeatmapSummary(int active, int streak) {
+    return 'Past year · $active active days · longest streak $streak days';
+  }
+
+  @override
+  String get statsPageCostTitle => 'Spent';
+
+  @override
+  String statsPageCostChange(String change) {
+    return '$change vs. previous period';
+  }
+
+  @override
+  String statsPageRequestCount(String count) {
+    return '$count requests';
+  }
+
+  @override
+  String statsPageRequestTimes(String count) {
+    return '$count×';
+  }
+
+  @override
+  String statsPageTokenCount(String count) {
+    return '$count tokens';
+  }
+
+  @override
+  String statsPageCacheHit(String rate) {
+    return 'Cache hit $rate';
+  }
+
+  @override
+  String get statsPageByProvider => 'By Provider';
+
+  @override
+  String get statsPageByModel => 'By Model';
+
+  @override
+  String get statsPageByPurpose => 'By Purpose';
+
+  @override
+  String get statsPageByAssistant => 'By Assistant';
+
+  @override
+  String get statsPageDimensionProvider => 'Provider';
+
+  @override
+  String get statsPageOther => 'Other';
+
+  @override
+  String get statsPageTrendTitle => 'Trend';
+
+  @override
+  String get statsPageCompositionTitle => 'Token Breakdown';
+
+  @override
+  String get statsPageUncachedInput => 'Uncached input';
+
+  @override
+  String get statsPageCacheRead => 'Cache read';
+
+  @override
+  String get statsPageCacheWrite => 'Cache write';
+
+  @override
+  String get statsPageOutput => 'Output';
+
+  @override
+  String get statsPageReasoning => 'Of which reasoning';
+
+  @override
+  String get statsPageCacheHint =>
+      'Cache reads are billed at the cache price, so a higher hit rate makes the same input cheaper.';
+
+  @override
+  String get statsPagePurposeTitle => 'Purpose';
+
+  @override
+  String get statsPagePurposeHint =>
+      'Requests besides chat are counted here too';
+
+  @override
+  String get statsPagePurposeChat => 'Chat';
+
+  @override
+  String get statsPagePurposeToolRound => 'Tool rounds';
+
+  @override
+  String get statsPagePurposeTitleGeneration => 'Titles';
+
+  @override
+  String get statsPagePurposeSummary => 'Summaries';
+
+  @override
+  String get statsPagePurposeTranslate => 'Translation';
+
+  @override
+  String get statsPagePurposeOcr => 'OCR';
+
+  @override
+  String get statsPagePurposeSuggestion => 'Suggestions';
+
+  @override
+  String get statsPagePurposeMemory => 'Memory';
+
+  @override
+  String get statsPagePurposeCompression => 'Context compression';
+
+  @override
+  String get statsPagePurposeScheduled => 'Scheduled tasks';
+
+  @override
+  String get statsPagePurposeMedia => 'Creation';
+
+  @override
+  String get statsPageModelTitle => 'Models';
+
+  @override
+  String get statsPageRequestsColumn => 'Requests';
+
+  @override
+  String get statsPageInputColumn => 'Input';
+
+  @override
+  String get statsPageOutputColumn => 'Output';
+
+  @override
+  String get statsPageCacheHitColumn => 'Cache hit';
+
+  @override
+  String get statsPageSpeedColumn => 'Speed';
+
+  @override
+  String get statsPageCostColumn => 'Cost';
+
+  @override
+  String get statsPageTimeColumn => 'Time';
+
+  @override
+  String get statsPageDurationColumn => 'Duration';
+
+  @override
+  String statsPageSpeedValue(String speed) {
+    return '$speed tok/s';
+  }
+
+  @override
+  String get statsPageEstimatedHint =>
+      '≈ marks usage the provider did not report; it was estimated locally.';
+
+  @override
+  String get statsPageUnpriced => 'No price';
+
+  @override
+  String get statsPageSetPrice => 'Set price';
+
+  @override
+  String get statsPageShowMore => 'Show more';
+
+  @override
+  String get statsPageShowLess => 'Show less';
+
+  @override
+  String get statsPageConversationTitle => 'Top Conversations';
+
+  @override
+  String get statsPageModelUsageTitle => 'Model Usage';
+
+  @override
+  String get statsPageAssistantUsageTitle => 'Assistant Usage';
+
+  @override
+  String get statsPageTopicVolumeTitle => 'Topic Volume';
+
+  @override
+  String get statsPageTopicColumn => 'Topic';
+
+  @override
+  String get statsPageMessagesColumn => 'Messages';
+
+  @override
+  String get statsPageTopicsColumn => 'Topics';
+
+  @override
+  String get statsPageShowAll => 'Show all';
+
+  @override
+  String get statsPageRankEmpty => 'Nothing yet';
+
+  @override
+  String get statsPageDeletedConversation => 'Deleted conversation';
+
+  @override
+  String get statsPageDeletedAssistant => 'Deleted assistant';
+
+  @override
+  String get statsPageQuotaTitle => 'Subscription Quota';
+
+  @override
+  String get statsPageEmptyBody =>
+      'Usage is recorded from your next message on. Deleting a conversation does not erase what it already used.';
+
+  @override
+  String statsPageUnpricedNotice(int count, String tokens) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count models have no price',
+      one: '1 model has no price',
+    );
+    return '$_temp0; $tokens tokens are not included in the cost.';
+  }
+
+  @override
+  String statsPageOtherCurrencyNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests are',
+      one: '1 request is',
+    );
+    return '$_temp0 priced in another currency and not included. Set an exchange rate to include them.';
+  }
+
+  @override
+  String get statsPageFootnote =>
+      'Costs are estimated locally from your prices, rates and exchange rate. Your provider\'s bill is authoritative.';
+
+  @override
+  String get statsPageReprice => 'Recalculate at current prices';
+
+  @override
+  String get statsPageRepriceBody =>
+      'Costs in the selected date range will be recalculated with today\'s model prices, provider rates and exchange rate. Requests whose model no longer has a price keep their cost.';
+
+  @override
+  String get statsPageCurrencyTitle => 'Display currency';
+
+  @override
+  String get statsPageCurrencyRateLabel => 'Exchange rate';
+
+  @override
+  String get statsPageCurrencyRateHint =>
+      'Used to convert prices listed in the other currency. Leave empty to keep them unconverted.';
+
+  @override
+  String get statsPageRequestStopped => 'Stopped';
+
+  @override
+  String get statsPageRequestFailed => 'Failed';
+
+  @override
+  String get statsPageRequestBackfilled => 'History';
+
+  @override
+  String providerPricingTitle(String name) {
+    return 'Pricing · $name';
+  }
+
+  @override
+  String get providerPricingEntry => 'Pricing';
+
+  @override
+  String get providerPricingRateLabel => 'Price rate';
+
+  @override
+  String get providerPricingRateSuffix => '× list price';
+
+  @override
+  String get providerPricingRateHint =>
+      'What this provider bills relative to the model\'s list price. 1 means the list price.';
+
+  @override
+  String get providerPricingTopUpLabel => 'Top-up rate';
+
+  @override
+  String get providerPricingTopUpSuffix => '= 1 credit';
+
+  @override
+  String get providerPricingTopUpHint =>
+      'What one unit of this provider\'s credit cost you. Leave empty to use the list currency.';
+
+  @override
+  String get providerPricingExampleTitle =>
+      'A model listed at \$1.00 per million tokens costs';
+
+  @override
+  String get providerPricingExampleList => 'List price';
+
+  @override
+  String providerPricingExampleRate(String rate) {
+    return '× price rate $rate';
+  }
+
+  @override
+  String providerPricingExampleTopUp(String rate) {
+    return '× top-up rate $rate';
+  }
+
+  @override
   String get compressionNativeImported => 'Server-side compression loaded';
 
   @override
@@ -19047,4 +19287,382 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationChatImageReady => 'Image created';
+
+  @override
+  String get conversationSearchHint => 'Search topics and messages';
+
+  @override
+  String get conversationSearchCancel => 'Cancel';
+
+  @override
+  String get conversationSearchScopeAll => 'All assistants';
+
+  @override
+  String get conversationSearchRecentQueries => 'Recent searches';
+
+  @override
+  String get conversationSearchClearRecent => 'Clear';
+
+  @override
+  String get conversationSearchRecentTopics => 'Recent topics';
+
+  @override
+  String get conversationSearchTopicsSection => 'Topics';
+
+  @override
+  String get conversationSearchMessagesSection => 'Messages';
+
+  @override
+  String conversationSearchShowAllTopics(int count) {
+    return 'Show all $count topics';
+  }
+
+  @override
+  String conversationSearchMoreMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more matches',
+      one: '1 more match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conversationSearchCollapse => 'Collapse';
+
+  @override
+  String conversationSearchHiddenMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more matches are not shown',
+      one: '1 more match is not shown',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conversationSearchRoleUser => 'You: ';
+
+  @override
+  String get conversationSearchRoleAssistant => 'Assistant: ';
+
+  @override
+  String get conversationSearchIndexingTitle => 'Indexing your message history';
+
+  @override
+  String get conversationSearchIndexingBody =>
+      'This happens once. You can keep typing or leave; messages indexed so far appear below.';
+
+  @override
+  String conversationSearchNoResultsTitle(String query) {
+    return 'No results for “$query”';
+  }
+
+  @override
+  String conversationSearchNoResultsInAssistant(String assistant) {
+    return 'No topic title or message of $assistant contains it.';
+  }
+
+  @override
+  String get conversationSearchNoResultsAnywhere =>
+      'No topic title or message contains it.';
+
+  @override
+  String get conversationSearchSearchAll => 'Search all assistants';
+
+  @override
+  String conversationSearchTruncated(int count) {
+    return 'Showing the $count most recent matching messages. Add words to narrow the search.';
+  }
+
+  @override
+  String conversationSearchSummary(int topics, String messages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      topics,
+      locale: localeName,
+      other: '$topics topics',
+      one: '1 topic',
+    );
+    return '$_temp0 · $messages messages';
+  }
+
+  @override
+  String get conversationSearchKeySelect => 'Select';
+
+  @override
+  String get conversationSearchKeyOpen => 'Open';
+
+  @override
+  String get conversationSearchKeyScope => 'Switch scope';
+
+  @override
+  String get conversationSearchKeyClose => 'Close';
+
+  @override
+  String get appUpdateSection => 'Software update';
+
+  @override
+  String appUpdateAboutVersion(String version, String build, String system) {
+    return 'Version $version ($build) · $system';
+  }
+
+  @override
+  String get appUpdateOther => 'Other';
+
+  @override
+  String get appUpdateCheck => 'Check for updates';
+
+  @override
+  String get appUpdateChecking => 'Checking…';
+
+  @override
+  String appUpdateLastCheck(String time) {
+    return 'Last checked $time';
+  }
+
+  @override
+  String get appUpdateLatest => 'Up to date';
+
+  @override
+  String get appUpdateCheckFailed => 'Could not reach the update server';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return '$version available';
+  }
+
+  @override
+  String get appUpdateAuto => 'Automatically check for updates';
+
+  @override
+  String get appUpdateAutoHint =>
+      'Check once at startup and show new versions in the sidebar';
+
+  @override
+  String appUpdateNew(String version) {
+    return 'New version $version';
+  }
+
+  @override
+  String appUpdateCurrent(String version) {
+    return 'Current $version';
+  }
+
+  @override
+  String get appUpdateView => 'View';
+
+  @override
+  String get appUpdateUpdate => 'Update';
+
+  @override
+  String get appUpdateStoreHint => 'Update in the App Store';
+
+  @override
+  String get appUpdateReleaseHint => 'Update from the release page';
+
+  @override
+  String appUpdateDownloading(String version) {
+    return 'Downloading $version';
+  }
+
+  @override
+  String get appUpdateProgress => 'Downloading';
+
+  @override
+  String appUpdateRemaining(int seconds) {
+    return 'About ${seconds}s left';
+  }
+
+  @override
+  String get appUpdateReady => 'Update ready';
+
+  @override
+  String appUpdateRestartHint(String version) {
+    return 'Restart to update to $version';
+  }
+
+  @override
+  String appUpdateInstallHint(String version) {
+    return 'Install to update to $version';
+  }
+
+  @override
+  String get appUpdateRestart => 'Restart';
+
+  @override
+  String get appUpdateInstall => 'Install';
+
+  @override
+  String appUpdateManualTitle(String version) {
+    return '$version downloaded';
+  }
+
+  @override
+  String get appUpdateManualHint => 'Manual installation required';
+
+  @override
+  String get appUpdateInterrupted => 'Download interrupted';
+
+  @override
+  String appUpdatePartial(String size) {
+    return '$size downloaded · Can resume';
+  }
+
+  @override
+  String get appUpdateResume => 'Resume';
+
+  @override
+  String get appUpdateCancelDownload => 'Cancel download';
+
+  @override
+  String get appUpdateSkip => 'Skip this version';
+
+  @override
+  String get appUpdateLater => 'Later';
+
+  @override
+  String get appUpdateDownload => 'Download update';
+
+  @override
+  String get appUpdateDownloadInstall => 'Download and install';
+
+  @override
+  String get appUpdateStore => 'Update in the App Store';
+
+  @override
+  String get appUpdateBackground => 'Continue in background';
+
+  @override
+  String get appUpdateDownloaded => 'Downloaded';
+
+  @override
+  String get appUpdateRestartInstall => 'Restart and update';
+
+  @override
+  String appUpdateInterruptedHint(String size) {
+    return 'Download stopped. The $size already downloaded will be kept so you can resume.';
+  }
+
+  @override
+  String get appUpdateResumeDownload => 'Resume download';
+
+  @override
+  String get appUpdateReleaseLink => 'Download from the release page';
+
+  @override
+  String get appUpdateManual => 'Automatic installation unavailable';
+
+  @override
+  String get appUpdateManualMac =>
+      'Open the downloaded disk image and drag Kelivo into Applications.';
+
+  @override
+  String get appUpdateManualDesktop =>
+      'Open the downloaded package to finish installing this update.';
+
+  @override
+  String get appUpdateOpenPackage => 'Open package';
+
+  @override
+  String appUpdateInstalling(String version) {
+    return 'Installing $version';
+  }
+
+  @override
+  String get appUpdateReopen => 'Kelivo will reopen automatically';
+
+  @override
+  String get appUpdateAndroidHint =>
+      'If asked, choose Package installer. Kelivo will close during installation. Once installed, tap Open to return to your chat.';
+
+  @override
+  String get appUpdatePermission => 'Allow Kelivo to install updates';
+
+  @override
+  String get appUpdatePermissionHint =>
+      'Android requires the “Install unknown apps” permission for Kelivo to install its own updates.';
+
+  @override
+  String get appUpdatePermissionOpen => 'Open settings';
+
+  @override
+  String get appUpdatePermissionLater => 'Not now';
+
+  @override
+  String appUpdateBusy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count replies are being generated',
+      one: 'One reply is being generated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appUpdateBusyHint =>
+      'Restarting now will interrupt the replies. Kelivo can wait until they finish, then restart and update.';
+
+  @override
+  String get appUpdateRestartNow => 'Restart anyway';
+
+  @override
+  String get appUpdateWait => 'Restart after replies finish';
+
+  @override
+  String get appUpdateWaiting => 'Waiting for replies to finish';
+
+  @override
+  String appUpdateInstalled(String version) {
+    return 'Updated to $version';
+  }
+
+  @override
+  String get appUpdateWhatsNew => 'See what changed';
+
+  @override
+  String appUpdateNotes(String version) {
+    return 'What’s new in Kelivo $version';
+  }
+
+  @override
+  String get appUpdateAllNotes => 'See full release on GitHub';
+
+  @override
+  String get appUpdateDone => 'Got it';
+
+  @override
+  String appUpdateDate(String date) {
+    return 'Released $date';
+  }
+
+  @override
+  String get appUpdateOpenFailed =>
+      'Could not open the installer or link. Please try again.';
+
+  @override
+  String get appUpdateInvalidPackage => 'Invalid update package';
+
+  @override
+  String get appUpdateInvalidHint =>
+      'This package could not be used for this update. Download a fresh copy to try again.';
+
+  @override
+  String get appUpdateDownloadAgain => 'Download again';
+
+  @override
+  String get appUpdateManualLinux =>
+      'Open the folder and move the new AppImage to a writable location where you keep Kelivo. Launch it from there.';
+
+  @override
+  String get appUpdateOpenFolder => 'Open folder';
+
+  @override
+  String get appUpdateCannotRead => 'Could not open the disk image';
+
+  @override
+  String get appUpdateCannotReadHint =>
+      'The download is still available. Retry installation or download a fresh copy.';
 }

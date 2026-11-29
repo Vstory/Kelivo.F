@@ -406,13 +406,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get statsPageRangeAllTime => '전체 기간';
 
   @override
-  String get statsPageRangeLast30Days => '최근 30일';
-
-  @override
-  String get statsPageRangePreviousMonth => '지난달';
-
-  @override
-  String get statsPageRangePreviousQuarter => '지난 분기';
+  String get statsPageRangeLast30Days => '30일';
 
   @override
   String get statsPageRangeCustom => '사용자 지정';
@@ -427,76 +421,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get statsPageHeatmapMore => '많음';
 
   @override
-  String get statsPageSummaryTitle => '개요';
-
-  @override
-  String get statsPageTotalConversations => '총 대화 수';
-
-  @override
-  String get statsPageTotalMessages => '총 메시지 수';
-
-  @override
-  String get statsPageInputTokens => '입력 토큰';
-
-  @override
-  String get statsPageOutputTokens => '출력 토큰';
-
-  @override
-  String get statsPageCachedTokens => '캐시된 토큰';
-
-  @override
-  String get statsPageLaunchCount => '앱 실행 횟수';
-
-  @override
-  String statsPageCost(String currency) {
-    return '비용 ($currency)';
-  }
-
-  @override
-  String statsPageModelsWithoutPricing(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개 모델 가격 정보 없음',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get statsPageUsageTrendTitle => '사용량 추이';
-
-  @override
-  String get statsPageModelUsageTitle => '모델 사용률';
-
-  @override
-  String get statsPageAssistantUsageTitle => '어시스턴트 사용률';
-
-  @override
-  String get statsPageTopicVolumeTitle => '토픽 내용량';
-
-  @override
   String get statsPageModelColumn => '모델';
 
   @override
   String get statsPageAssistantColumn => '어시스턴트';
 
   @override
-  String get statsPageTopicColumn => '토픽';
-
-  @override
-  String get statsPageMessagesColumn => '메시지 수';
-
-  @override
-  String get statsPageTopicsColumn => '토픽 수';
-
-  @override
-  String get statsPageEmptyTitle => '아직 통계가 없습니다';
-
-  @override
-  String get statsPageShowAllTooltip => '전체 보기';
-
-  @override
-  String get statsPageClose => '닫기';
+  String get statsPageEmptyTitle => '사용 기록 없음';
 
   @override
   String get statsPageUnknownProvider => '알 수 없는 공급자';
@@ -3258,49 +3189,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sideDrawerDateFullPattern => 'yyyy년 M월 d일';
 
   @override
-  String get sideDrawerSearchHint => '현재 어시스턴트 검색';
-
-  @override
   String get sideDrawerSearchAssistantsHint => '어시스턴트 검색';
-
-  @override
-  String get sideDrawerTopicSearchModeLabel => '토픽 모드';
-
-  @override
-  String get sideDrawerGlobalSearchModeLabel => '전체 모드';
-
-  @override
-  String get sideDrawerSearchModeSwipeToTopicHint => '검색창을 스와이프하여 토픽 검색';
-
-  @override
-  String get sideDrawerSearchModeSwipeToGlobalHint => '검색창을 스와이프하여 전체 검색';
-
-  @override
-  String get sideDrawerGlobalSearchHint => '모든 세션 검색';
-
-  @override
-  String get sideDrawerGlobalSearchEmptyHint => '제목과 메시지에서 전체 검색';
-
-  @override
-  String get sideDrawerGlobalSearchNoResults => '일치하는 세션 없음';
-
-  @override
-  String sideDrawerGlobalSearchResultCount(int count) {
-    return '결과 $count개';
-  }
-
-  @override
-  String sideDrawerUpdateTitle(String version) {
-    return '새 버전: $version';
-  }
-
-  @override
-  String sideDrawerUpdateTitleWithBuild(String version, int build) {
-    return '새 버전: $version ($build)';
-  }
-
-  @override
-  String get sideDrawerLinkCopied => '링크가 복사되었습니다';
 
   @override
   String get sideDrawerPinnedLabel => '고정됨';
@@ -4424,6 +4313,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerDetailPageModelsTab => '모델';
+
+  @override
+  String get providerDetailPageMore => '더 보기';
 
   @override
   String get providerDetailPageCustomRequestTitle => '사용자 지정 요청';
@@ -5678,9 +5570,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '사이드바 닫을 때 어시스턴트 목록 접지 않기';
 
   @override
-  String get displaySettingsPageShowUpdatesTitle => '업데이트 표시';
-
-  @override
   String get displaySettingsPageShowUpdatesSubtitle => '앱 업데이트 알림 표시';
 
   @override
@@ -5766,6 +5655,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get displaySettingsPageLongPasteAsFileThresholdUnit => '자';
 
   @override
+  String get textAttachmentReadLimitTitle => '텍스트 첨부 파일 읽기 제한 (MiB)';
+
+  @override
+  String get textAttachmentReadLimitHint =>
+      '양의 정수를 입력하세요. 더 큰 파일은 시작 부분만 전송됩니다.';
+
+  @override
   String get displaySettingsPageSendShortcutTitle => '전송 단축키';
 
   @override
@@ -5826,6 +5722,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get linuxHideTitleBarTitle => '시스템 제목 표시줄 숨기기';
+
+  @override
+  String get desktopShowWindowPinButton => '창 고정 버튼 표시';
+
+  @override
+  String get desktopShowWindowPinButtonDescription =>
+      '창 고정은 직접 해제하거나 Kelivo를 종료할 때까지 유지되며, 버튼을 숨겨도 계속 적용됩니다.';
+
+  @override
+  String get desktopPinWindow => '창을 항상 위에 유지';
+
+  @override
+  String get desktopUnpinWindow => '창 고정 해제';
+
+  @override
+  String get desktopWindowPinError => '창의 항상 위 상태를 변경하지 못했습니다.';
 
   @override
   String get linuxHideTitleBarDescription =>
@@ -16640,6 +16552,334 @@ class AppLocalizationsKo extends AppLocalizations {
   String get themePaletteCustom => '사용자 지정';
 
   @override
+  String get statsPageClose => '닫기';
+
+  @override
+  String get statsPageRangeToday => '오늘';
+
+  @override
+  String get statsPageRangeLast7Days => '7일';
+
+  @override
+  String get statsPageRangeThisMonth => '이번 달';
+
+  @override
+  String get statsPageTabOverview => '개요';
+
+  @override
+  String get statsPageTabRequests => '요청 내역';
+
+  @override
+  String get statsPageHeatMessages => '메시지';
+
+  @override
+  String get statsPageMetricTokens => '토큰';
+
+  @override
+  String get statsPageMetricCost => '비용';
+
+  @override
+  String get statsPageMetricRequests => '요청 수';
+
+  @override
+  String statsPageHeatmapSummary(int active, int streak) {
+    return '지난 1년 · 활동 $active일 · 최장 연속 $streak일';
+  }
+
+  @override
+  String get statsPageCostTitle => '지출';
+
+  @override
+  String statsPageCostChange(String change) {
+    return '이전 기간 대비 $change';
+  }
+
+  @override
+  String statsPageRequestCount(String count) {
+    return '요청 $count회';
+  }
+
+  @override
+  String statsPageRequestTimes(String count) {
+    return '$count회';
+  }
+
+  @override
+  String statsPageTokenCount(String count) {
+    return '토큰 $count개';
+  }
+
+  @override
+  String statsPageCacheHit(String rate) {
+    return '캐시 적중 $rate';
+  }
+
+  @override
+  String get statsPageByProvider => '공급자별';
+
+  @override
+  String get statsPageByModel => '모델별';
+
+  @override
+  String get statsPageByPurpose => '용도별';
+
+  @override
+  String get statsPageByAssistant => '어시스턴트별';
+
+  @override
+  String get statsPageDimensionProvider => '공급자';
+
+  @override
+  String get statsPageOther => '기타';
+
+  @override
+  String get statsPageTrendTitle => '추세';
+
+  @override
+  String get statsPageCompositionTitle => '토큰 구성';
+
+  @override
+  String get statsPageUncachedInput => '캐시 미적용 입력';
+
+  @override
+  String get statsPageCacheRead => '캐시 읽기';
+
+  @override
+  String get statsPageCacheWrite => '캐시 쓰기';
+
+  @override
+  String get statsPageOutput => '출력';
+
+  @override
+  String get statsPageReasoning => '그중 추론';
+
+  @override
+  String get statsPageCacheHint =>
+      '캐시 읽기는 캐시 가격으로 청구되므로 적중률이 높을수록 같은 입력이 더 저렴해집니다.';
+
+  @override
+  String get statsPagePurposeTitle => '용도';
+
+  @override
+  String get statsPagePurposeHint => '채팅 외 요청도 여기에 포함됩니다';
+
+  @override
+  String get statsPagePurposeChat => '채팅';
+
+  @override
+  String get statsPagePurposeToolRound => '도구 후속 라운드';
+
+  @override
+  String get statsPagePurposeTitleGeneration => '제목 생성';
+
+  @override
+  String get statsPagePurposeSummary => '요약';
+
+  @override
+  String get statsPagePurposeTranslate => '번역';
+
+  @override
+  String get statsPagePurposeOcr => 'OCR';
+
+  @override
+  String get statsPagePurposeSuggestion => '추천 질문';
+
+  @override
+  String get statsPagePurposeMemory => '메모리';
+
+  @override
+  String get statsPagePurposeCompression => '컨텍스트 압축';
+
+  @override
+  String get statsPagePurposeScheduled => '예약 작업';
+
+  @override
+  String get statsPagePurposeMedia => '창작';
+
+  @override
+  String get statsPageModelTitle => '모델';
+
+  @override
+  String get statsPageRequestsColumn => '요청';
+
+  @override
+  String get statsPageInputColumn => '입력';
+
+  @override
+  String get statsPageOutputColumn => '출력';
+
+  @override
+  String get statsPageCacheHitColumn => '캐시 적중';
+
+  @override
+  String get statsPageSpeedColumn => '평균 속도';
+
+  @override
+  String get statsPageCostColumn => '비용';
+
+  @override
+  String get statsPageTimeColumn => '시간';
+
+  @override
+  String get statsPageDurationColumn => '소요 시간';
+
+  @override
+  String statsPageSpeedValue(String speed) {
+    return '$speed tok/s';
+  }
+
+  @override
+  String get statsPageEstimatedHint => '≈는 공급자가 사용량을 보고하지 않아 로컬에서 추정했음을 의미합니다.';
+
+  @override
+  String get statsPageUnpriced => '가격 미설정';
+
+  @override
+  String get statsPageSetPrice => '가격 설정';
+
+  @override
+  String get statsPageShowMore => '더 보기';
+
+  @override
+  String get statsPageShowLess => '접기';
+
+  @override
+  String get statsPageConversationTitle => '대화 순위';
+
+  @override
+  String get statsPageModelUsageTitle => '모델 사용량';
+
+  @override
+  String get statsPageAssistantUsageTitle => '어시스턴트 사용량';
+
+  @override
+  String get statsPageTopicVolumeTitle => '토픽 내용량';
+
+  @override
+  String get statsPageTopicColumn => '토픽';
+
+  @override
+  String get statsPageMessagesColumn => '메시지 수';
+
+  @override
+  String get statsPageTopicsColumn => '토픽 수';
+
+  @override
+  String get statsPageShowAll => '전체 보기';
+
+  @override
+  String get statsPageRankEmpty => '아직 없음';
+
+  @override
+  String get statsPageDeletedConversation => '삭제된 대화';
+
+  @override
+  String get statsPageDeletedAssistant => '삭제된 어시스턴트';
+
+  @override
+  String get statsPageQuotaTitle => '구독 할당량';
+
+  @override
+  String get statsPageEmptyBody =>
+      '다음 메시지부터 사용량이 기록됩니다. 대화를 삭제해도 이미 발생한 사용량은 지워지지 않습니다.';
+
+  @override
+  String statsPageUnpricedNotice(int count, String tokens) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '모델 $count개에 가격이 없어',
+      one: '모델 1개에 가격이 없어',
+    );
+    return '$_temp0 $tokens 토큰이 비용에 포함되지 않았습니다.';
+  }
+
+  @override
+  String statsPageOtherCurrencyNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 요청이',
+      one: '1개 요청이',
+    );
+    return '$_temp0 다른 통화로 책정되어 포함되지 않았습니다. 환율을 설정하면 포함됩니다.';
+  }
+
+  @override
+  String get statsPageFootnote =>
+      '비용은 설정한 가격, 배율, 환율을 기준으로 로컬에서 추정됩니다. 공급자의 청구서가 기준입니다.';
+
+  @override
+  String get statsPageReprice => '현재 가격으로 다시 계산';
+
+  @override
+  String get statsPageRepriceBody =>
+      '선택한 기간의 비용을 현재 모델 가격, 공급자 배율, 환율로 다시 계산합니다. 모델 가격이 더 이상 없는 요청은 기존 비용을 유지합니다.';
+
+  @override
+  String get statsPageCurrencyTitle => '표시 통화';
+
+  @override
+  String get statsPageCurrencyRateLabel => '환율';
+
+  @override
+  String get statsPageCurrencyRateHint =>
+      '다른 통화로 표시된 모델 가격을 환산하는 데 사용됩니다. 비워 두면 환산하지 않습니다.';
+
+  @override
+  String get statsPageRequestStopped => '중지됨';
+
+  @override
+  String get statsPageRequestFailed => '실패';
+
+  @override
+  String get statsPageRequestBackfilled => '기록';
+
+  @override
+  String providerPricingTitle(String name) {
+    return '가격 책정 · $name';
+  }
+
+  @override
+  String get providerPricingEntry => '가격 책정';
+
+  @override
+  String get providerPricingRateLabel => '가격 배율';
+
+  @override
+  String get providerPricingRateSuffix => '× 모델 표시 가격';
+
+  @override
+  String get providerPricingRateHint =>
+      '이 공급자가 모델의 정가 대비 청구하는 비율입니다. 1은 정가를 의미합니다.';
+
+  @override
+  String get providerPricingTopUpLabel => '충전 환율';
+
+  @override
+  String get providerPricingTopUpSuffix => '= 1 크레딧';
+
+  @override
+  String get providerPricingTopUpHint =>
+      '이 공급자의 크레딧 1단위에 실제로 지불한 금액입니다. 비워 두면 정가 통화로 표시됩니다.';
+
+  @override
+  String get providerPricingExampleTitle => '백만 토큰당 \$1.00로 표시된 모델의 실제 비용';
+
+  @override
+  String get providerPricingExampleList => '정가 기준';
+
+  @override
+  String providerPricingExampleRate(String rate) {
+    return '× 가격 배율 $rate';
+  }
+
+  @override
+  String providerPricingExampleTopUp(String rate) {
+    return '× 충전 환율 $rate';
+  }
+
+  @override
   String get compressionNativeImported => '서버 측 압축 결과 불러옴';
 
   @override
@@ -18458,4 +18698,376 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creationChatImageReady => '이미지가 생성되었습니다';
+
+  @override
+  String get conversationSearchHint => '주제 및 메시지 검색';
+
+  @override
+  String get conversationSearchCancel => '취소';
+
+  @override
+  String get conversationSearchScopeAll => '모든 어시스턴트';
+
+  @override
+  String get conversationSearchRecentQueries => '최근 검색';
+
+  @override
+  String get conversationSearchClearRecent => '지우기';
+
+  @override
+  String get conversationSearchRecentTopics => '최근 주제';
+
+  @override
+  String get conversationSearchTopicsSection => '주제';
+
+  @override
+  String get conversationSearchMessagesSection => '메시지';
+
+  @override
+  String conversationSearchShowAllTopics(int count) {
+    return '주제 $count개 모두 표시';
+  }
+
+  @override
+  String conversationSearchMoreMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '일치 항목 $count개 더 있음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conversationSearchCollapse => '접기';
+
+  @override
+  String conversationSearchHiddenMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '일치 항목 $count개 더 표시되지 않음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conversationSearchRoleUser => '나: ';
+
+  @override
+  String get conversationSearchRoleAssistant => '어시스턴트: ';
+
+  @override
+  String get conversationSearchIndexingTitle => '메시지 기록 색인 생성 중';
+
+  @override
+  String get conversationSearchIndexingBody =>
+      '한 번만 수행됩니다. 계속 입력하거나 나가셔도 됩니다. 지금까지 색인된 메시지는 아래에 표시됩니다.';
+
+  @override
+  String conversationSearchNoResultsTitle(String query) {
+    return '“$query”에 대한 결과 없음';
+  }
+
+  @override
+  String conversationSearchNoResultsInAssistant(String assistant) {
+    return '$assistant의 주제 제목과 메시지에 이 단어가 없습니다.';
+  }
+
+  @override
+  String get conversationSearchNoResultsAnywhere =>
+      '어떤 주제 제목이나 메시지에도 이 단어가 없습니다.';
+
+  @override
+  String get conversationSearchSearchAll => '모든 어시스턴트에서 검색';
+
+  @override
+  String conversationSearchTruncated(int count) {
+    return '최근 일치 메시지 $count개만 표시됩니다. 단어를 추가하여 검색 범위를 좁히세요.';
+  }
+
+  @override
+  String conversationSearchSummary(int topics, String messages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      topics,
+      locale: localeName,
+      other: '주제 $topics개',
+    );
+    return '$_temp0 · 메시지 $messages개';
+  }
+
+  @override
+  String get conversationSearchKeySelect => '선택';
+
+  @override
+  String get conversationSearchKeyOpen => '열기';
+
+  @override
+  String get conversationSearchKeyScope => '범위 전환';
+
+  @override
+  String get conversationSearchKeyClose => '닫기';
+
+  @override
+  String get appUpdateSection => '소프트웨어 업데이트';
+
+  @override
+  String appUpdateAboutVersion(String version, String build, String system) {
+    return '버전 $version ($build) · $system';
+  }
+
+  @override
+  String get appUpdateOther => '기타';
+
+  @override
+  String get appUpdateCheck => '업데이트 확인';
+
+  @override
+  String get appUpdateChecking => '확인 중…';
+
+  @override
+  String appUpdateLastCheck(String time) {
+    return '마지막 확인 $time';
+  }
+
+  @override
+  String get appUpdateLatest => '최신 버전입니다';
+
+  @override
+  String get appUpdateCheckFailed => '업데이트 서버에 연결할 수 없습니다';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return '$version 사용 가능';
+  }
+
+  @override
+  String get appUpdateAuto => '자동으로 업데이트 확인';
+
+  @override
+  String get appUpdateAutoHint => '시작할 때 한 번 확인하고 새 버전이 있으면 사이드바에 표시합니다';
+
+  @override
+  String appUpdateNew(String version) {
+    return '새 버전 $version';
+  }
+
+  @override
+  String appUpdateCurrent(String version) {
+    return '현재 $version';
+  }
+
+  @override
+  String get appUpdateView => '보기';
+
+  @override
+  String get appUpdateUpdate => '업데이트';
+
+  @override
+  String get appUpdateStoreHint => 'App Store에서 업데이트';
+
+  @override
+  String get appUpdateReleaseHint => '릴리스 페이지에서 업데이트';
+
+  @override
+  String appUpdateDownloading(String version) {
+    return '$version 다운로드 중';
+  }
+
+  @override
+  String get appUpdateProgress => '다운로드 중';
+
+  @override
+  String appUpdateRemaining(int seconds) {
+    return '약 $seconds초 남음';
+  }
+
+  @override
+  String get appUpdateReady => '업데이트 준비 완료';
+
+  @override
+  String appUpdateRestartHint(String version) {
+    return '재시작하여 $version(으)로 업데이트';
+  }
+
+  @override
+  String appUpdateInstallHint(String version) {
+    return '설치하여 $version(으)로 업데이트';
+  }
+
+  @override
+  String get appUpdateRestart => '재시작';
+
+  @override
+  String get appUpdateInstall => '설치';
+
+  @override
+  String appUpdateManualTitle(String version) {
+    return '$version 다운로드 완료';
+  }
+
+  @override
+  String get appUpdateManualHint => '수동 설치가 필요합니다';
+
+  @override
+  String get appUpdateInterrupted => '다운로드 중단됨';
+
+  @override
+  String appUpdatePartial(String size) {
+    return '$size 다운로드됨 · 이어서 받을 수 있음';
+  }
+
+  @override
+  String get appUpdateResume => '이어서 받기';
+
+  @override
+  String get appUpdateCancelDownload => '다운로드 취소';
+
+  @override
+  String get appUpdateSkip => '이 버전 건너뛰기';
+
+  @override
+  String get appUpdateLater => '나중에';
+
+  @override
+  String get appUpdateDownload => '업데이트 다운로드';
+
+  @override
+  String get appUpdateDownloadInstall => '다운로드 및 설치';
+
+  @override
+  String get appUpdateStore => 'App Store에서 업데이트';
+
+  @override
+  String get appUpdateBackground => '백그라운드에서 계속';
+
+  @override
+  String get appUpdateDownloaded => '다운로드 완료';
+
+  @override
+  String get appUpdateRestartInstall => '재시작 및 업데이트';
+
+  @override
+  String appUpdateInterruptedHint(String size) {
+    return '다운로드가 중단되었습니다. 이미 다운로드한 $size은(는) 유지되므로 이어서 받을 수 있습니다.';
+  }
+
+  @override
+  String get appUpdateResumeDownload => '다운로드 계속';
+
+  @override
+  String get appUpdateReleaseLink => '릴리스 페이지에서 다운로드';
+
+  @override
+  String get appUpdateManual => '자동 설치를 사용할 수 없음';
+
+  @override
+  String get appUpdateManualMac =>
+      '다운로드한 디스크 이미지를 열고 Kelivo를 응용 프로그램 폴더로 드래그하세요.';
+
+  @override
+  String get appUpdateManualDesktop => '다운로드한 패키지를 열어 이 업데이트 설치를 완료하세요.';
+
+  @override
+  String get appUpdateOpenPackage => '패키지 열기';
+
+  @override
+  String appUpdateInstalling(String version) {
+    return '$version 설치 중';
+  }
+
+  @override
+  String get appUpdateReopen => 'Kelivo가 자동으로 다시 열립니다';
+
+  @override
+  String get appUpdateAndroidHint =>
+      '메시지가 표시되면 패키지 설치 프로그램을 선택하세요. 설치하는 동안 Kelivo가 종료됩니다. 설치가 완료되면 열기를 눌러 대화로 돌아오세요.';
+
+  @override
+  String get appUpdatePermission => 'Kelivo의 업데이트 설치 허용';
+
+  @override
+  String get appUpdatePermissionHint =>
+      'Android에서 Kelivo가 자체 업데이트를 설치하려면 “알 수 없는 앱 설치” 권한이 필요합니다.';
+
+  @override
+  String get appUpdatePermissionOpen => '설정 열기';
+
+  @override
+  String get appUpdatePermissionLater => '나중에';
+
+  @override
+  String appUpdateBusy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '답변 $count개가 생성 중입니다',
+      one: '답변 1개가 생성 중입니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appUpdateBusyHint =>
+      '지금 다시 시작하면 답변이 중단됩니다. 답변이 끝날 때까지 기다린 후 Kelivo가 자동으로 다시 시작하고 업데이트할 수 있습니다.';
+
+  @override
+  String get appUpdateRestartNow => '그래도 다시 시작';
+
+  @override
+  String get appUpdateWait => '답변 완료 후 다시 시작';
+
+  @override
+  String get appUpdateWaiting => '답변 완료 대기 중';
+
+  @override
+  String appUpdateInstalled(String version) {
+    return '$version(으)로 업데이트됨';
+  }
+
+  @override
+  String get appUpdateWhatsNew => '변경 사항 보기';
+
+  @override
+  String appUpdateNotes(String version) {
+    return 'Kelivo $version의 새로운 기능';
+  }
+
+  @override
+  String get appUpdateAllNotes => 'GitHub에서 전체 릴리스 보기';
+
+  @override
+  String get appUpdateDone => '확인';
+
+  @override
+  String appUpdateDate(String date) {
+    return '$date 출시';
+  }
+
+  @override
+  String get appUpdateOpenFailed => '설치 프로그램이나 링크를 열 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get appUpdateInvalidPackage => '잘못된 업데이트 패키지';
+
+  @override
+  String get appUpdateInvalidHint =>
+      '이 패키지는 이번 업데이트에 사용할 수 없습니다. 새로 다운로드하여 다시 시도하세요.';
+
+  @override
+  String get appUpdateDownloadAgain => '다시 다운로드';
+
+  @override
+  String get appUpdateManualLinux =>
+      '폴더를 열고 새 AppImage를 Kelivo를 보관하는 쓰기 가능한 위치로 옮긴 후, 그곳에서 실행하세요.';
+
+  @override
+  String get appUpdateOpenFolder => '폴더 열기';
+
+  @override
+  String get appUpdateCannotRead => '디스크 이미지를 열 수 없습니다';
+
+  @override
+  String get appUpdateCannotReadHint =>
+      '다운로드한 파일은 그대로 유지됩니다. 설치를 다시 시도하거나 새로 다운로드하세요.';
 }

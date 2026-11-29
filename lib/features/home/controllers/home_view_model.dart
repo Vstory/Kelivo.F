@@ -1,3 +1,4 @@
+import '../../../core/models/usage_event.dart';
 import '../../../core/models/native_compaction.dart';
 import '../../../core/models/provider_oauth.dart';
 import '../../../core/models/carried_original.dart';
@@ -1232,6 +1233,9 @@ class HomeViewModel extends ChangeNotifier {
 
   void _commitConversationSwitch(PreparedConversationSwitch prepared) {
     final id = prepared.conversation.id;
+    // Capture the outgoing reply while its window is still installed. The
+    // target is ready to show even if the checkpoint writer is busy.
+    _chatActions.saveProgressOnNavigation(currentConversation);
     _chatService.setCurrentConversation(id);
     _syncContextUsageConversation(id);
     _chatController.commitConversationWindow(
@@ -1654,6 +1658,11 @@ class HomeViewModel extends ChangeNotifier {
                 ),
       generate: (prompt, requestId, maxTokens, onUsage) =>
           ChatApiService.generateMessage(
+            attribution: UsageAttribution(
+              UsagePurpose.compression,
+              conversationId: conversationId,
+              assistantId: assistant?.id,
+            ),
             conversationId: conversationId,
             requestId: requestId,
             config: config,
@@ -1932,6 +1941,11 @@ class HomeViewModel extends ChangeNotifier {
 
     try {
       final title = (await ChatApiService.generateText(
+        attribution: UsageAttribution(
+          UsagePurpose.title,
+          conversationId: convo.id,
+          assistantId: convo.assistantId,
+        ),
         conversationId: convo.id,
         config: cfg,
         modelId: mdlId,
@@ -2046,6 +2060,11 @@ class HomeViewModel extends ChangeNotifier {
 
     try {
       final summary = (await ChatApiService.generateText(
+        attribution: UsageAttribution(
+          UsagePurpose.summary,
+          conversationId: convo.id,
+          assistantId: convo.assistantId,
+        ),
         conversationId: convo.id,
         config: cfg,
         modelId: mdlId,

@@ -397,13 +397,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsPageRangeAllTime => '全部';
 
   @override
-  String get statsPageRangeLast30Days => '最近 30 天';
-
-  @override
-  String get statsPageRangePreviousMonth => '上个月';
-
-  @override
-  String get statsPageRangePreviousQuarter => '上个季度';
+  String get statsPageRangeLast30Days => '30 天';
 
   @override
   String get statsPageRangeCustom => '自定义';
@@ -418,71 +412,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsPageHeatmapMore => '多';
 
   @override
-  String get statsPageSummaryTitle => '总览';
-
-  @override
-  String get statsPageTotalConversations => '总对话数';
-
-  @override
-  String get statsPageTotalMessages => '总消息数';
-
-  @override
-  String get statsPageInputTokens => '输入 Tokens';
-
-  @override
-  String get statsPageOutputTokens => '输出 Tokens';
-
-  @override
-  String get statsPageCachedTokens => '缓存 Tokens';
-
-  @override
-  String get statsPageLaunchCount => '应用启动次数';
-
-  @override
-  String statsPageCost(String currency) {
-    return '费用 ($currency)';
-  }
-
-  @override
-  String statsPageModelsWithoutPricing(int count) {
-    return '$count 个模型无定价';
-  }
-
-  @override
-  String get statsPageUsageTrendTitle => '用量趋势';
-
-  @override
-  String get statsPageModelUsageTitle => '模型使用率';
-
-  @override
-  String get statsPageAssistantUsageTitle => '助手使用率';
-
-  @override
-  String get statsPageTopicVolumeTitle => '话题内容量';
-
-  @override
   String get statsPageModelColumn => '模型';
 
   @override
   String get statsPageAssistantColumn => '助手';
 
   @override
-  String get statsPageTopicColumn => '话题';
-
-  @override
-  String get statsPageMessagesColumn => '消息数';
-
-  @override
-  String get statsPageTopicsColumn => '话题数';
-
-  @override
-  String get statsPageEmptyTitle => '暂无统计数据';
-
-  @override
-  String get statsPageShowAllTooltip => '查看全部';
-
-  @override
-  String get statsPageClose => '关闭';
+  String get statsPageEmptyTitle => '还没有用量记录';
 
   @override
   String get statsPageUnknownProvider => '未知供应商';
@@ -3191,49 +3127,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sideDrawerDateFullPattern => 'yyyy年M月d日';
 
   @override
-  String get sideDrawerSearchHint => '搜索当前助手';
-
-  @override
   String get sideDrawerSearchAssistantsHint => '搜索助手';
-
-  @override
-  String get sideDrawerTopicSearchModeLabel => '话题模式';
-
-  @override
-  String get sideDrawerGlobalSearchModeLabel => '全局模式';
-
-  @override
-  String get sideDrawerSearchModeSwipeToTopicHint => '左/右滑搜索栏切换到话题搜索';
-
-  @override
-  String get sideDrawerSearchModeSwipeToGlobalHint => '左/右滑搜索栏切换到全局搜索';
-
-  @override
-  String get sideDrawerGlobalSearchHint => '搜索全部会话';
-
-  @override
-  String get sideDrawerGlobalSearchEmptyHint => '在标题和消息中全局搜索';
-
-  @override
-  String get sideDrawerGlobalSearchNoResults => '没有匹配的会话';
-
-  @override
-  String sideDrawerGlobalSearchResultCount(int count) {
-    return '共 $count 条结果';
-  }
-
-  @override
-  String sideDrawerUpdateTitle(String version) {
-    return '发现新版本：$version';
-  }
-
-  @override
-  String sideDrawerUpdateTitleWithBuild(String version, int build) {
-    return '发现新版本：$version ($build)';
-  }
-
-  @override
-  String get sideDrawerLinkCopied => '已复制下载链接';
 
   @override
   String get sideDrawerPinnedLabel => '置顶';
@@ -4346,6 +4240,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get providerDetailPageModelsTab => '模型';
+
+  @override
+  String get providerDetailPageMore => '更多';
 
   @override
   String get providerDetailPageCustomRequestTitle => '自定义请求';
@@ -5576,9 +5473,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '关闭侧边栏时不折叠助手列表';
 
   @override
-  String get displaySettingsPageShowUpdatesTitle => '显示更新';
-
-  @override
   String get displaySettingsPageShowUpdatesSubtitle => '显示应用更新通知';
 
   @override
@@ -5660,6 +5554,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get displaySettingsPageLongPasteAsFileThresholdUnit => '字符';
 
   @override
+  String get textAttachmentReadLimitTitle => '纯文本附件读取上限（MiB）';
+
+  @override
+  String get textAttachmentReadLimitHint => '请输入正整数。文件超过此大小时，只发送开头的内容。';
+
+  @override
   String get displaySettingsPageSendShortcutTitle => '发送快捷键';
 
   @override
@@ -5719,6 +5619,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get linuxHideTitleBarTitle => '隐藏系统标题栏';
+
+  @override
+  String get desktopShowWindowPinButton => '显示窗口置顶按钮';
+
+  @override
+  String get desktopShowWindowPinButtonDescription =>
+      '窗口置顶会持续到你手动取消或退出 Kelivo，隐藏按钮后仍然有效。';
+
+  @override
+  String get desktopPinWindow => '保持窗口置顶';
+
+  @override
+  String get desktopUnpinWindow => '取消窗口置顶';
+
+  @override
+  String get desktopWindowPinError => '更改窗口置顶状态失败。';
 
   @override
   String get linuxHideTitleBarDescription => '同时隐藏窗口按钮。请通过窗口管理器移动、调整大小和关闭窗口。';
@@ -16246,6 +16162,316 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themePaletteCustom => '自定义';
 
   @override
+  String get statsPageClose => '关闭';
+
+  @override
+  String get statsPageRangeToday => '今天';
+
+  @override
+  String get statsPageRangeLast7Days => '7 天';
+
+  @override
+  String get statsPageRangeThisMonth => '本月';
+
+  @override
+  String get statsPageTabOverview => '概览';
+
+  @override
+  String get statsPageTabRequests => '请求明细';
+
+  @override
+  String get statsPageHeatMessages => '消息';
+
+  @override
+  String get statsPageMetricTokens => 'Token';
+
+  @override
+  String get statsPageMetricCost => '费用';
+
+  @override
+  String get statsPageMetricRequests => '请求数';
+
+  @override
+  String statsPageHeatmapSummary(int active, int streak) {
+    return '过去一年 · 活跃 $active 天 · 最长连续 $streak 天';
+  }
+
+  @override
+  String get statsPageCostTitle => '本期花费';
+
+  @override
+  String statsPageCostChange(String change) {
+    return '较上期 $change';
+  }
+
+  @override
+  String statsPageRequestCount(String count) {
+    return '$count 次请求';
+  }
+
+  @override
+  String statsPageRequestTimes(String count) {
+    return '$count 次';
+  }
+
+  @override
+  String statsPageTokenCount(String count) {
+    return '$count tokens';
+  }
+
+  @override
+  String statsPageCacheHit(String rate) {
+    return '缓存命中 $rate';
+  }
+
+  @override
+  String get statsPageByProvider => '按供应商';
+
+  @override
+  String get statsPageByModel => '按模型';
+
+  @override
+  String get statsPageByPurpose => '按用途';
+
+  @override
+  String get statsPageByAssistant => '按助手';
+
+  @override
+  String get statsPageDimensionProvider => '供应商';
+
+  @override
+  String get statsPageOther => '其他';
+
+  @override
+  String get statsPageTrendTitle => '趋势';
+
+  @override
+  String get statsPageCompositionTitle => 'Token 构成';
+
+  @override
+  String get statsPageUncachedInput => '未命中缓存的输入';
+
+  @override
+  String get statsPageCacheRead => '缓存读取';
+
+  @override
+  String get statsPageCacheWrite => '缓存写入';
+
+  @override
+  String get statsPageOutput => '输出';
+
+  @override
+  String get statsPageReasoning => '其中推理';
+
+  @override
+  String get statsPageCacheHint => '缓存读取按缓存价计费，命中越高，同样的输入越便宜。';
+
+  @override
+  String get statsPagePurposeTitle => '用途';
+
+  @override
+  String get statsPagePurposeHint => '聊天之外的请求也在这里';
+
+  @override
+  String get statsPagePurposeChat => '聊天';
+
+  @override
+  String get statsPagePurposeToolRound => '工具续轮';
+
+  @override
+  String get statsPagePurposeTitleGeneration => '标题生成';
+
+  @override
+  String get statsPagePurposeSummary => '摘要';
+
+  @override
+  String get statsPagePurposeTranslate => '翻译';
+
+  @override
+  String get statsPagePurposeOcr => 'OCR';
+
+  @override
+  String get statsPagePurposeSuggestion => '对话建议';
+
+  @override
+  String get statsPagePurposeMemory => '记忆';
+
+  @override
+  String get statsPagePurposeCompression => '上下文压缩';
+
+  @override
+  String get statsPagePurposeScheduled => '定时任务';
+
+  @override
+  String get statsPagePurposeMedia => '创作';
+
+  @override
+  String get statsPageModelTitle => '模型';
+
+  @override
+  String get statsPageRequestsColumn => '请求';
+
+  @override
+  String get statsPageInputColumn => '输入';
+
+  @override
+  String get statsPageOutputColumn => '输出';
+
+  @override
+  String get statsPageCacheHitColumn => '缓存命中';
+
+  @override
+  String get statsPageSpeedColumn => '平均速度';
+
+  @override
+  String get statsPageCostColumn => '费用';
+
+  @override
+  String get statsPageTimeColumn => '时间';
+
+  @override
+  String get statsPageDurationColumn => '耗时';
+
+  @override
+  String statsPageSpeedValue(String speed) {
+    return '$speed tok/s';
+  }
+
+  @override
+  String get statsPageEstimatedHint => '≈ 表示供应商没有回报用量，由本地估算。';
+
+  @override
+  String get statsPageUnpriced => '未定价';
+
+  @override
+  String get statsPageSetPrice => '设置价格';
+
+  @override
+  String get statsPageShowMore => '显示更多';
+
+  @override
+  String get statsPageShowLess => '收起';
+
+  @override
+  String get statsPageConversationTitle => '会话排行';
+
+  @override
+  String get statsPageModelUsageTitle => '模型使用率';
+
+  @override
+  String get statsPageAssistantUsageTitle => '助手使用率';
+
+  @override
+  String get statsPageTopicVolumeTitle => '话题内容量';
+
+  @override
+  String get statsPageTopicColumn => '话题';
+
+  @override
+  String get statsPageMessagesColumn => '消息数';
+
+  @override
+  String get statsPageTopicsColumn => '话题数';
+
+  @override
+  String get statsPageShowAll => '查看全部';
+
+  @override
+  String get statsPageRankEmpty => '暂无数据';
+
+  @override
+  String get statsPageDeletedConversation => '已删除的会话';
+
+  @override
+  String get statsPageDeletedAssistant => '已删除的助手';
+
+  @override
+  String get statsPageQuotaTitle => '订阅额度';
+
+  @override
+  String get statsPageEmptyBody => '发出下一条消息后，这里开始记账。删除会话不会抹掉已经产生的用量。';
+
+  @override
+  String statsPageUnpricedNotice(int count, String tokens) {
+    return '$count 个模型没有价格，$tokens tokens 未计入花费。';
+  }
+
+  @override
+  String statsPageOtherCurrencyNotice(int count) {
+    return '$count 次请求按其他币种计价，未计入花费。设置汇率后即可计入。';
+  }
+
+  @override
+  String get statsPageFootnote => '费用按你设置的价格、倍率与汇率在本地估算，以供应商账单为准。';
+
+  @override
+  String get statsPageReprice => '按当前价格重算';
+
+  @override
+  String get statsPageRepriceBody =>
+      '将用当前的模型价格、供应商倍率和汇率重新计算所选时间段内的费用。模型已没有价格的请求保留原费用。';
+
+  @override
+  String get statsPageCurrencyTitle => '显示币种';
+
+  @override
+  String get statsPageCurrencyRateLabel => '汇率';
+
+  @override
+  String get statsPageCurrencyRateHint => '用于换算以另一种币种标价的模型。留空则不换算。';
+
+  @override
+  String get statsPageRequestStopped => '已停止';
+
+  @override
+  String get statsPageRequestFailed => '失败';
+
+  @override
+  String get statsPageRequestBackfilled => '历史';
+
+  @override
+  String providerPricingTitle(String name) {
+    return '计价 · $name';
+  }
+
+  @override
+  String get providerPricingEntry => '计价';
+
+  @override
+  String get providerPricingRateLabel => '价格倍率';
+
+  @override
+  String get providerPricingRateSuffix => '× 模型标价';
+
+  @override
+  String get providerPricingRateHint => '该供应商相对模型标价的计费系数，1 表示按标价。';
+
+  @override
+  String get providerPricingTopUpLabel => '充值汇率';
+
+  @override
+  String get providerPricingTopUpSuffix => '= 1 站内额度';
+
+  @override
+  String get providerPricingTopUpHint => '1 单位站内额度实际花了你多少钱。留空则按标价币种显示。';
+
+  @override
+  String get providerPricingExampleTitle => '标价 \$1.00 / 百万 tokens 的模型，实际按';
+
+  @override
+  String get providerPricingExampleList => '按标价';
+
+  @override
+  String providerPricingExampleRate(String rate) {
+    return '× 价格倍率 $rate';
+  }
+
+  @override
+  String providerPricingExampleTopUp(String rate) {
+    return '× 充值汇率 $rate';
+  }
+
+  @override
   String get compressionNativeImported => '已载入服务端压缩结果';
 
   @override
@@ -17959,6 +18185,351 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creationChatImageReady => '图像已生成';
+
+  @override
+  String get conversationSearchHint => '搜索话题和消息';
+
+  @override
+  String get conversationSearchCancel => '取消';
+
+  @override
+  String get conversationSearchScopeAll => '全部助手';
+
+  @override
+  String get conversationSearchRecentQueries => '最近搜索';
+
+  @override
+  String get conversationSearchClearRecent => '清除';
+
+  @override
+  String get conversationSearchRecentTopics => '最近话题';
+
+  @override
+  String get conversationSearchTopicsSection => '话题';
+
+  @override
+  String get conversationSearchMessagesSection => '消息';
+
+  @override
+  String conversationSearchShowAllTopics(int count) {
+    return '显示全部 $count 个话题';
+  }
+
+  @override
+  String conversationSearchMoreMatches(int count) {
+    return '另外 $count 处匹配';
+  }
+
+  @override
+  String get conversationSearchCollapse => '收起';
+
+  @override
+  String conversationSearchHiddenMatches(int count) {
+    return '还有 $count 处匹配未显示';
+  }
+
+  @override
+  String get conversationSearchRoleUser => '你：';
+
+  @override
+  String get conversationSearchRoleAssistant => '助手：';
+
+  @override
+  String get conversationSearchIndexingTitle => '正在为历史消息建立搜索索引';
+
+  @override
+  String get conversationSearchIndexingBody => '只需要做一次，可以继续输入或离开。已建好的部分先显示在下面。';
+
+  @override
+  String conversationSearchNoResultsTitle(String query) {
+    return '没有找到「$query」';
+  }
+
+  @override
+  String conversationSearchNoResultsInAssistant(String assistant) {
+    return '「$assistant」的话题标题和消息里都没有这个词。';
+  }
+
+  @override
+  String get conversationSearchNoResultsAnywhere => '所有话题标题和消息里都没有这个词。';
+
+  @override
+  String get conversationSearchSearchAll => '在全部助手中搜索';
+
+  @override
+  String conversationSearchTruncated(int count) {
+    return '只显示最近的 $count 条匹配消息，加几个关键词可以缩小范围。';
+  }
+
+  @override
+  String conversationSearchSummary(int topics, String messages) {
+    return '$topics 个话题 · $messages 条消息';
+  }
+
+  @override
+  String get conversationSearchKeySelect => '选择';
+
+  @override
+  String get conversationSearchKeyOpen => '打开';
+
+  @override
+  String get conversationSearchKeyScope => '切换范围';
+
+  @override
+  String get conversationSearchKeyClose => '关闭';
+
+  @override
+  String get appUpdateSection => '软件更新';
+
+  @override
+  String appUpdateAboutVersion(String version, String build, String system) {
+    return '版本 $version ($build) · $system';
+  }
+
+  @override
+  String get appUpdateOther => '其他';
+
+  @override
+  String get appUpdateCheck => '检查更新';
+
+  @override
+  String get appUpdateChecking => '正在检查…';
+
+  @override
+  String appUpdateLastCheck(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String get appUpdateLatest => '已是最新版本';
+
+  @override
+  String get appUpdateCheckFailed => '连不上更新服务器';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return '$version 可用';
+  }
+
+  @override
+  String get appUpdateAuto => '自动检查更新';
+
+  @override
+  String get appUpdateAutoHint => '启动时检查一次，有新版本时在侧边栏提示';
+
+  @override
+  String appUpdateNew(String version) {
+    return '新版本 $version';
+  }
+
+  @override
+  String appUpdateCurrent(String version) {
+    return '当前 $version';
+  }
+
+  @override
+  String get appUpdateView => '查看';
+
+  @override
+  String get appUpdateUpdate => '更新';
+
+  @override
+  String get appUpdateStoreHint => '在 App Store 更新';
+
+  @override
+  String get appUpdateReleaseHint => '前往发布页更新';
+
+  @override
+  String appUpdateDownloading(String version) {
+    return '正在下载 $version';
+  }
+
+  @override
+  String get appUpdateProgress => '正在下载';
+
+  @override
+  String appUpdateRemaining(int seconds) {
+    return '剩余约 $seconds 秒';
+  }
+
+  @override
+  String get appUpdateReady => '更新已就绪';
+
+  @override
+  String appUpdateRestartHint(String version) {
+    return '重启后升级到 $version';
+  }
+
+  @override
+  String appUpdateInstallHint(String version) {
+    return '安装后升级到 $version';
+  }
+
+  @override
+  String get appUpdateRestart => '重启';
+
+  @override
+  String get appUpdateInstall => '安装';
+
+  @override
+  String appUpdateManualTitle(String version) {
+    return '$version 已下载';
+  }
+
+  @override
+  String get appUpdateManualHint => '需要手动安装';
+
+  @override
+  String get appUpdateInterrupted => '下载中断';
+
+  @override
+  String appUpdatePartial(String size) {
+    return '已下载 $size，可以继续';
+  }
+
+  @override
+  String get appUpdateResume => '继续';
+
+  @override
+  String get appUpdateCancelDownload => '取消下载';
+
+  @override
+  String get appUpdateSkip => '跳过此版本';
+
+  @override
+  String get appUpdateLater => '稍后';
+
+  @override
+  String get appUpdateDownload => '下载更新';
+
+  @override
+  String get appUpdateDownloadInstall => '下载并安装';
+
+  @override
+  String get appUpdateStore => '前往 App Store 更新';
+
+  @override
+  String get appUpdateBackground => '在后台继续';
+
+  @override
+  String get appUpdateDownloaded => '已下载';
+
+  @override
+  String get appUpdateRestartInstall => '重启并更新';
+
+  @override
+  String appUpdateInterruptedHint(String size) {
+    return '下载中断了。已下载的 $size 会保留，可以从这里继续。';
+  }
+
+  @override
+  String get appUpdateResumeDownload => '继续下载';
+
+  @override
+  String get appUpdateReleaseLink => '去发布页手动下载';
+
+  @override
+  String get appUpdateManual => '无法自动安装';
+
+  @override
+  String get appUpdateManualMac => '打开已下载的安装包，把 Kelivo 拖进「应用程序」即可。';
+
+  @override
+  String get appUpdateManualDesktop => '安装包已经下载好，打开后即可手动安装。';
+
+  @override
+  String get appUpdateOpenPackage => '打开安装包';
+
+  @override
+  String appUpdateInstalling(String version) {
+    return '正在安装 $version';
+  }
+
+  @override
+  String get appUpdateReopen => 'Kelivo 会自动重新打开';
+
+  @override
+  String get appUpdateAndroidHint =>
+      '若系统询问用哪个应用打开，请选「软件包安装程序」。安装时 Kelivo 会关闭，装好后点「打开」回到对话。';
+
+  @override
+  String get appUpdatePermission => '允许 Kelivo 安装更新';
+
+  @override
+  String get appUpdatePermissionHint =>
+      'Android 需要你为 Kelivo 打开「安装未知应用」。它只用来安装 Kelivo 自己的更新包。';
+
+  @override
+  String get appUpdatePermissionOpen => '去设置里打开';
+
+  @override
+  String get appUpdatePermissionLater => '暂不更新';
+
+  @override
+  String appUpdateBusy(int count) {
+    return '有 $count 个回复正在生成';
+  }
+
+  @override
+  String get appUpdateBusyHint => '现在重启会中断回复。也可以等生成结束，Kelivo 再自动重启并更新。';
+
+  @override
+  String get appUpdateRestartNow => '仍然重启';
+
+  @override
+  String get appUpdateWait => '生成结束后重启';
+
+  @override
+  String get appUpdateWaiting => '等待回复生成结束';
+
+  @override
+  String appUpdateInstalled(String version) {
+    return '已更新到 $version';
+  }
+
+  @override
+  String get appUpdateWhatsNew => '看看更新了什么';
+
+  @override
+  String appUpdateNotes(String version) {
+    return 'Kelivo $version 更新内容';
+  }
+
+  @override
+  String get appUpdateAllNotes => '在 GitHub 查看全部';
+
+  @override
+  String get appUpdateDone => '知道了';
+
+  @override
+  String appUpdateDate(String date) {
+    return '$date发布';
+  }
+
+  @override
+  String get appUpdateOpenFailed => '无法打开安装包或链接，请重试。';
+
+  @override
+  String get appUpdateInvalidPackage => '更新包无效';
+
+  @override
+  String get appUpdateInvalidHint => '此安装包无法用于本次更新，请重新下载。';
+
+  @override
+  String get appUpdateDownloadAgain => '重新下载';
+
+  @override
+  String get appUpdateManualLinux =>
+      '打开文件夹，将新的 AppImage 移到你存放 Kelivo 的可写目录，再从那里启动。';
+
+  @override
+  String get appUpdateOpenFolder => '打开文件夹';
+
+  @override
+  String get appUpdateCannotRead => '无法打开磁盘映像';
+
+  @override
+  String get appUpdateCannotReadHint => '已保留下载的安装包。你可以重试安装，或重新下载。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -18354,13 +18925,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get statsPageRangeAllTime => '全部';
 
   @override
-  String get statsPageRangeLast30Days => '最近 30 天';
-
-  @override
-  String get statsPageRangePreviousMonth => '上个月';
-
-  @override
-  String get statsPageRangePreviousQuarter => '上个季度';
+  String get statsPageRangeLast30Days => '30 天';
 
   @override
   String get statsPageRangeCustom => '自定义';
@@ -18375,71 +18940,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get statsPageHeatmapMore => '多';
 
   @override
-  String get statsPageSummaryTitle => '总览';
-
-  @override
-  String get statsPageTotalConversations => '总对话数';
-
-  @override
-  String get statsPageTotalMessages => '总消息数';
-
-  @override
-  String get statsPageInputTokens => '输入 Tokens';
-
-  @override
-  String get statsPageOutputTokens => '输出 Tokens';
-
-  @override
-  String get statsPageCachedTokens => '缓存 Tokens';
-
-  @override
-  String get statsPageLaunchCount => '应用启动次数';
-
-  @override
-  String statsPageCost(String currency) {
-    return '费用 ($currency)';
-  }
-
-  @override
-  String statsPageModelsWithoutPricing(int count) {
-    return '$count 个模型无定价';
-  }
-
-  @override
-  String get statsPageUsageTrendTitle => '用量趋势';
-
-  @override
-  String get statsPageModelUsageTitle => '模型使用率';
-
-  @override
-  String get statsPageAssistantUsageTitle => '助手使用率';
-
-  @override
-  String get statsPageTopicVolumeTitle => '话题内容量';
-
-  @override
   String get statsPageModelColumn => '模型';
 
   @override
   String get statsPageAssistantColumn => '助手';
 
   @override
-  String get statsPageTopicColumn => '话题';
-
-  @override
-  String get statsPageMessagesColumn => '消息数';
-
-  @override
-  String get statsPageTopicsColumn => '话题数';
-
-  @override
-  String get statsPageEmptyTitle => '暂无统计数据';
-
-  @override
-  String get statsPageShowAllTooltip => '查看全部';
-
-  @override
-  String get statsPageClose => '关闭';
+  String get statsPageEmptyTitle => '还没有用量记录';
 
   @override
   String get statsPageUnknownProvider => '未知供应商';
@@ -21148,49 +21655,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get sideDrawerDateFullPattern => 'yyyy年M月d日';
 
   @override
-  String get sideDrawerSearchHint => '搜索当前助手';
-
-  @override
   String get sideDrawerSearchAssistantsHint => '搜索助手';
-
-  @override
-  String get sideDrawerTopicSearchModeLabel => '话题模式';
-
-  @override
-  String get sideDrawerGlobalSearchModeLabel => '全局模式';
-
-  @override
-  String get sideDrawerSearchModeSwipeToTopicHint => '左/右滑搜索栏切换到话题搜索';
-
-  @override
-  String get sideDrawerSearchModeSwipeToGlobalHint => '左/右滑搜索栏切换到全局搜索';
-
-  @override
-  String get sideDrawerGlobalSearchHint => '搜索全部会话';
-
-  @override
-  String get sideDrawerGlobalSearchEmptyHint => '在标题和消息中全局搜索';
-
-  @override
-  String get sideDrawerGlobalSearchNoResults => '没有匹配的会话';
-
-  @override
-  String sideDrawerGlobalSearchResultCount(int count) {
-    return '共 $count 条结果';
-  }
-
-  @override
-  String sideDrawerUpdateTitle(String version) {
-    return '发现新版本：$version';
-  }
-
-  @override
-  String sideDrawerUpdateTitleWithBuild(String version, int build) {
-    return '发现新版本：$version ($build)';
-  }
-
-  @override
-  String get sideDrawerLinkCopied => '已复制下载链接';
 
   @override
   String get sideDrawerPinnedLabel => '置顶';
@@ -22303,6 +22768,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get providerDetailPageModelsTab => '模型';
+
+  @override
+  String get providerDetailPageMore => '更多';
 
   @override
   String get providerDetailPageCustomRequestTitle => '自定义请求';
@@ -23533,9 +24001,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '关闭侧边栏时不折叠助手列表';
 
   @override
-  String get displaySettingsPageShowUpdatesTitle => '显示更新';
-
-  @override
   String get displaySettingsPageShowUpdatesSubtitle => '显示应用更新通知';
 
   @override
@@ -23617,6 +24082,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get displaySettingsPageLongPasteAsFileThresholdUnit => '字符';
 
   @override
+  String get textAttachmentReadLimitTitle => '纯文本附件读取上限（MiB）';
+
+  @override
+  String get textAttachmentReadLimitHint => '请输入正整数。文件超过此大小时，只发送开头的内容。';
+
+  @override
   String get displaySettingsPageSendShortcutTitle => '发送快捷键';
 
   @override
@@ -23676,6 +24147,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get linuxHideTitleBarTitle => '隐藏系统标题栏';
+
+  @override
+  String get desktopShowWindowPinButton => '显示窗口置顶按钮';
+
+  @override
+  String get desktopShowWindowPinButtonDescription =>
+      '窗口置顶会持续到你手动取消或退出 Kelivo，隐藏按钮后仍然有效。';
+
+  @override
+  String get desktopPinWindow => '保持窗口置顶';
+
+  @override
+  String get desktopUnpinWindow => '取消窗口置顶';
+
+  @override
+  String get desktopWindowPinError => '更改窗口置顶状态失败。';
 
   @override
   String get linuxHideTitleBarDescription => '同时隐藏窗口按钮。请通过窗口管理器移动、调整大小和关闭窗口。';
@@ -34203,6 +34690,316 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get themePaletteCustom => '自定义';
 
   @override
+  String get statsPageClose => '关闭';
+
+  @override
+  String get statsPageRangeToday => '今天';
+
+  @override
+  String get statsPageRangeLast7Days => '7 天';
+
+  @override
+  String get statsPageRangeThisMonth => '本月';
+
+  @override
+  String get statsPageTabOverview => '概览';
+
+  @override
+  String get statsPageTabRequests => '请求明细';
+
+  @override
+  String get statsPageHeatMessages => '消息';
+
+  @override
+  String get statsPageMetricTokens => 'Token';
+
+  @override
+  String get statsPageMetricCost => '费用';
+
+  @override
+  String get statsPageMetricRequests => '请求数';
+
+  @override
+  String statsPageHeatmapSummary(int active, int streak) {
+    return '过去一年 · 活跃 $active 天 · 最长连续 $streak 天';
+  }
+
+  @override
+  String get statsPageCostTitle => '本期花费';
+
+  @override
+  String statsPageCostChange(String change) {
+    return '较上期 $change';
+  }
+
+  @override
+  String statsPageRequestCount(String count) {
+    return '$count 次请求';
+  }
+
+  @override
+  String statsPageRequestTimes(String count) {
+    return '$count 次';
+  }
+
+  @override
+  String statsPageTokenCount(String count) {
+    return '$count tokens';
+  }
+
+  @override
+  String statsPageCacheHit(String rate) {
+    return '缓存命中 $rate';
+  }
+
+  @override
+  String get statsPageByProvider => '按供应商';
+
+  @override
+  String get statsPageByModel => '按模型';
+
+  @override
+  String get statsPageByPurpose => '按用途';
+
+  @override
+  String get statsPageByAssistant => '按助手';
+
+  @override
+  String get statsPageDimensionProvider => '供应商';
+
+  @override
+  String get statsPageOther => '其他';
+
+  @override
+  String get statsPageTrendTitle => '趋势';
+
+  @override
+  String get statsPageCompositionTitle => 'Token 构成';
+
+  @override
+  String get statsPageUncachedInput => '未命中缓存的输入';
+
+  @override
+  String get statsPageCacheRead => '缓存读取';
+
+  @override
+  String get statsPageCacheWrite => '缓存写入';
+
+  @override
+  String get statsPageOutput => '输出';
+
+  @override
+  String get statsPageReasoning => '其中推理';
+
+  @override
+  String get statsPageCacheHint => '缓存读取按缓存价计费，命中越高，同样的输入越便宜。';
+
+  @override
+  String get statsPagePurposeTitle => '用途';
+
+  @override
+  String get statsPagePurposeHint => '聊天之外的请求也在这里';
+
+  @override
+  String get statsPagePurposeChat => '聊天';
+
+  @override
+  String get statsPagePurposeToolRound => '工具续轮';
+
+  @override
+  String get statsPagePurposeTitleGeneration => '标题生成';
+
+  @override
+  String get statsPagePurposeSummary => '摘要';
+
+  @override
+  String get statsPagePurposeTranslate => '翻译';
+
+  @override
+  String get statsPagePurposeOcr => 'OCR';
+
+  @override
+  String get statsPagePurposeSuggestion => '对话建议';
+
+  @override
+  String get statsPagePurposeMemory => '记忆';
+
+  @override
+  String get statsPagePurposeCompression => '上下文压缩';
+
+  @override
+  String get statsPagePurposeScheduled => '定时任务';
+
+  @override
+  String get statsPagePurposeMedia => '创作';
+
+  @override
+  String get statsPageModelTitle => '模型';
+
+  @override
+  String get statsPageRequestsColumn => '请求';
+
+  @override
+  String get statsPageInputColumn => '输入';
+
+  @override
+  String get statsPageOutputColumn => '输出';
+
+  @override
+  String get statsPageCacheHitColumn => '缓存命中';
+
+  @override
+  String get statsPageSpeedColumn => '平均速度';
+
+  @override
+  String get statsPageCostColumn => '费用';
+
+  @override
+  String get statsPageTimeColumn => '时间';
+
+  @override
+  String get statsPageDurationColumn => '耗时';
+
+  @override
+  String statsPageSpeedValue(String speed) {
+    return '$speed tok/s';
+  }
+
+  @override
+  String get statsPageEstimatedHint => '≈ 表示供应商没有回报用量，由本地估算。';
+
+  @override
+  String get statsPageUnpriced => '未定价';
+
+  @override
+  String get statsPageSetPrice => '设置价格';
+
+  @override
+  String get statsPageShowMore => '显示更多';
+
+  @override
+  String get statsPageShowLess => '收起';
+
+  @override
+  String get statsPageConversationTitle => '会话排行';
+
+  @override
+  String get statsPageModelUsageTitle => '模型使用率';
+
+  @override
+  String get statsPageAssistantUsageTitle => '助手使用率';
+
+  @override
+  String get statsPageTopicVolumeTitle => '话题内容量';
+
+  @override
+  String get statsPageTopicColumn => '话题';
+
+  @override
+  String get statsPageMessagesColumn => '消息数';
+
+  @override
+  String get statsPageTopicsColumn => '话题数';
+
+  @override
+  String get statsPageShowAll => '查看全部';
+
+  @override
+  String get statsPageRankEmpty => '暂无数据';
+
+  @override
+  String get statsPageDeletedConversation => '已删除的会话';
+
+  @override
+  String get statsPageDeletedAssistant => '已删除的助手';
+
+  @override
+  String get statsPageQuotaTitle => '订阅额度';
+
+  @override
+  String get statsPageEmptyBody => '发出下一条消息后，这里开始记账。删除会话不会抹掉已经产生的用量。';
+
+  @override
+  String statsPageUnpricedNotice(int count, String tokens) {
+    return '$count 个模型没有价格，$tokens tokens 未计入花费。';
+  }
+
+  @override
+  String statsPageOtherCurrencyNotice(int count) {
+    return '$count 次请求按其他币种计价，未计入花费。设置汇率后即可计入。';
+  }
+
+  @override
+  String get statsPageFootnote => '费用按你设置的价格、倍率与汇率在本地估算，以供应商账单为准。';
+
+  @override
+  String get statsPageReprice => '按当前价格重算';
+
+  @override
+  String get statsPageRepriceBody =>
+      '将用当前的模型价格、供应商倍率和汇率重新计算所选时间段内的费用。模型已没有价格的请求保留原费用。';
+
+  @override
+  String get statsPageCurrencyTitle => '显示币种';
+
+  @override
+  String get statsPageCurrencyRateLabel => '汇率';
+
+  @override
+  String get statsPageCurrencyRateHint => '用于换算以另一种币种标价的模型。留空则不换算。';
+
+  @override
+  String get statsPageRequestStopped => '已停止';
+
+  @override
+  String get statsPageRequestFailed => '失败';
+
+  @override
+  String get statsPageRequestBackfilled => '历史';
+
+  @override
+  String providerPricingTitle(String name) {
+    return '计价 · $name';
+  }
+
+  @override
+  String get providerPricingEntry => '计价';
+
+  @override
+  String get providerPricingRateLabel => '价格倍率';
+
+  @override
+  String get providerPricingRateSuffix => '× 模型标价';
+
+  @override
+  String get providerPricingRateHint => '该供应商相对模型标价的计费系数，1 表示按标价。';
+
+  @override
+  String get providerPricingTopUpLabel => '充值汇率';
+
+  @override
+  String get providerPricingTopUpSuffix => '= 1 站内额度';
+
+  @override
+  String get providerPricingTopUpHint => '1 单位站内额度实际花了你多少钱。留空则按标价币种显示。';
+
+  @override
+  String get providerPricingExampleTitle => '标价 \$1.00 / 百万 tokens 的模型，实际按';
+
+  @override
+  String get providerPricingExampleList => '按标价';
+
+  @override
+  String providerPricingExampleRate(String rate) {
+    return '× 价格倍率 $rate';
+  }
+
+  @override
+  String providerPricingExampleTopUp(String rate) {
+    return '× 充值汇率 $rate';
+  }
+
+  @override
   String get compressionNativeImported => '已载入服务端压缩结果';
 
   @override
@@ -35916,6 +36713,351 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get creationChatImageReady => '图像已生成';
+
+  @override
+  String get conversationSearchHint => '搜索话题和消息';
+
+  @override
+  String get conversationSearchCancel => '取消';
+
+  @override
+  String get conversationSearchScopeAll => '全部助手';
+
+  @override
+  String get conversationSearchRecentQueries => '最近搜索';
+
+  @override
+  String get conversationSearchClearRecent => '清除';
+
+  @override
+  String get conversationSearchRecentTopics => '最近话题';
+
+  @override
+  String get conversationSearchTopicsSection => '话题';
+
+  @override
+  String get conversationSearchMessagesSection => '消息';
+
+  @override
+  String conversationSearchShowAllTopics(int count) {
+    return '显示全部 $count 个话题';
+  }
+
+  @override
+  String conversationSearchMoreMatches(int count) {
+    return '另外 $count 处匹配';
+  }
+
+  @override
+  String get conversationSearchCollapse => '收起';
+
+  @override
+  String conversationSearchHiddenMatches(int count) {
+    return '还有 $count 处匹配未显示';
+  }
+
+  @override
+  String get conversationSearchRoleUser => '你：';
+
+  @override
+  String get conversationSearchRoleAssistant => '助手：';
+
+  @override
+  String get conversationSearchIndexingTitle => '正在为历史消息建立搜索索引';
+
+  @override
+  String get conversationSearchIndexingBody => '只需要做一次，可以继续输入或离开。已建好的部分先显示在下面。';
+
+  @override
+  String conversationSearchNoResultsTitle(String query) {
+    return '没有找到「$query」';
+  }
+
+  @override
+  String conversationSearchNoResultsInAssistant(String assistant) {
+    return '「$assistant」的话题标题和消息里都没有这个词。';
+  }
+
+  @override
+  String get conversationSearchNoResultsAnywhere => '所有话题标题和消息里都没有这个词。';
+
+  @override
+  String get conversationSearchSearchAll => '在全部助手中搜索';
+
+  @override
+  String conversationSearchTruncated(int count) {
+    return '只显示最近的 $count 条匹配消息，加几个关键词可以缩小范围。';
+  }
+
+  @override
+  String conversationSearchSummary(int topics, String messages) {
+    return '$topics 个话题 · $messages 条消息';
+  }
+
+  @override
+  String get conversationSearchKeySelect => '选择';
+
+  @override
+  String get conversationSearchKeyOpen => '打开';
+
+  @override
+  String get conversationSearchKeyScope => '切换范围';
+
+  @override
+  String get conversationSearchKeyClose => '关闭';
+
+  @override
+  String get appUpdateSection => '软件更新';
+
+  @override
+  String appUpdateAboutVersion(String version, String build, String system) {
+    return '版本 $version ($build) · $system';
+  }
+
+  @override
+  String get appUpdateOther => '其他';
+
+  @override
+  String get appUpdateCheck => '检查更新';
+
+  @override
+  String get appUpdateChecking => '正在检查…';
+
+  @override
+  String appUpdateLastCheck(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String get appUpdateLatest => '已是最新版本';
+
+  @override
+  String get appUpdateCheckFailed => '连不上更新服务器';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return '$version 可用';
+  }
+
+  @override
+  String get appUpdateAuto => '自动检查更新';
+
+  @override
+  String get appUpdateAutoHint => '启动时检查一次，有新版本时在侧边栏提示';
+
+  @override
+  String appUpdateNew(String version) {
+    return '新版本 $version';
+  }
+
+  @override
+  String appUpdateCurrent(String version) {
+    return '当前 $version';
+  }
+
+  @override
+  String get appUpdateView => '查看';
+
+  @override
+  String get appUpdateUpdate => '更新';
+
+  @override
+  String get appUpdateStoreHint => '在 App Store 更新';
+
+  @override
+  String get appUpdateReleaseHint => '前往发布页更新';
+
+  @override
+  String appUpdateDownloading(String version) {
+    return '正在下载 $version';
+  }
+
+  @override
+  String get appUpdateProgress => '正在下载';
+
+  @override
+  String appUpdateRemaining(int seconds) {
+    return '剩余约 $seconds 秒';
+  }
+
+  @override
+  String get appUpdateReady => '更新已就绪';
+
+  @override
+  String appUpdateRestartHint(String version) {
+    return '重启后升级到 $version';
+  }
+
+  @override
+  String appUpdateInstallHint(String version) {
+    return '安装后升级到 $version';
+  }
+
+  @override
+  String get appUpdateRestart => '重启';
+
+  @override
+  String get appUpdateInstall => '安装';
+
+  @override
+  String appUpdateManualTitle(String version) {
+    return '$version 已下载';
+  }
+
+  @override
+  String get appUpdateManualHint => '需要手动安装';
+
+  @override
+  String get appUpdateInterrupted => '下载中断';
+
+  @override
+  String appUpdatePartial(String size) {
+    return '已下载 $size，可以继续';
+  }
+
+  @override
+  String get appUpdateResume => '继续';
+
+  @override
+  String get appUpdateCancelDownload => '取消下载';
+
+  @override
+  String get appUpdateSkip => '跳过此版本';
+
+  @override
+  String get appUpdateLater => '稍后';
+
+  @override
+  String get appUpdateDownload => '下载更新';
+
+  @override
+  String get appUpdateDownloadInstall => '下载并安装';
+
+  @override
+  String get appUpdateStore => '前往 App Store 更新';
+
+  @override
+  String get appUpdateBackground => '在后台继续';
+
+  @override
+  String get appUpdateDownloaded => '已下载';
+
+  @override
+  String get appUpdateRestartInstall => '重启并更新';
+
+  @override
+  String appUpdateInterruptedHint(String size) {
+    return '下载中断了。已下载的 $size 会保留，可以从这里继续。';
+  }
+
+  @override
+  String get appUpdateResumeDownload => '继续下载';
+
+  @override
+  String get appUpdateReleaseLink => '去发布页手动下载';
+
+  @override
+  String get appUpdateManual => '无法自动安装';
+
+  @override
+  String get appUpdateManualMac => '打开已下载的安装包，把 Kelivo 拖进「应用程序」即可。';
+
+  @override
+  String get appUpdateManualDesktop => '安装包已经下载好，打开后即可手动安装。';
+
+  @override
+  String get appUpdateOpenPackage => '打开安装包';
+
+  @override
+  String appUpdateInstalling(String version) {
+    return '正在安装 $version';
+  }
+
+  @override
+  String get appUpdateReopen => 'Kelivo 会自动重新打开';
+
+  @override
+  String get appUpdateAndroidHint =>
+      '若系统询问用哪个应用打开，请选「软件包安装程序」。安装时 Kelivo 会关闭，装好后点「打开」回到对话。';
+
+  @override
+  String get appUpdatePermission => '允许 Kelivo 安装更新';
+
+  @override
+  String get appUpdatePermissionHint =>
+      'Android 需要你为 Kelivo 打开「安装未知应用」。它只用来安装 Kelivo 自己的更新包。';
+
+  @override
+  String get appUpdatePermissionOpen => '去设置里打开';
+
+  @override
+  String get appUpdatePermissionLater => '暂不更新';
+
+  @override
+  String appUpdateBusy(int count) {
+    return '有 $count 个回复正在生成';
+  }
+
+  @override
+  String get appUpdateBusyHint => '现在重启会中断回复。也可以等生成结束，Kelivo 再自动重启并更新。';
+
+  @override
+  String get appUpdateRestartNow => '仍然重启';
+
+  @override
+  String get appUpdateWait => '生成结束后重启';
+
+  @override
+  String get appUpdateWaiting => '等待回复生成结束';
+
+  @override
+  String appUpdateInstalled(String version) {
+    return '已更新到 $version';
+  }
+
+  @override
+  String get appUpdateWhatsNew => '看看更新了什么';
+
+  @override
+  String appUpdateNotes(String version) {
+    return 'Kelivo $version 更新内容';
+  }
+
+  @override
+  String get appUpdateAllNotes => '在 GitHub 查看全部';
+
+  @override
+  String get appUpdateDone => '知道了';
+
+  @override
+  String appUpdateDate(String date) {
+    return '$date发布';
+  }
+
+  @override
+  String get appUpdateOpenFailed => '无法打开安装包或链接，请重试。';
+
+  @override
+  String get appUpdateInvalidPackage => '更新包无效';
+
+  @override
+  String get appUpdateInvalidHint => '此安装包无法用于本次更新，请重新下载。';
+
+  @override
+  String get appUpdateDownloadAgain => '重新下载';
+
+  @override
+  String get appUpdateManualLinux =>
+      '打开文件夹，将新的 AppImage 移到你存放 Kelivo 的可写目录，再从那里启动。';
+
+  @override
+  String get appUpdateOpenFolder => '打开文件夹';
+
+  @override
+  String get appUpdateCannotRead => '无法打开磁盘映像';
+
+  @override
+  String get appUpdateCannotReadHint => '已保留下载的安装包。你可以重试安装，或重新下载。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -36311,13 +37453,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get statsPageRangeAllTime => '全部';
 
   @override
-  String get statsPageRangeLast30Days => '最近 30 天';
-
-  @override
-  String get statsPageRangePreviousMonth => '上個月';
-
-  @override
-  String get statsPageRangePreviousQuarter => '上個季度';
+  String get statsPageRangeLast30Days => '30 天';
 
   @override
   String get statsPageRangeCustom => '自訂';
@@ -36332,71 +37468,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get statsPageHeatmapMore => '多';
 
   @override
-  String get statsPageSummaryTitle => '總覽';
-
-  @override
-  String get statsPageTotalConversations => '總對話數';
-
-  @override
-  String get statsPageTotalMessages => '總消息數';
-
-  @override
-  String get statsPageInputTokens => '輸入 Tokens';
-
-  @override
-  String get statsPageOutputTokens => '輸出 Tokens';
-
-  @override
-  String get statsPageCachedTokens => '快取 Tokens';
-
-  @override
-  String get statsPageLaunchCount => '應用啟動次數';
-
-  @override
-  String statsPageCost(String currency) {
-    return '費用 ($currency)';
-  }
-
-  @override
-  String statsPageModelsWithoutPricing(int count) {
-    return '$count 個模型無定價';
-  }
-
-  @override
-  String get statsPageUsageTrendTitle => '用量趨勢';
-
-  @override
-  String get statsPageModelUsageTitle => '模型使用率';
-
-  @override
-  String get statsPageAssistantUsageTitle => '助手使用率';
-
-  @override
-  String get statsPageTopicVolumeTitle => '話題內容量';
-
-  @override
   String get statsPageModelColumn => '模型';
 
   @override
   String get statsPageAssistantColumn => '助手';
 
   @override
-  String get statsPageTopicColumn => '話題';
-
-  @override
-  String get statsPageMessagesColumn => '消息數';
-
-  @override
-  String get statsPageTopicsColumn => '話題數';
-
-  @override
-  String get statsPageEmptyTitle => '暫無統計資料';
-
-  @override
-  String get statsPageShowAllTooltip => '查看全部';
-
-  @override
-  String get statsPageClose => '關閉';
+  String get statsPageEmptyTitle => '還沒有用量記錄';
 
   @override
   String get statsPageUnknownProvider => '未知供應商';
@@ -39115,49 +40193,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sideDrawerDateFullPattern => 'yyyy年M月d日';
 
   @override
-  String get sideDrawerSearchHint => '搜尋當前助理';
-
-  @override
   String get sideDrawerSearchAssistantsHint => '搜尋助理';
-
-  @override
-  String get sideDrawerTopicSearchModeLabel => '話題模式';
-
-  @override
-  String get sideDrawerGlobalSearchModeLabel => '全域模式';
-
-  @override
-  String get sideDrawerSearchModeSwipeToTopicHint => '左/右滑搜尋欄切換到話題搜尋';
-
-  @override
-  String get sideDrawerSearchModeSwipeToGlobalHint => '左/右滑搜尋欄切換到全域搜尋';
-
-  @override
-  String get sideDrawerGlobalSearchHint => '搜尋全部會話';
-
-  @override
-  String get sideDrawerGlobalSearchEmptyHint => '在標題與訊息中全域搜尋';
-
-  @override
-  String get sideDrawerGlobalSearchNoResults => '沒有匹配的會話';
-
-  @override
-  String sideDrawerGlobalSearchResultCount(int count) {
-    return '共 $count 筆結果';
-  }
-
-  @override
-  String sideDrawerUpdateTitle(String version) {
-    return '發現新版本：$version';
-  }
-
-  @override
-  String sideDrawerUpdateTitleWithBuild(String version, int build) {
-    return '發現新版本：$version ($build)';
-  }
-
-  @override
-  String get sideDrawerLinkCopied => '已複製下載連結';
 
   @override
   String get sideDrawerPinnedLabel => '置頂';
@@ -40270,6 +41306,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get providerDetailPageModelsTab => '模型';
+
+  @override
+  String get providerDetailPageMore => '更多';
 
   @override
   String get providerDetailPageCustomRequestTitle => '自訂請求';
@@ -41504,9 +42543,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '關閉側邊欄時不折疊助手列表';
 
   @override
-  String get displaySettingsPageShowUpdatesTitle => '顯示更新';
-
-  @override
   String get displaySettingsPageShowUpdatesSubtitle => '顯示應用程式更新通知';
 
   @override
@@ -41588,6 +42624,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get displaySettingsPageLongPasteAsFileThresholdUnit => '字元';
 
   @override
+  String get textAttachmentReadLimitTitle => '文字附件讀取上限（MiB）';
+
+  @override
+  String get textAttachmentReadLimitHint => '請輸入正整數。檔案超過此大小時，只會傳送開頭的內容。';
+
+  @override
   String get displaySettingsPageSendShortcutTitle => '發送快捷鍵';
 
   @override
@@ -41647,6 +42689,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linuxHideTitleBarTitle => '隱藏系統標題列';
+
+  @override
+  String get desktopShowWindowPinButton => '顯示視窗置頂按鈕';
+
+  @override
+  String get desktopShowWindowPinButtonDescription =>
+      '視窗置頂會持續到你手動取消或退出 Kelivo，隱藏按鈕後仍然有效。';
+
+  @override
+  String get desktopPinWindow => '保持視窗置頂';
+
+  @override
+  String get desktopUnpinWindow => '取消視窗置頂';
+
+  @override
+  String get desktopWindowPinError => '無法變更視窗置頂狀態。';
 
   @override
   String get linuxHideTitleBarDescription => '同時隱藏視窗按鈕。請透過視窗管理員移動、調整大小和關閉視窗。';
@@ -52182,6 +53240,322 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get themePaletteCustom => '自訂';
 
   @override
+  String get statsPageClose => '關閉';
+
+  @override
+  String get statsPageRangeToday => '今天';
+
+  @override
+  String get statsPageRangeLast7Days => '7 天';
+
+  @override
+  String get statsPageRangeThisMonth => '本月';
+
+  @override
+  String get statsPageTabOverview => '概覽';
+
+  @override
+  String get statsPageTabRequests => '請求明細';
+
+  @override
+  String get statsPageHeatMessages => '訊息';
+
+  @override
+  String get statsPageMetricTokens => 'Token';
+
+  @override
+  String get statsPageMetricCost => '費用';
+
+  @override
+  String get statsPageMetricRequests => '請求數';
+
+  @override
+  String statsPageHeatmapSummary(int active, int streak) {
+    return '過去一年 · 活躍 $active 天 · 最長連續 $streak 天';
+  }
+
+  @override
+  String get statsPageCostTitle => '本期花費';
+
+  @override
+  String statsPageCostChange(String change) {
+    return '較上期 $change';
+  }
+
+  @override
+  String statsPageRequestCount(String count) {
+    return '$count 次請求';
+  }
+
+  @override
+  String statsPageRequestTimes(String count) {
+    return '$count 次';
+  }
+
+  @override
+  String statsPageTokenCount(String count) {
+    return '$count tokens';
+  }
+
+  @override
+  String statsPageCacheHit(String rate) {
+    return '快取命中 $rate';
+  }
+
+  @override
+  String get statsPageByProvider => '按供應商';
+
+  @override
+  String get statsPageByModel => '按模型';
+
+  @override
+  String get statsPageByPurpose => '按用途';
+
+  @override
+  String get statsPageByAssistant => '按助手';
+
+  @override
+  String get statsPageDimensionProvider => '供應商';
+
+  @override
+  String get statsPageOther => '其他';
+
+  @override
+  String get statsPageTrendTitle => '趨勢';
+
+  @override
+  String get statsPageCompositionTitle => 'Token 構成';
+
+  @override
+  String get statsPageUncachedInput => '未命中快取的輸入';
+
+  @override
+  String get statsPageCacheRead => '快取讀取';
+
+  @override
+  String get statsPageCacheWrite => '快取寫入';
+
+  @override
+  String get statsPageOutput => '輸出';
+
+  @override
+  String get statsPageReasoning => '其中推理';
+
+  @override
+  String get statsPageCacheHint => '快取讀取按快取價計費，命中越高，同樣的輸入越便宜。';
+
+  @override
+  String get statsPagePurposeTitle => '用途';
+
+  @override
+  String get statsPagePurposeHint => '聊天之外的請求也在這裡';
+
+  @override
+  String get statsPagePurposeChat => '聊天';
+
+  @override
+  String get statsPagePurposeToolRound => '工具續輪';
+
+  @override
+  String get statsPagePurposeTitleGeneration => '標題生成';
+
+  @override
+  String get statsPagePurposeSummary => '摘要';
+
+  @override
+  String get statsPagePurposeTranslate => '翻譯';
+
+  @override
+  String get statsPagePurposeOcr => 'OCR';
+
+  @override
+  String get statsPagePurposeSuggestion => '對話建議';
+
+  @override
+  String get statsPagePurposeMemory => '記憶';
+
+  @override
+  String get statsPagePurposeCompression => '上下文壓縮';
+
+  @override
+  String get statsPagePurposeScheduled => '定時任務';
+
+  @override
+  String get statsPagePurposeMedia => '創作';
+
+  @override
+  String get statsPageModelTitle => '模型';
+
+  @override
+  String get statsPageRequestsColumn => '請求';
+
+  @override
+  String get statsPageInputColumn => '輸入';
+
+  @override
+  String get statsPageOutputColumn => '輸出';
+
+  @override
+  String get statsPageCacheHitColumn => '快取命中';
+
+  @override
+  String get statsPageSpeedColumn => '平均速度';
+
+  @override
+  String get statsPageCostColumn => '費用';
+
+  @override
+  String get statsPageTimeColumn => '時間';
+
+  @override
+  String get statsPageDurationColumn => '耗時';
+
+  @override
+  String statsPageSpeedValue(String speed) {
+    return '$speed tok/s';
+  }
+
+  @override
+  String get statsPageEstimatedHint => '≈ 表示供應商沒有回報用量，由本地估算。';
+
+  @override
+  String get statsPageUnpriced => '未定價';
+
+  @override
+  String get statsPageSetPrice => '設定價格';
+
+  @override
+  String get statsPageShowMore => '顯示更多';
+
+  @override
+  String get statsPageShowLess => '收起';
+
+  @override
+  String get statsPageConversationTitle => '會話排行';
+
+  @override
+  String get statsPageModelUsageTitle => '模型使用率';
+
+  @override
+  String get statsPageAssistantUsageTitle => '助手使用率';
+
+  @override
+  String get statsPageTopicVolumeTitle => '話題內容量';
+
+  @override
+  String get statsPageTopicColumn => '話題';
+
+  @override
+  String get statsPageMessagesColumn => '訊息數';
+
+  @override
+  String get statsPageTopicsColumn => '話題數';
+
+  @override
+  String get statsPageShowAll => '查看全部';
+
+  @override
+  String get statsPageRankEmpty => '暫無資料';
+
+  @override
+  String get statsPageDeletedConversation => '已刪除的會話';
+
+  @override
+  String get statsPageDeletedAssistant => '已刪除的助手';
+
+  @override
+  String get statsPageQuotaTitle => '訂閱額度';
+
+  @override
+  String get statsPageEmptyBody => '發出下一則訊息後，這裡開始記帳。刪除會話不會抹掉已經產生的用量。';
+
+  @override
+  String statsPageUnpricedNotice(int count, String tokens) {
+    return '$count 個模型沒有價格，$tokens tokens 未計入花費。';
+  }
+
+  @override
+  String statsPageOtherCurrencyNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 次請求以其他幣種計價，未計入。',
+      one: '有 1 次請求以其他幣種計價，未計入。',
+    );
+    return '$_temp0設定匯率後即可計入。';
+  }
+
+  @override
+  String get statsPageFootnote => '費用按你設定的價格、倍率與匯率在本地估算，以供應商帳單為準。';
+
+  @override
+  String get statsPageReprice => '按目前價格重算';
+
+  @override
+  String get statsPageRepriceBody =>
+      '將用目前的模型價格、供應商倍率和匯率重新計算所選時間段內的費用。模型已沒有價格的請求保留原費用。';
+
+  @override
+  String get statsPageCurrencyTitle => '顯示幣種';
+
+  @override
+  String get statsPageCurrencyRateLabel => '匯率';
+
+  @override
+  String get statsPageCurrencyRateHint => '用於換算以另一種幣種標價的模型。留空則不換算。';
+
+  @override
+  String get statsPageRequestStopped => '已停止';
+
+  @override
+  String get statsPageRequestFailed => '失敗';
+
+  @override
+  String get statsPageRequestBackfilled => '歷史';
+
+  @override
+  String providerPricingTitle(String name) {
+    return '計價 · $name';
+  }
+
+  @override
+  String get providerPricingEntry => '計價';
+
+  @override
+  String get providerPricingRateLabel => '價格倍率';
+
+  @override
+  String get providerPricingRateSuffix => '× 模型標價';
+
+  @override
+  String get providerPricingRateHint => '此供應商相對於模型標價的計費係數，1 表示按標價。';
+
+  @override
+  String get providerPricingTopUpLabel => '儲值匯率';
+
+  @override
+  String get providerPricingTopUpSuffix => '= 1 站內額度';
+
+  @override
+  String get providerPricingTopUpHint => '1 單位站內額度實際花費你多少錢。留空則按標價幣別顯示。';
+
+  @override
+  String get providerPricingExampleTitle => '標價 \$1.00 / 百萬 tokens 的模型，實際按';
+
+  @override
+  String get providerPricingExampleList => '按標價';
+
+  @override
+  String providerPricingExampleRate(String rate) {
+    return '× 價格倍率 $rate';
+  }
+
+  @override
+  String providerPricingExampleTopUp(String rate) {
+    return '× 儲值匯率 $rate';
+  }
+
+  @override
   String get compressionNativeImported => '已載入服務端壓縮結果';
 
   @override
@@ -53936,4 +55310,349 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get creationChatImageReady => '圖像已建立';
+
+  @override
+  String get conversationSearchHint => '搜尋話題和訊息';
+
+  @override
+  String get conversationSearchCancel => '取消';
+
+  @override
+  String get conversationSearchScopeAll => '全部助手';
+
+  @override
+  String get conversationSearchRecentQueries => '最近搜尋';
+
+  @override
+  String get conversationSearchClearRecent => '清除';
+
+  @override
+  String get conversationSearchRecentTopics => '最近話題';
+
+  @override
+  String get conversationSearchTopicsSection => '話題';
+
+  @override
+  String get conversationSearchMessagesSection => '訊息';
+
+  @override
+  String conversationSearchShowAllTopics(int count) {
+    return '顯示全部 $count 個話題';
+  }
+
+  @override
+  String conversationSearchMoreMatches(int count) {
+    return '另外 $count 處符合';
+  }
+
+  @override
+  String get conversationSearchCollapse => '收合';
+
+  @override
+  String conversationSearchHiddenMatches(int count) {
+    return '還有 $count 處符合未顯示';
+  }
+
+  @override
+  String get conversationSearchRoleUser => '你：';
+
+  @override
+  String get conversationSearchRoleAssistant => '助手：';
+
+  @override
+  String get conversationSearchIndexingTitle => '正在為歷史訊息建立搜尋索引';
+
+  @override
+  String get conversationSearchIndexingBody => '只需要做一次，可以繼續輸入或離開。已建好的部分先顯示在下面。';
+
+  @override
+  String conversationSearchNoResultsTitle(String query) {
+    return '找不到「$query」';
+  }
+
+  @override
+  String conversationSearchNoResultsInAssistant(String assistant) {
+    return '「$assistant」的話題標題和訊息裡都沒有這個詞。';
+  }
+
+  @override
+  String get conversationSearchNoResultsAnywhere => '所有話題標題和訊息裡都沒有這個詞。';
+
+  @override
+  String get conversationSearchSearchAll => '在全部助手中搜尋';
+
+  @override
+  String conversationSearchTruncated(int count) {
+    return '只顯示最近的 $count 則符合訊息，加幾個關鍵字可以縮小範圍。';
+  }
+
+  @override
+  String conversationSearchSummary(int topics, String messages) {
+    return '$topics 個話題 · $messages 則訊息';
+  }
+
+  @override
+  String get conversationSearchKeySelect => '選擇';
+
+  @override
+  String get conversationSearchKeyOpen => '開啟';
+
+  @override
+  String get conversationSearchKeyScope => '切換範圍';
+
+  @override
+  String get conversationSearchKeyClose => '關閉';
+
+  @override
+  String get appUpdateSection => '軟體更新';
+
+  @override
+  String appUpdateAboutVersion(String version, String build, String system) {
+    return '版本 $version ($build) · $system';
+  }
+
+  @override
+  String get appUpdateOther => '其他';
+
+  @override
+  String get appUpdateCheck => '檢查更新';
+
+  @override
+  String get appUpdateChecking => '正在檢查…';
+
+  @override
+  String appUpdateLastCheck(String time) {
+    return '上次檢查：$time';
+  }
+
+  @override
+  String get appUpdateLatest => '已是最新版本';
+
+  @override
+  String get appUpdateCheckFailed => '無法連線至更新伺服器';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return '$version 可用';
+  }
+
+  @override
+  String get appUpdateAuto => '自動檢查更新';
+
+  @override
+  String get appUpdateAutoHint => '啟動時檢查一次，有新版本時在側邊欄提示';
+
+  @override
+  String appUpdateNew(String version) {
+    return '新版本 $version';
+  }
+
+  @override
+  String appUpdateCurrent(String version) {
+    return '目前 $version';
+  }
+
+  @override
+  String get appUpdateView => '查看';
+
+  @override
+  String get appUpdateUpdate => '更新';
+
+  @override
+  String get appUpdateStoreHint => '在 App Store 更新';
+
+  @override
+  String get appUpdateReleaseHint => '前往發佈頁更新';
+
+  @override
+  String appUpdateDownloading(String version) {
+    return '正在下載 $version';
+  }
+
+  @override
+  String get appUpdateProgress => '正在下載';
+
+  @override
+  String appUpdateRemaining(int seconds) {
+    return '剩餘約 $seconds 秒';
+  }
+
+  @override
+  String get appUpdateReady => '更新已就緒';
+
+  @override
+  String appUpdateRestartHint(String version) {
+    return '重新啟動後升級至 $version';
+  }
+
+  @override
+  String appUpdateInstallHint(String version) {
+    return '安裝後升級至 $version';
+  }
+
+  @override
+  String get appUpdateRestart => '重新啟動';
+
+  @override
+  String get appUpdateInstall => '安裝';
+
+  @override
+  String appUpdateManualTitle(String version) {
+    return '$version 已下載';
+  }
+
+  @override
+  String get appUpdateManualHint => '需要手動安裝';
+
+  @override
+  String get appUpdateInterrupted => '下載中斷';
+
+  @override
+  String appUpdatePartial(String size) {
+    return '已下載 $size，可以繼續';
+  }
+
+  @override
+  String get appUpdateResume => '繼續';
+
+  @override
+  String get appUpdateCancelDownload => '取消下載';
+
+  @override
+  String get appUpdateSkip => '略過此版本';
+
+  @override
+  String get appUpdateLater => '稍後';
+
+  @override
+  String get appUpdateDownload => '下載更新';
+
+  @override
+  String get appUpdateDownloadInstall => '下載並安裝';
+
+  @override
+  String get appUpdateStore => '前往 App Store 更新';
+
+  @override
+  String get appUpdateBackground => '在背景繼續';
+
+  @override
+  String get appUpdateDownloaded => '已下載';
+
+  @override
+  String get appUpdateRestartInstall => '重新啟動並更新';
+
+  @override
+  String appUpdateInterruptedHint(String size) {
+    return '下載中斷了。已下載的 $size 會保留，可以從這裡繼續。';
+  }
+
+  @override
+  String get appUpdateResumeDownload => '繼續下載';
+
+  @override
+  String get appUpdateReleaseLink => '前往發佈頁手動下載';
+
+  @override
+  String get appUpdateManual => '無法自動安裝';
+
+  @override
+  String get appUpdateManualMac => '開啟已下載的安裝檔，將 Kelivo 拖曳到「應用程式」即可。';
+
+  @override
+  String get appUpdateManualDesktop => '安裝檔已下載完成，開啟後即可手動安裝。';
+
+  @override
+  String get appUpdateOpenPackage => '開啟安裝檔';
+
+  @override
+  String appUpdateInstalling(String version) {
+    return '正在安裝 $version';
+  }
+
+  @override
+  String get appUpdateReopen => 'Kelivo 會自動重新開啟';
+
+  @override
+  String get appUpdateAndroidHint =>
+      '若系統詢問要用哪個應用程式開啟，請選「軟體包安裝程式」。安裝時 Kelivo 會關閉，裝好後點「開啟」回到對話。';
+
+  @override
+  String get appUpdatePermission => '允許 Kelivo 安裝更新';
+
+  @override
+  String get appUpdatePermissionHint =>
+      'Android 需要你為 Kelivo 開啟「安裝未知應用程式」。此權限僅用於安裝 Kelivo 自己的更新檔。';
+
+  @override
+  String get appUpdatePermissionOpen => '前往設定開啟';
+
+  @override
+  String get appUpdatePermissionLater => '暫不更新';
+
+  @override
+  String appUpdateBusy(int count) {
+    return '有 $count 個回覆正在生成';
+  }
+
+  @override
+  String get appUpdateBusyHint => '現在重新啟動會中斷回覆。也可以等生成結束後，由 Kelivo 自動重新啟動並更新。';
+
+  @override
+  String get appUpdateRestartNow => '仍然重新啟動';
+
+  @override
+  String get appUpdateWait => '生成結束後重新啟動';
+
+  @override
+  String get appUpdateWaiting => '等待回覆生成結束';
+
+  @override
+  String appUpdateInstalled(String version) {
+    return '已更新至 $version';
+  }
+
+  @override
+  String get appUpdateWhatsNew => '看看更新了什麼';
+
+  @override
+  String appUpdateNotes(String version) {
+    return 'Kelivo $version 更新內容';
+  }
+
+  @override
+  String get appUpdateAllNotes => '在 GitHub 查看全部';
+
+  @override
+  String get appUpdateDone => '知道了';
+
+  @override
+  String appUpdateDate(String date) {
+    return '$date發佈';
+  }
+
+  @override
+  String get appUpdateOpenFailed => '無法開啟安裝檔或連結，請重試。';
+
+  @override
+  String get appUpdateInvalidPackage => '更新套件無效';
+
+  @override
+  String get appUpdateInvalidHint => '此套件無法用於本次更新，請重新下載再試一次。';
+
+  @override
+  String get appUpdateDownloadAgain => '重新下載';
+
+  @override
+  String get appUpdateManualLinux =>
+      '開啟資料夾，將新的 AppImage 移至你存放 Kelivo 的可寫入位置，再從該處啟動。';
+
+  @override
+  String get appUpdateOpenFolder => '開啟資料夾';
+
+  @override
+  String get appUpdateCannotRead => '無法開啟磁碟映像檔';
+
+  @override
+  String get appUpdateCannotReadHint => '下載的安裝檔仍保留。你可以重試安裝，或重新下載。';
 }

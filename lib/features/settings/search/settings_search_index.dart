@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../desktop/desktop_window_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/app_localizations_en.dart';
 import '../../../l10n/app_localizations_zh.dart';
@@ -510,6 +511,16 @@ class SettingsSearchIndex {
       page: true,
       keywords: 'about version update 关于 關於 版本 更新',
     );
+    add(
+      'appUpdateCheck',
+      SettingsSearchDestination.about,
+      (l) => l.appUpdateCheck,
+    );
+    add(
+      'appUpdateAuto',
+      SettingsSearchDestination.about,
+      (l) => l.appUpdateAuto,
+    );
     if (!desktop) {
       add(
         'sponsor',
@@ -790,11 +801,6 @@ class SettingsSearchIndex {
       SettingsSearchDestination.behavior,
       (l) => l.displaySettingsPageEditAssistantKeepThinkingToolCardsTitle,
     );
-    add(
-      'displaySettingsPageShowUpdatesTitle',
-      SettingsSearchDestination.behavior,
-      (l) => l.displaySettingsPageShowUpdatesTitle,
-    );
     if (!desktop) {
       add(
         'displaySettingsPageKeepScreenOnDuringGenerationTitle',
@@ -861,6 +867,12 @@ class SettingsSearchIndex {
       SettingsSearchDestination.behavior,
       (l) => l.displaySettingsPageLongPasteAsFileTitle,
       keywords: 'paste clipboard threshold 粘贴 貼上 长文本 长文',
+    );
+    add(
+      'textAttachmentReadLimitTitle',
+      SettingsSearchDestination.behavior,
+      (l) => l.textAttachmentReadLimitTitle,
+      keywords: 'txt md markdown attachment file size limit 文本 附件 大小 上限',
     );
     if (!desktop) {
       add(
@@ -934,6 +946,14 @@ class SettingsSearchIndex {
         'desktopDisplaySettingsTopicPositionTitle',
         SettingsSearchDestination.display,
         (l) => l.desktopDisplaySettingsTopicPositionTitle,
+      );
+    }
+    if (DesktopWindowController.supportsWindowPin(platform)) {
+      add(
+        'desktopShowWindowPinButton',
+        SettingsSearchDestination.display,
+        (l) => l.desktopShowWindowPinButton,
+        keywords: 'always on top pin 置顶 置頂 图钉 圖釘',
       );
     }
     if (!kIsWeb && platform == TargetPlatform.linux) {

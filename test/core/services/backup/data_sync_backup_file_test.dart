@@ -326,19 +326,39 @@ _expectedPackedEntriesFromManifest(File zipFile) async {
   }
 }
 
-Future<String> _readSnapshotMessageContent(String snapshotPath) async {
-  final repository = ChatDatabaseRepository.open(file: File(snapshotPath));
+Future<void> _verifyArchivedChat(File snapshotFile) async {
+  final archived = sqlite.sqlite3.open(
+    snapshotFile.path,
+    mode: sqlite.OpenMode.readOnly,
+  );
+  try {
+    expect(
+      archived.select(
+        "SELECT name FROM sqlite_schema WHERE name GLOB 'message_search_*'",
+      ),
+      isEmpty,
+    );
+  } finally {
+    archived.close();
+  }
+  await ChatDatabaseRepository.prepareSnapshotForRestore(snapshotFile);
+  final repository = ChatDatabaseRepository.open(file: snapshotFile);
   try {
     await repository.ensureReady();
     await repository.validateIntegrity();
-    if (await repository.getConversation('snapshot-conversation') == null) {
-      throw StateError('snapshot-conversation');
-    }
-    return (await repository.getMessagesRange(
+    expect(
+      await repository.getConversation('snapshot-conversation'),
+      isNotNull,
+    );
+    final messages = await repository.getMessagesRange(
       'snapshot-conversation',
       start: 0,
       limit: 1,
-    )).single.content;
+    );
+    expect(messages.single.content, 'snapshot content');
+    await repository.messageSearch.catchUp();
+    final hits = await repository.searchMessages(tokens: const ['snapshot']);
+    expect(hits.single.messageId, messages.single.id);
   } finally {
     await repository.close();
   }
@@ -3291,11 +3311,16 @@ void main() {
         ],
       );
 
+      await chatService.catchUpSearchIndex();
       final backupFile = await DataSync(
         businessRepository: businessRepository,
         chatService: chatService,
       ).prepareBackupFile(_withoutAssets);
       addTearDown(() => DataSync.cleanupTemporaryBackupFile(backupFile));
+      final liveHits = await chatService.searchMessages(
+        tokens: const ['snapshot'],
+      );
+      expect(liveHits.single.messageId, 'snapshot-message');
 
       final input = InputFileStream(backupFile.path);
       Archive? archive;
@@ -3311,9 +3336,7 @@ void main() {
         final snapshotFile = File('${root.path}/archived.sqlite');
         await snapshotFile.writeAsBytes(databaseEntry!.readBytes()!);
         final archivedHash = await _fileSha256(snapshotFile);
-        final snapshotPath = snapshotFile.path;
-        final archivedContent = await _readSnapshotMessageContent(snapshotPath);
-        expect(archivedContent, 'snapshot content');
+        await _verifyArchivedChat(snapshotFile);
 
         final manifest =
             jsonDecode(utf8.decode(manifestEntry!.readBytes()!))
@@ -5705,6 +5728,51 @@ void main() {
         expect(chatService.replaceCalls, 1);
       },
     );
+
+    test('a legacy merge restore brings the usage of its replies', () async {
+      final chatsFile = File('${root.path}/usage_chats.json');
+      await chatsFile.writeAsString(
+        jsonEncode({
+          'conversations': [
+            Conversation(
+              id: 'legacy-usage',
+              title: 'Legacy',
+              messageIds: const ['legacy-reply'],
+            ).toJson(),
+          ],
+          'messages': [
+            ChatMessage(
+              id: 'legacy-reply',
+              role: 'assistant',
+              content: 'hi',
+              conversationId: 'legacy-usage',
+              providerId: 'p',
+              modelId: 'm',
+              totalTokens: 120,
+            ).toJson(),
+          ],
+        }),
+      );
+      final zipFile = File('${root.path}/legacy_usage_restore.zip');
+      final encoder = ZipFileEncoder();
+      encoder.create(zipFile.path);
+      encoder.addFileSync(validSettingsFile, 'settings.json');
+      encoder.addFileSync(chatsFile, 'chats.json');
+      encoder.closeSync();
+      final chatService = ChatService();
+      await chatService.init();
+      addTearDown(chatService.close);
+
+      await DataSync(
+        businessRepository: businessRepository,
+        chatService: chatService,
+      ).restoreFromLocalFile(zipFile, _withoutAssets, mode: RestoreMode.merge);
+
+      final ledger = await chatService.usageLedger();
+      final requests = await ledger.queryRequests(dayStart: null, dayEnd: null);
+      expect(requests.single.inputTokens, 120);
+      expect(requests.single.backfilled, isTrue);
+    });
 
     test(
       'reports an invalid settings backup instead of returning success',

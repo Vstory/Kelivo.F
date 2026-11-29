@@ -35,6 +35,8 @@ import '../../database/business_data.dart';
 import '../../database/business_repository.dart';
 import '../../database/chat_database_gateway.dart';
 import '../../database/chat_database_repository.dart';
+import '../../database/usage_ledger_repository.dart';
+import '../../database/message_search_index.dart';
 import '../backup/backup_cancel_token.dart';
 import '../backup/backup_isolate_runner.dart';
 import '../backup/backup_task_progress.dart';
@@ -134,6 +136,16 @@ class ChatService extends ChangeNotifier {
   static const int _imageContentHashCacheMaxEntries = 256;
 
   late ChatDatabaseRepository _repo;
+  final _navigationReadScope = Object();
+
+  /// Only the initial presentation reads use the independent WAL connection.
+  /// Concurrent generation and mutations retain their normal write connection.
+  Future<T> readForNavigation<T>(Future<T> Function() read) =>
+      runZoned(read, zoneValues: {_navigationReadScope: true});
+
+  ChatDatabaseRepository get _timelineRepository =>
+      Zone.current[_navigationReadScope] == true ? _repo.timelineReader : _repo;
+
   late File _databaseFile;
   final ChatDatabaseGateway _databaseGateway;
   final ChatDatabaseRepository? _existingRepository;
@@ -141,9 +153,9 @@ class ChatService extends ChangeNotifier {
   ChatDatabaseLease? _databaseLease;
   Future<void>? _assetReferenceMaintenanceFuture;
   Future<void>? _postStartupAssetMaintenanceFuture;
-  Future<void>? _deferredAssetMaintenance;
-  Object? _queuedPostDeleteAssetMaintenance;
-  Future<void>? _activePostDeleteAssetMaintenance;
+  Future<void>? _dueAssetCheck;
+  Object? _queuedAssetMaintenance;
+  Future<void>? _activeAssetMaintenance;
   bool _assetCleanupClosing = false;
   String? _currentConversationId;
   final Map<String, List<ChatMessage>> _messagesCache = {};
@@ -378,9 +390,6 @@ class ChatService extends ChangeNotifier {
     return _existingRepository;
   }
 
-  int _statisticsRevision = 0;
-  int get statisticsRevision => _statisticsRevision;
-
   // Bumped only when sidebar list semantics change (conversation add/remove,
   // rename, pin, ordering via updatedAt, assistant/MCP association). Message
   // content and streaming updates must not bump it.
@@ -395,8 +404,10 @@ class ChatService extends ChangeNotifier {
   }
 
   void _notifyContextChanged(String id) {
+    final operationsWereCurrent =
+        _contextStateVersions[id] == contextRevision(id);
     _bumpContextRevision(id);
-    _contextStateVersions[id] = contextRevision(id);
+    if (operationsWereCurrent) _contextStateVersions[id] = contextRevision(id);
     notifyListeners();
   }
 
@@ -595,9 +606,8 @@ class ChatService extends ChangeNotifier {
 
   Future<void> close() async {
     _assetCleanupClosing = true;
-    // A backup may hold the file lock through exit. Startup maintenance finds
-    // the unreferenced assets left by a committed deletion.
-    _queuedPostDeleteAssetMaintenance = null;
+    // A backup may hold the file lock through exit. Startup retries queued GC.
+    _queuedAssetMaintenance = null;
     final initialization = _initFuture;
     if (initialization != null) {
       try {
@@ -614,8 +624,8 @@ class ChatService extends ChangeNotifier {
         await postStartupMaintenance;
       } catch (_) {}
     }
-    await _deferredAssetMaintenance;
-    await _activePostDeleteAssetMaintenance;
+    await _dueAssetCheck;
+    await _activeAssetMaintenance;
     final assetMaintenance = _assetReferenceMaintenanceFuture;
     if (assetMaintenance != null) {
       try {
@@ -703,7 +713,8 @@ class ChatService extends ChangeNotifier {
     final cached = getMessageCount(conversationId);
     if (cached >= 0) return cached;
     final revision = _contextRevisions[conversationId] ?? 0;
-    final count = await _repo.getMessageCount(conversationId);
+    final count = await _timelineRepository.getMessageCount(conversationId);
+    if (getConversation(conversationId) == null) return count;
     if ((_contextRevisions[conversationId] ?? 0) != revision) {
       return resolveMessageCount(conversationId);
     }
@@ -773,7 +784,7 @@ class ChatService extends ChangeNotifier {
     bool fromStart = false,
     int limit = 40,
   }) async {
-    if (!_initialized || limit <= 0) return null;
+    if (limit <= 0 || getConversation(conversationId) == null) return null;
     await loadContextOperations(conversationId);
     if (_temporaryConversationIds.contains(conversationId)) {
       return _loadTemporaryTimelinePage(
@@ -788,7 +799,19 @@ class ChatService extends ChangeNotifier {
     // A cold prefetch must also know whether its bounded cache is complete.
     // The maintained index resolves this once without scanning message rows.
     final revision = compressionHistoryRevision(conversationId);
+    bool isCurrent() =>
+        getConversation(conversationId) != null &&
+        compressionHistoryRevision(conversationId) == revision;
+    Future<LoadedTimelinePage?> reload() => loadTimelinePage(
+      conversationId,
+      beforeRevisionId: beforeRevisionId,
+      afterRevisionId: afterRevisionId,
+      aroundRevisionId: aroundRevisionId,
+      fromStart: fromStart,
+      limit: limit,
+    );
     await _resolveMessageCount(conversationId);
+    if (!isCurrent()) return reload();
     if (timelineCacheFastPathEnabled &&
         !fromStart &&
         beforeRevisionId == null &&
@@ -801,7 +824,7 @@ class ChatService extends ChangeNotifier {
         return cachedPage;
       }
     }
-    final page = await _repo.loadLinearMessageWindow(
+    final (page, messages) = await _timelineRepository.loadTimelineMessages(
       conversationId: conversationId,
       beforeRevisionId: beforeRevisionId,
       afterRevisionId: afterRevisionId,
@@ -809,20 +832,7 @@ class ChatService extends ChangeNotifier {
       fromStart: fromStart,
       limit: limit,
     );
-    final revisionIds = page.slots
-        .map((slot) => slot.revisionId)
-        .toList(growable: false);
-    final messages = await _repo.getMessagesByIds(revisionIds);
-    if (compressionHistoryRevision(conversationId) != revision) {
-      return loadTimelinePage(
-        conversationId,
-        beforeRevisionId: beforeRevisionId,
-        afterRevisionId: afterRevisionId,
-        aroundRevisionId: aroundRevisionId,
-        fromStart: fromStart,
-        limit: limit,
-      );
-    }
+    if (!isCurrent()) return reload();
     final byId = {for (final message in messages) message.id: message};
     String? parentRevisionId;
     final loadedSlots = <LoadedTimelineSlot>[];
@@ -855,25 +865,14 @@ class ChatService extends ChangeNotifier {
     await _cacheMessageArtifacts(
       messages,
       beforePublish: () {
-        if (compressionHistoryRevision(conversationId) != revision) {
-          return false;
-        }
+        if (!isCurrent()) return false;
         _mergeCachedMessages(conversationId, messages);
         return true;
       },
     );
     // A generation can finish while loading this page, as can a selection or
     // structural change. Retry so the page reflects the latest message history.
-    if (compressionHistoryRevision(conversationId) != revision) {
-      return loadTimelinePage(
-        conversationId,
-        beforeRevisionId: beforeRevisionId,
-        afterRevisionId: afterRevisionId,
-        aroundRevisionId: aroundRevisionId,
-        fromStart: fromStart,
-        limit: limit,
-      );
-    }
+    if (!isCurrent()) return reload();
     return LoadedTimelinePage(
       conversationId: conversationId,
       stateRevision: revision,
@@ -1099,7 +1098,7 @@ class ChatService extends ChangeNotifier {
     final conversationId = page.conversationId;
     unawaited(() async {
       try {
-        final window = await _repo.loadLinearMessageWindow(
+        final window = await _timelineRepository.loadLinearMessageWindow(
           conversationId: conversationId,
           limit: limit,
         );
@@ -1172,10 +1171,11 @@ class ChatService extends ChangeNotifier {
     // Awaited as one: a query failing after the repository closed must not
     // leave the other's error unhandled.
     final (toolEvents, artifactsByKind) = await (
-      _repo.getToolEventsForMessages(ids),
+      _timelineRepository.getToolEventsForMessages(ids),
       Future.wait(
         artifactKinds.map(
-          (kind) => _repo.getProviderArtifactsForMessages(ids, kind),
+          (kind) =>
+              _timelineRepository.getProviderArtifactsForMessages(ids, kind),
         ),
       ),
     ).wait;
@@ -1475,7 +1475,10 @@ class ChatService extends ChangeNotifier {
         _draftConversations.containsKey(conversationId)) {
       return Future.value(getMessagesForGroups(conversationId, groupIds));
     }
-    return _repo.getMessageVersionHeaders(conversationId, groupIds);
+    return _timelineRepository.getMessageVersionHeaders(
+      conversationId,
+      groupIds,
+    );
   }
 
   Future<List<ChatMessage>> loadMessagesForGroups(
@@ -1534,21 +1537,50 @@ class ChatService extends ChangeNotifier {
         .toList();
   }
 
-  Future<ChatStatsAggregate> loadStatsAggregate({
-    required DateTime? rangeStart,
-    required DateTime? rangeEndExclusive,
-    required DateTime heatmapStart,
-    required DateTime trendStart,
-    required DateTime trendEndExclusive,
+  /// Visible messages containing every one of [tokens], newest first.
+  ///
+  /// [assistantIds] keeps conversations owned by one of them or by nobody;
+  /// null searches every conversation.
+  Future<List<MessageSearchHit>> searchMessages({
+    required List<String> tokens,
+    Set<String>? assistantIds,
+    int limit = 2000,
   }) async {
-    if (!_initialized) await init();
-    return _repo.queryStatsAggregate(
-      rangeStart: rangeStart,
-      rangeEndExclusive: rangeEndExclusive,
-      heatmapStart: heatmapStart,
-      trendStart: trendStart,
-      trendEndExclusive: trendEndExclusive,
+    if (!_initialized) return const <MessageSearchHit>[];
+    return _repo.searchMessages(
+      tokens: tokens,
+      assistantIds: assistantIds,
+      excludedConversationIds: {
+        ..._unpublishedForks,
+        ..._temporaryConversationIds,
+        ..._discardedTemporaryConversationIds,
+      },
+      limit: limit,
     );
+  }
+
+  Future<Map<String, MessageSearchSnippet>> loadSearchSnippets(
+    List<MessageSearchHit> hits,
+    List<String> tokens,
+  ) async {
+    if (!_initialized || hits.isEmpty) return const {};
+    return _repo.messageSearch.snippets(hits, tokens);
+  }
+
+  /// Text parts written since the search index last caught up.
+  Future<int> pendingSearchIndexParts() async =>
+      _initialized ? _repo.messageSearch.pendingCount() : 0;
+
+  Future<void> catchUpSearchIndex({
+    void Function(int remaining)? onProgress,
+  }) async {
+    if (_initialized) await _repo.messageSearch.catchUp(onProgress: onProgress);
+  }
+
+  /// The usage ledger behind the statistics page.
+  Future<UsageLedgerRepository> usageLedger() async {
+    if (!_initialized) await init();
+    return _repo.usageLedger;
   }
 
   List<ChatMessage> getMessages(String conversationId) {
@@ -2333,7 +2365,7 @@ class ChatService extends ChangeNotifier {
         await _deletePersistedConversation(id);
     if (!deleted) return;
 
-    _scheduleAssetMaintenanceAfterConversationDeletion();
+    _queueAssetMaintenance();
     notifyListeners();
   }
 
@@ -2439,7 +2471,7 @@ class ChatService extends ChangeNotifier {
     }
 
     if (!deleted) return;
-    _scheduleAssetMaintenanceAfterConversationDeletion();
+    _queueAssetMaintenance();
     _bumpConversationListRevision();
     notifyListeners();
   }
@@ -2459,7 +2491,7 @@ class ChatService extends ChangeNotifier {
       }
     }
     if (count == 0) return 0;
-    _scheduleAssetMaintenanceAfterConversationDeletion();
+    _queueAssetMaintenance();
     _bumpConversationListRevision();
     notifyListeners();
     return count;
@@ -2766,30 +2798,20 @@ class ChatService extends ChangeNotifier {
     ),
   );
 
-  Future<void> _collectDueAssetsAfterGeneration() async {
-    if (!_initialized || _assetCleanupClosing) return;
-    // Maintenance runs after the reply commits. A cleanup failure must never
-    // make the generation state machine retry that already committed write.
-    try {
-      if (await _repo.hasDueAssetGc()) await runAssetMaintenance();
-    } catch (error) {
-      debugPrint('Deferred asset cleanup failed: $error');
-    }
-  }
-
   void _scheduleDueAssetMaintenance() {
-    if (!_initialized ||
-        _assetCleanupClosing ||
-        _deferredAssetMaintenance != null) {
-      return;
-    }
-    late final Future<void> pending;
-    pending = Future<void>(_collectDueAssetsAfterGeneration).whenComplete(() {
-      if (identical(_deferredAssetMaintenance, pending)) {
-        _deferredAssetMaintenance = null;
+    if (!_initialized || _assetCleanupClosing || _dueAssetCheck != null) return;
+    // Let the committed reply finish even when a backup holds the file lock.
+    _dueAssetCheck = Future<void>(() async {
+      try {
+        if (!_assetCleanupClosing && await _repo.hasDueAssetGc()) {
+          _queueAssetMaintenance();
+        }
+      } catch (error) {
+        debugPrint('Deferred asset cleanup failed: $error');
+      } finally {
+        _dueAssetCheck = null;
       }
     });
-    _deferredAssetMaintenance = pending;
   }
 
   AttachmentReferenceReader? _captureTemporaryReferences() =>
@@ -2858,25 +2880,25 @@ class ChatService extends ChangeNotifier {
     return references;
   };
 
-  void _scheduleAssetMaintenanceAfterConversationDeletion() {
-    if (_assetCleanupClosing || _queuedPostDeleteAssetMaintenance != null) {
+  void _queueAssetMaintenance() {
+    if (_assetCleanupClosing || _queuedAssetMaintenance != null) {
       return;
     }
 
-    // A queued pass sees all deletions made before it acquires the file lock.
-    // A deletion during the pass can queue another to find new orphans.
+    // A pass sees all changes made before it acquires the lock. Changes
+    // during the pass can schedule another one.
     final queued = Object();
-    _queuedPostDeleteAssetMaintenance = queued;
+    _queuedAssetMaintenance = queued;
     unawaited(
       AttachmentFileLock.synchronized(() async {
-        if (!identical(_queuedPostDeleteAssetMaintenance, queued)) return;
-        _queuedPostDeleteAssetMaintenance = null;
+        if (!identical(_queuedAssetMaintenance, queued)) return;
+        _queuedAssetMaintenance = null;
         final maintenance = _runAssetMaintenance(stopOnClose: true);
-        _activePostDeleteAssetMaintenance = maintenance;
+        _activeAssetMaintenance = maintenance;
         try {
           await maintenance;
         } finally {
-          _activePostDeleteAssetMaintenance = null;
+          _activeAssetMaintenance = null;
         }
       }),
     );
@@ -4323,7 +4345,7 @@ class ChatService extends ChangeNotifier {
       message.hydrateGenerationState(terminalState);
       _bumpCompressionHistoryRevision(message.conversationId);
       notifyListeners();
-      await _collectDueAssetsAfterGeneration();
+      _scheduleDueAssetMaintenance();
       return null;
     }
     if (generationRunId == null) {
@@ -4338,9 +4360,8 @@ class ChatService extends ChangeNotifier {
         await _synchronizePersistedMessageAssetsBestEffort(message.id);
       }
       _bumpCompressionHistoryRevision(message.conversationId);
-      _statisticsRevision++;
       notifyListeners();
-      await _collectDueAssetsAfterGeneration();
+      _scheduleDueAssetMaintenance();
       return null;
     }
     if (expectedState == null || expectedStateRevision == null) {
@@ -4368,9 +4389,8 @@ class ChatService extends ChangeNotifier {
     }
     _cachePersistedCheckpoint(message, toolEvents);
     _bumpCompressionHistoryRevision(message.conversationId);
-    _statisticsRevision++;
     notifyListeners();
-    await _collectDueAssetsAfterGeneration();
+    _scheduleDueAssetMaintenance();
     return run;
   }
 
@@ -5499,12 +5519,13 @@ class ChatService extends ChangeNotifier {
     _messagesCache.remove(conversationId);
     _messageOrderIds.remove(conversationId);
     _firstGroupIndicesCache.remove(conversationId);
-    await _loadMessageOrder(conversationId);
-    await runAssetMaintenance();
+    _messageCounts.remove(conversationId);
     _bumpConversationListRevision();
     _bumpContextRevision(conversationId);
+    await _loadMessageOrder(conversationId);
     await loadContextOperations(conversationId, refresh: true);
     notifyListeners();
+    await runAssetMaintenance();
     return Set<String>.unmodifiable(deletedIds);
   }
 

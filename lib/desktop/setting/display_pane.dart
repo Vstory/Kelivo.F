@@ -36,6 +36,12 @@ class _DisplaySettingsBody extends StatelessWidget {
                   const _AutoRetryRow(),
                   const _RowDivider(),
                   const _TopicPositionRow(),
+                  if (DesktopWindowController.supportsWindowPin(
+                    defaultTargetPlatform,
+                  )) ...[
+                    const _RowDivider(),
+                    const _WindowPinVisibilityRow(),
+                  ],
                   if (LinuxWindowService.isSupported) ...[
                     const _RowDivider(),
                     const _LinuxHideTitleBarRow(),
@@ -157,8 +163,6 @@ class _DisplaySettingsBody extends StatelessWidget {
                   _RowDivider(),
                   _ToggleRowEditAssistantKeepThinkingToolCards(),
                   _RowDivider(),
-                  _ToggleRowShowUpdates(),
-                  _RowDivider(),
                   _ToggleRowShowChatListDate(),
                   _RowDivider(),
                   _ToggleRowNewChatOnAssistantSwitch(),
@@ -172,6 +176,8 @@ class _DisplaySettingsBody extends StatelessWidget {
                   _SendShortcutRow(),
                   _RowDivider(),
                   _LongPasteAsFileSection(),
+                  _RowDivider(),
+                  TextAttachmentLimitRow(),
                 ],
               ),
               const SizedBox(height: 16),
@@ -937,6 +943,22 @@ class _TopicPositionRow extends StatelessWidget {
     return _LabeledRow(
       label: l10n.desktopDisplaySettingsTopicPositionTitle,
       trailing: const _TopicPositionDropdown(),
+    );
+  }
+}
+
+class _WindowPinVisibilityRow extends StatelessWidget {
+  const _WindowPinVisibilityRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = context.watch<SettingsProvider>();
+    return _ToggleRow(
+      label: l10n.desktopShowWindowPinButton,
+      tip: l10n.desktopShowWindowPinButtonDescription,
+      value: settings.desktopShowWindowPinButton,
+      onChanged: settings.setDesktopShowWindowPinButton,
     );
   }
 }
@@ -3100,20 +3122,6 @@ class _ToggleRowFlutterLogging extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _ToggleRowShowUpdates extends StatelessWidget {
-  const _ToggleRowShowUpdates();
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final sp = context.watch<SettingsProvider>();
-    return _ToggleRow(
-      label: l10n.displaySettingsPageShowUpdatesTitle,
-      value: sp.showAppUpdates,
-      onChanged: (v) => context.read<SettingsProvider>().setShowAppUpdates(v),
     );
   }
 }

@@ -37,6 +37,10 @@ final class BusinessKeyRegistry {
   static const creationTopicViewKey = 'creation_topic_view_v1';
   static const creationWaitGameKey = 'creation_wait_game_v1';
 
+  static const conversationSearchRecentKey = 'conversation_search_recent_v1';
+  static const desktopShowWindowPinButtonKey =
+      'desktop_show_window_pin_button_v1';
+
   static const localOnlyKeys = <String>{
     'window_width_v1',
     'window_height_v1',
@@ -46,6 +50,7 @@ final class BusinessKeyRegistry {
     'window_physical_pos_y_v1',
     'window_maximized_v1',
     'linux_hide_title_bar_v1',
+    desktopShowWindowPinButtonKey,
     'desktop_autostart_hidden_v1',
     'desktop_hotkeys_commands_v1',
     'desktop_hotkeys_enabled_v1',
@@ -69,6 +74,7 @@ final class BusinessKeyRegistry {
   };
 
   static const preferenceKeys = <String>{
+    conversationSearchRecentKey,
     mobileSidebarStyleKey,
     mobileSidebarBlockOrderKey,
     mobileSidebarEntriesKey,
@@ -657,6 +663,7 @@ final class BusinessSettingsRouter {
             'balanceMethod',
             'balanceBody',
             'claudePromptCachingTtl',
+            'topUpCurrency',
           },
           booleans: const {
             'enabled',
@@ -670,6 +677,7 @@ final class BusinessSettingsRouter {
             'balanceRefreshOnReply',
             'claudePromptCachingEnabled',
           },
+          numbers: const {'priceRate', 'topUpRate'},
           lists: const {'models', 'apiKeys', 'customHeaders', 'customBody'},
           objectLists: const {'balanceHeaders'},
           maps: const {

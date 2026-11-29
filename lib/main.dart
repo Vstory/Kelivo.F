@@ -1,8 +1,11 @@
+import 'features/update/pages/update_details.dart';
+import 'features/update/widgets/update_restart_overlay.dart';
 import 'core/services/media/media_file_store.dart';
 import 'core/services/media/media_generation_runner.dart';
 import 'features/media/providers/media_creation_controller.dart';
 import 'features/side_panel/desktop_side_panel_controller.dart';
 import 'core/services/scheduled_tasks_service.dart';
+import 'core/services/usage/usage_recorder.dart';
 import 'core/services/auth/provider_oauth_service.dart';
 import 'package:Kelivo/core/services/sandbox/workspace_channel.dart';
 import 'package:Kelivo/core/providers/external_mounts_provider.dart';
@@ -39,6 +42,7 @@ import 'core/providers/mcp_provider.dart';
 import 'core/providers/tts_provider.dart';
 import 'core/providers/asr_provider.dart';
 import 'core/providers/assistant_provider.dart';
+import 'features/search/controllers/conversation_search_controller.dart';
 import 'core/providers/tag_provider.dart';
 import 'core/providers/update_provider.dart';
 import 'core/providers/quick_phrase_provider.dart';
@@ -538,6 +542,9 @@ Future<void> main(List<String> arguments) async {
         final chatService = ChatService(
           existingRepository: processDatabaseLease.chatRepository,
         );
+        UsageRecorder.instance
+          ..isTemporaryConversation = chatService.isTemporaryConversation
+          ..attach(processDatabaseLease.chatRepository.usageLedger);
         final mediaRunner = MediaGenerationRunner(
           repository: processDatabaseLease.mediaRepository,
           files: const MediaFileStore(),
@@ -814,6 +821,7 @@ void _installExitFlush(
           mediaRunner.shutdown(),
         ]);
       } finally {
+        await UsageRecorder.instance.detach();
         await chatService.close();
       }
     },
@@ -923,6 +931,13 @@ class MyApp extends StatelessWidget {
           create: (ctx) => AssistantProvider(
             preferences: businessPreferences,
             chatService: ctx.read<ChatService>(),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (ctx) => ConversationSearchController(
+            chatService: ctx.read<ChatService>(),
+            assistantProvider: ctx.read<AssistantProvider>(),
+            businessPreferences: businessPreferences,
           ),
         ),
         ChangeNotifierProvider(
@@ -1199,15 +1214,44 @@ class MyApp extends StatelessWidget {
               }
             } catch (_) {}
           });
-          // One-time app update check after first build
-          if (settings.showAppUpdates && !_didCheckUpdates) {
+          if (!_didCheckUpdates) {
             _didCheckUpdates = true;
             WidgetsBinding.instance.addPostFrameCallback((_) async {
+              await settings.loaded;
+              if (!context.mounted) return;
+              final updates = context.read<UpdateProvider>();
               try {
-                await settings.loaded;
-                if (!context.mounted || !settings.showAppUpdates) return;
-                await context.read<UpdateProvider>().checkForUpdates();
-              } catch (_) {}
+                await updates.initialize();
+                final ctx = rootNavigatorKey.currentState?.overlay?.context;
+                if (ctx != null && ctx.mounted && updates.installed != null) {
+                  final l = AppLocalizations.of(ctx)!;
+                  showAppSnackBar(
+                    ctx,
+                    message: l.appUpdateInstalled(updates.installed!.version),
+                    type: NotificationType.success,
+                    duration: const Duration(seconds: 6),
+                    actionLabel: l.appUpdateWhatsNew,
+                    onAction: () {
+                      final current =
+                          rootNavigatorKey.currentState?.overlay?.context;
+                      if (current != null) {
+                        showUpdateDetails(current, whatsNew: true);
+                      }
+                    },
+                  );
+                }
+                if (settings.autoCheckAppUpdates) {
+                  await updates.checkForUpdates(
+                    country: WidgetsBinding
+                        .instance
+                        .platformDispatcher
+                        .locale
+                        .countryCode,
+                  );
+                }
+              } catch (e) {
+                debugPrint('Update initialization: $e');
+              }
             });
           }
           return DynamicColorBuilder(
@@ -1446,8 +1490,10 @@ class MyApp extends StatelessWidget {
                   final appWithOverlays = FloatingIpadPadding(
                     child: LocalSnapshotScheduler(
                       child: ExternalBackupAutoScheduler(
-                        child: AppOverlays(
-                          child: child ?? const SizedBox.shrink(),
+                        child: UpdateRestartOverlay(
+                          child: AppOverlays(
+                            child: child ?? const SizedBox.shrink(),
+                          ),
                         ),
                       ),
                     ),

@@ -62,6 +62,7 @@ import '../../chat/widgets/message_more_sheet.dart';
 import '../../chat/widgets/message_export_sheet.dart';
 import '../../../desktop/message_edit_dialog.dart';
 import '../../../desktop/hotkeys/chat_action_bus.dart';
+import '../../search/pages/conversation_search_page.dart';
 import '../../../desktop/hotkeys/sidebar_tab_bus.dart';
 import 'chat_controller.dart';
 import 'stream_controller.dart' as stream_ctrl;
@@ -283,10 +284,6 @@ class HomePageController extends ChangeNotifier {
   VoidCallback? onRevealConversation;
   ValueChanged<String>? onFindTextChanged;
   ValueChanged<String>? onFindGenerationFinished;
-
-  // Desktop global-search mode
-  bool _isGlobalSearchMode = false;
-  String _globalSearchQuery = '';
 
   // Shared by search and artwork jumps so recycling a row cannot replay it.
   String? _spotlightMessageId;
@@ -704,8 +701,6 @@ class HomePageController extends ChangeNotifier {
   double get embeddedSidebarWidth => _embeddedSidebarWidth;
   double get inputBarHeight => _inputBarHeight;
   bool get desktopUiInited => _desktopUiInited;
-  bool get isGlobalSearchMode => _isGlobalSearchMode;
-  String get globalSearchQuery => _globalSearchQuery;
   String? get spotlightMessageId => _spotlightMessageId;
   Animation<double> get spotlightOpacity => _spotlightFade.view;
   UserMessageEditState? get userMessageEditState => _userMessageEditState;
@@ -1173,11 +1168,8 @@ class HomePageController extends ChangeNotifier {
         case ChatAction.switchModel:
           unawaited(showModelSelectSheet(ctx, controller: this));
           break;
-        case ChatAction.enterGlobalSearch:
-          enterGlobalSearchMode(preserveQuery: true);
-          break;
-        case ChatAction.exitGlobalSearch:
-          exitGlobalSearchMode(clearQuery: true);
+        case ChatAction.openSearch:
+          if (ModalRoute.of(ctx)?.isCurrent != false) unawaited(_openSearch());
           break;
       }
     });
@@ -1391,28 +1383,20 @@ class HomePageController extends ChangeNotifier {
     _handleNotificationConversationTap(conversationId);
   }
 
-  void enterGlobalSearchMode({bool preserveQuery = true}) {
-    _isGlobalSearchMode = true;
-    if (_compactDesktop) _compactSidebarOpen = true;
-    if (!preserveQuery) _globalSearchQuery = '';
-    notifyListeners();
-  }
-
-  void exitGlobalSearchMode({bool clearQuery = true}) {
-    _isGlobalSearchMode = false;
-    if (clearQuery) _globalSearchQuery = '';
-    notifyListeners();
-  }
-
-  void setGlobalSearchQuery(String value) {
-    if (_globalSearchQuery == value) return;
-    _globalSearchQuery = value;
-    notifyListeners();
+  Future<void> _openSearch() async {
+    final target = await showConversationSearch(_context);
+    if (target == null || _composerDisposed) return;
+    closeCompactSidebar();
+    await openSearchResult(
+      conversationId: target.conversationId,
+      messageId: target.messageId ?? '',
+      surfaceKey: target.surfaceKey,
+    );
   }
 
   final uiSearchNavigation = UiSearchNavigation();
 
-  Future<void> openGlobalSearchResult({
+  Future<void> openSearchResult({
     required String conversationId,
     required String messageId,
     String? surfaceKey,
@@ -1663,9 +1647,19 @@ class HomePageController extends ChangeNotifier {
       return _sendComposerMessage(input);
     }
     try {
+      final textLimitBytes = _context
+          .read<SettingsProvider>()
+          .textAttachmentLimitBytes;
       final prepared = await drafts.prepareSubmissionInput(
         input,
-        onDocumentCopied: _mediaController.documentCache.reusePublishedCopy,
+        onDocumentCopied: (doc, source, beforeCopy, destination) =>
+            _mediaController.documentCache.reusePublishedCopy(
+              doc,
+              source,
+              beforeCopy,
+              destination,
+              textLimitBytes: textLimitBytes,
+            ),
       );
       final result = await _sendComposerMessage(prepared);
       if (result == ChatInputSubmissionResult.queued) return result;
@@ -2053,15 +2047,12 @@ class HomePageController extends ChangeNotifier {
     if (_composerDrafts == null) _exitUserMessageEdit(clearDraft: true);
 
     if (!isDesktopPlatform) {
-      // Fetch-then-commit: fade-out, progress flush, and the DB fetch run
-      // concurrently, but the fetched window is committed only after the
-      // fade-out completes so no new data flashes while opacity is not 0.
+      // Load the target during the fade-out, then install it while hidden.
       final fadeFuture = _reverseConvoFade();
-      final flushFuture = _flushProgressSilently();
       try {
         final prepared = await _viewModel.prepareConversationSwitch(id);
         if (serial != _switchSerial) return;
-        await Future.wait([fadeFuture, flushFuture]);
+        await fadeFuture;
         final committed = await _viewModel.commitConversationSwitch(
           prepared,
           isCurrent: () => serial == _switchSerial,
@@ -2096,7 +2087,6 @@ class HomePageController extends ChangeNotifier {
     } else {
       // Desktop uses the same prepare/commit atomicity as mobile, without
       // fade: current conversation/selection stay unchanged until commit.
-      await _flushProgressSilently();
       try {
         _convoFadeController.stop();
         _convoFadeController.value = 1.0;
@@ -2129,12 +2119,6 @@ class HomePageController extends ChangeNotifier {
   Future<void> _forwardConvoFade() async {
     try {
       await _convoFadeController.forward().orCancel;
-    } catch (_) {}
-  }
-
-  Future<void> _flushProgressSilently() async {
-    try {
-      await _viewModel.flushCurrentConversationProgress();
     } catch (_) {}
   }
 
@@ -3484,7 +3468,7 @@ class HomePageController extends ChangeNotifier {
   void setCompactDesktopLayout(bool compact) {
     if (_compactDesktop == compact) return;
     _compactDesktop = compact;
-    _compactSidebarOpen = compact && _isGlobalSearchMode;
+    _compactSidebarOpen = false;
   }
 
   void closeCompactSidebar() {

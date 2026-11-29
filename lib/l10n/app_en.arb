@@ -211,50 +211,14 @@
   "settingsPageShare": "Share",
   "statsPageTitle": "Statistics",
   "statsPageRangeAllTime": "All Time",
-  "statsPageRangeLast30Days": "Last 30 Days",
-  "statsPageRangePreviousMonth": "Last Month",
-  "statsPageRangePreviousQuarter": "Last Quarter",
+  "statsPageRangeLast30Days": "30 Days",
   "statsPageRangeCustom": "Custom",
   "statsPageHeatmapTitle": "Chat Heatmap",
   "statsPageHeatmapLess": "Less",
   "statsPageHeatmapMore": "More",
-  "statsPageSummaryTitle": "Overview",
-  "statsPageTotalConversations": "Total Conversations",
-  "statsPageTotalMessages": "Total Messages",
-  "statsPageInputTokens": "Input Tokens",
-  "statsPageOutputTokens": "Output Tokens",
-  "statsPageCachedTokens": "Cached Tokens",
-  "statsPageLaunchCount": "App Launches",
-  "statsPageCost": "Cost ({currency})",
-  "@statsPageCost": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    },
-    "description": "Metric label in the statistics overview showing total cost; {currency} is the currency code inserted into the label."
-  },
-  "statsPageModelsWithoutPricing": "{count, plural, one{{count} model without pricing} other{{count} models without pricing}}",
-  "@statsPageModelsWithoutPricing": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "description": "Warning text under the cost metric noting how many models lack pricing data; {count} is the model count with plural forms."
-  },
-  "statsPageUsageTrendTitle": "Usage Trend",
-  "statsPageModelUsageTitle": "Model Usage",
-  "statsPageAssistantUsageTitle": "Assistant Usage",
-  "statsPageTopicVolumeTitle": "Topic Volume",
   "statsPageModelColumn": "Model",
   "statsPageAssistantColumn": "Assistant",
-  "statsPageTopicColumn": "Topic",
-  "statsPageMessagesColumn": "Messages",
-  "statsPageTopicsColumn": "Topics",
-  "statsPageEmptyTitle": "No statistics yet",
-  "statsPageShowAllTooltip": "Show all",
-  "statsPageClose": "Close",
+  "statsPageEmptyTitle": "No usage recorded",
   "statsPageUnknownProvider": "Unknown Provider",
   "statsPageUnknownAssistant": "Default Assistant",
   "statsPageUnknownModel": "Unknown Model",
@@ -760,12 +724,23 @@
   "backupArchiveFileSizeLimit": "The backup file “{name}” exceeds the per-file limit of {limit}.",
   "@backupArchiveFileSizeLimit": {
     "description": "Backup export or restore error. {name} is a file path inside the ZIP and {limit} is the formatted maximum supported uncompressed size of one file.",
-    "placeholders": {"name": {"type": "String"}, "limit": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
   },
   "backupArchiveTotalSizeLimit": "The uncompressed backup exceeds the {limit} limit.",
   "@backupArchiveTotalSizeLimit": {
     "description": "Error when the combined file sizes in a backup ZIP exceed the supported uncompressed total. {limit} is the formatted maximum size.",
-    "placeholders": {"limit": {"type": "String"}}
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
   },
   "backupPageFilesLabel": "Files and Images",
   "backupPageSettingsSaveFailed": "Could not save the backup settings. Please try again.",
@@ -1669,46 +1644,7 @@
   "sideDrawerDateYesterday": "Yesterday",
   "sideDrawerDateShortPattern": "MMM d",
   "sideDrawerDateFullPattern": "MMM d, yyyy",
-  "sideDrawerSearchHint": "Search current assistant",
   "sideDrawerSearchAssistantsHint": "Search assistants",
-  "sideDrawerTopicSearchModeLabel": "Topic mode",
-  "sideDrawerGlobalSearchModeLabel": "Global mode",
-  "sideDrawerSearchModeSwipeToTopicHint": "Swipe the search bar for topic search",
-  "sideDrawerSearchModeSwipeToGlobalHint": "Swipe the search bar for global search",
-  "sideDrawerGlobalSearchHint": "Search all sessions",
-  "sideDrawerGlobalSearchEmptyHint": "Search across titles and messages",
-  "sideDrawerGlobalSearchNoResults": "No matching sessions",
-  "sideDrawerGlobalSearchResultCount": "{count} results",
-  "@sideDrawerGlobalSearchResultCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "description": "Header above global search results showing the number of matches; {count} is the result count integer."
-  },
-  "sideDrawerUpdateTitle": "New version: {version}",
-  "@sideDrawerUpdateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    },
-    "description": "Title of the update notice in the side drawer showing the new version; {version} is the version string."
-  },
-  "sideDrawerUpdateTitleWithBuild": "New version: {version} ({build})",
-  "@sideDrawerUpdateTitleWithBuild": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "build": {
-        "type": "int"
-      }
-    },
-    "description": "Update notice title including a build number; {version} is the version string and {build} the build integer."
-  },
-  "sideDrawerLinkCopied": "Link copied",
   "sideDrawerPinnedLabel": "Pinned",
   "sideDrawerHistory": "History",
   "sideDrawerSettings": "Settings",
@@ -2205,6 +2141,7 @@
   "providerDetailPageProviderDeletedSnackbar": "Provider deleted",
   "providerDetailPageConfigTab": "Config",
   "providerDetailPageModelsTab": "Models",
+  "providerDetailPageMore": "More",
   "providerDetailPageCustomRequestTitle": "Custom Request",
   "providerDetailPageCustomRequestDescription": "Applies to every model from this provider. Model settings override these values; these values override assistant settings.",
   "providerDetailPageNetworkTab": "Network",
@@ -2922,7 +2859,6 @@
   "displaySettingsPageKeepSidebarOpenOnAssistantTapTitle": "Keep the sidebar open after choosing an assistant",
   "displaySettingsPageKeepSidebarOpenOnTopicTapTitle": "Keep sidebar open when selecting topic",
   "displaySettingsPageKeepAssistantListExpandedOnSidebarCloseTitle": "Don't collapse assistant list when closing sidebar",
-  "displaySettingsPageShowUpdatesTitle": "Show Updates",
   "displaySettingsPageShowUpdatesSubtitle": "Show app update notifications",
   "displaySettingsPageKeepScreenOnDuringGenerationTitle": "Keep Screen On While Generating",
   "displaySettingsPageKeepScreenOnDuringGenerationSubtitle": "Prevents the lock screen from interrupting generation. Increases battery use.",
@@ -2949,6 +2885,14 @@
   "displaySettingsPageLongPasteAsFileTitle": "Paste long text as file",
   "displaySettingsPageLongPasteAsFileThresholdTitle": "Conversion threshold",
   "displaySettingsPageLongPasteAsFileThresholdUnit": "characters",
+  "textAttachmentReadLimitTitle": "Text attachment read limit (MiB)",
+  "@textAttachmentReadLimitTitle": {
+    "description": "Behavior settings row and edit dialog title on mobile and desktop. The user sets how many mebibytes of each plain-text attachment Kelivo reads into a chat message."
+  },
+  "textAttachmentReadLimitHint": "Enter a positive whole number. For larger files, only the beginning is sent.",
+  "@textAttachmentReadLimitHint": {
+    "description": "Help for the per-file plain-text read limit in behavior settings. The value is a positive whole number of MiB. Text beyond that file size is omitted from the message."
+  },
   "displaySettingsPageSendShortcutTitle": "Send Shortcut",
   "displaySettingsPageSendShortcutEnter": "Enter",
   "displaySettingsPageSendShortcutCtrlEnter": "Ctrl/Cmd + Enter",
@@ -2969,6 +2913,26 @@
   "displaySettingsPageThemeColorTitle": "Theme Color",
   "desktopSettingsFontsTitle": "Fonts",
   "linuxHideTitleBarTitle": "Hide system title bar",
+  "desktopShowWindowPinButton": "Show window pin button",
+  "@desktopShowWindowPinButton": {
+    "description": "Switch in Windows and macOS display settings controlling the visibility of the button that keeps the Kelivo window above other windows."
+  },
+  "desktopShowWindowPinButtonDescription": "Pinning lasts until you unpin or quit Kelivo, even if you hide the button.",
+  "@desktopShowWindowPinButtonDescription": {
+    "description": "Help text for the window pin button visibility switch in desktop display settings. Hiding the control preserves the current session's window stacking order."
+  },
+  "desktopPinWindow": "Keep window on top",
+  "@desktopPinWindow": {
+    "description": "Tooltip and accessibility label on the desktop window pin button when the window is unpinned. Activating it keeps Kelivo above other windows."
+  },
+  "desktopUnpinWindow": "Unpin window",
+  "@desktopUnpinWindow": {
+    "description": "Tooltip and accessibility label on the desktop window pin button when the window is pinned. Activating it restores the normal window stacking order."
+  },
+  "desktopWindowPinError": "Could not change the window’s always-on-top state.",
+  "@desktopWindowPinError": {
+    "description": "Error notification shown when the system fails to apply a user's request to pin or unpin the desktop window."
+  },
   "linuxHideTitleBarDescription": "Also hides window buttons. Use your window manager to move, resize, and close the window.",
   "linuxHideTitleBarError": "Unable to change the title bar. Please try again.",
   "displaySettingsPageTrayTitle": "System Tray",
@@ -9160,12 +9124,6 @@
   "@statsPageRangeLast30Days": {
     "description": "Date-range preset option in statistics covering the last 30 days."
   },
-  "@statsPageRangePreviousMonth": {
-    "description": "Date-range preset option in statistics covering the previous calendar month."
-  },
-  "@statsPageRangePreviousQuarter": {
-    "description": "Date-range preset option in statistics covering the previous calendar quarter."
-  },
   "@statsPageRangeCustom": {
     "description": "Date-range preset option in statistics that lets the user pick a custom start/end range."
   },
@@ -9178,60 +9136,16 @@
   "@statsPageHeatmapMore": {
     "description": "Right label of the heatmap legend indicating high activity."
   },
-  "@statsPageSummaryTitle": {
-    "description": "Section card title for the overview metric grid in the statistics page."
-  },
-  "@statsPageTotalConversations": {
-    "description": "Metric label in the statistics overview showing the total number of conversations."
-  },
-  "@statsPageTotalMessages": {
-    "description": "Metric label in the statistics overview showing the total number of messages."
-  },
-  "@statsPageInputTokens": {
-    "description": "Metric label in the statistics overview showing total input tokens consumed."
-  },
-  "@statsPageOutputTokens": {
-    "description": "Metric label in the statistics overview showing total output tokens generated."
-  },
-  "@statsPageCachedTokens": {
-    "description": "Metric label in the statistics overview showing total cached tokens."
-  },
-  "@statsPageLaunchCount": {
-    "description": "Metric label in the statistics overview showing how many times the app was launched."
-  },
-  "@statsPageUsageTrendTitle": {
-    "description": "Section card title for the usage trend chart in the statistics page."
-  },
-  "@statsPageModelUsageTitle": {
-    "description": "Rank section title listing usage per model in the statistics page."
-  },
-  "@statsPageAssistantUsageTitle": {
-    "description": "Rank section title listing usage per assistant in the statistics page."
-  },
-  "@statsPageTopicVolumeTitle": {
-    "description": "Rank section title listing message volume per topic in the statistics page."
-  },
   "@statsPageModelColumn": {
     "description": "Column header meaning 'Model' in stats rank sections; also used as a key label in the log viewer."
   },
   "@statsPageAssistantColumn": {
     "description": "Column header meaning 'Assistant' in stats rank sections; also used as a key label in the log viewer."
   },
-  "@statsPageTopicColumn": {
-    "description": "Column header meaning 'Topic' in the topic-volume rank section."
-  },
-  "@statsPageMessagesColumn": {
-    "description": "Column header meaning 'Messages' (message count) in stats rank sections."
-  },
-  "@statsPageTopicsColumn": {
-    "description": "Column header meaning 'Topics' (topic count) in the assistant-usage rank section."
-  },
   "@statsPageEmptyTitle": {
     "description": "Placeholder text shown in a stats rank section when there is no data."
   },
-  "@statsPageShowAllTooltip": {
-    "description": "Tooltip on the expand icon in a stats rank section, meaning view the full list."
-  },
+  "statsPageClose": "Close",
   "@statsPageClose": {
     "description": "Generic 'Close' button label used in dialogs such as compression controls and context operation actions."
   },
@@ -9261,6 +9175,448 @@
   },
   "@statsPageCustomRangeApply": {
     "description": "Apply button text confirming the selected custom date range on the stats page; also reused as the apply button in the Google Fonts picker."
+  },
+  "statsPageRangeToday": "Today",
+  "@statsPageRangeToday": {
+    "description": "Date range option on the statistics page: today only."
+  },
+  "statsPageRangeLast7Days": "7 Days",
+  "@statsPageRangeLast7Days": {
+    "description": "Date range option on the statistics page: the last seven days including today."
+  },
+  "statsPageRangeThisMonth": "This Month",
+  "@statsPageRangeThisMonth": {
+    "description": "Date range option on the statistics page: the current calendar month so far."
+  },
+  "statsPageTabOverview": "Overview",
+  "@statsPageTabOverview": {
+    "description": "Tab on the statistics page showing the summary cards and charts."
+  },
+  "statsPageTabRequests": "Requests",
+  "@statsPageTabRequests": {
+    "description": "Tab on the statistics page listing every recorded model request."
+  },
+  "statsPageHeatMessages": "Messages",
+  "@statsPageHeatMessages": {
+    "description": "Heatmap metric option on the statistics page: number of chat messages per day."
+  },
+  "statsPageMetricTokens": "Tokens",
+  "@statsPageMetricTokens": {
+    "description": "Metric option on the statistics page: token count."
+  },
+  "statsPageMetricCost": "Cost",
+  "@statsPageMetricCost": {
+    "description": "Metric option on the statistics page: money spent."
+  },
+  "statsPageMetricRequests": "Requests",
+  "@statsPageMetricRequests": {
+    "description": "Metric option on the statistics page: number of model requests."
+  },
+  "statsPageHeatmapSummary": "Past year · {active} active days · longest streak {streak} days",
+  "@statsPageHeatmapSummary": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      }
+    },
+    "description": "Line under the statistics heatmap; {active} is the number of days with activity in the past year and {streak} the longest run of consecutive active days."
+  },
+  "statsPageCostTitle": "Spent",
+  "@statsPageCostTitle": {
+    "description": "Caption above the total cost on the statistics page, for the selected date range."
+  },
+  "statsPageCostChange": "{change} vs. previous period",
+  "@statsPageCostChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    },
+    "description": "Badge next to the total cost on the statistics page; {change} is a signed percentage such as +12.4% compared with the preceding period of equal length."
+  },
+  "statsPageRequestCount": "{count} requests",
+  "@statsPageRequestCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    },
+    "description": "Statistics page summary; {count} is an already formatted number of model requests."
+  },
+  "statsPageRequestTimes": "{count}×",
+  "@statsPageRequestTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    },
+    "description": "Compact request count in statistics tables; {count} is an already formatted number of model requests."
+  },
+  "statsPageTokenCount": "{count} tokens",
+  "@statsPageTokenCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    },
+    "description": "Statistics page summary; {count} is an already formatted token amount such as 34.4M."
+  },
+  "statsPageCacheHit": "Cache hit {rate}",
+  "@statsPageCacheHit": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    },
+    "description": "Statistics page summary; {rate} is the percentage of input tokens read from the prompt cache."
+  },
+  "statsPageByProvider": "By Provider",
+  "@statsPageByProvider": {
+    "description": "Option on the statistics page that splits the cost by provider."
+  },
+  "statsPageByModel": "By Model",
+  "@statsPageByModel": {
+    "description": "Option on the statistics page that splits the cost by model."
+  },
+  "statsPageByPurpose": "By Purpose",
+  "@statsPageByPurpose": {
+    "description": "Option on the statistics page that splits the cost by what the request was for."
+  },
+  "statsPageByAssistant": "By Assistant",
+  "@statsPageByAssistant": {
+    "description": "Option on the statistics page that splits the cost by assistant."
+  },
+  "statsPageDimensionProvider": "Provider",
+  "@statsPageDimensionProvider": {
+    "description": "Short label for the provider split option on a narrow statistics page."
+  },
+  "statsPageOther": "Other",
+  "@statsPageOther": {
+    "description": "Statistics page label for the remaining smaller items grouped together, and for requests with no specific purpose."
+  },
+  "statsPageTrendTitle": "Trend",
+  "@statsPageTrendTitle": {
+    "description": "Title of the statistics card with the bar chart of usage over time."
+  },
+  "statsPageCompositionTitle": "Token Breakdown",
+  "@statsPageCompositionTitle": {
+    "description": "Title of the statistics card that splits tokens into uncached input, cache reads, cache writes and output."
+  },
+  "statsPageUncachedInput": "Uncached input",
+  "@statsPageUncachedInput": {
+    "description": "Row in the token breakdown card: input tokens that were not served from the prompt cache."
+  },
+  "statsPageCacheRead": "Cache read",
+  "@statsPageCacheRead": {
+    "description": "Row and column label on the statistics page: input tokens read from the prompt cache."
+  },
+  "statsPageCacheWrite": "Cache write",
+  "@statsPageCacheWrite": {
+    "description": "Row in the token breakdown card: input tokens written to the prompt cache."
+  },
+  "statsPageOutput": "Output",
+  "@statsPageOutput": {
+    "description": "Row in the token breakdown card: output tokens."
+  },
+  "statsPageReasoning": "Of which reasoning",
+  "@statsPageReasoning": {
+    "description": "Row in the token breakdown card: the part of the output tokens spent on reasoning."
+  },
+  "statsPageCacheHint": "Cache reads are billed at the cache price, so a higher hit rate makes the same input cheaper.",
+  "@statsPageCacheHint": {
+    "description": "Explanation under the token breakdown card on the statistics page."
+  },
+  "statsPagePurposeTitle": "Purpose",
+  "@statsPagePurposeTitle": {
+    "description": "Title of the statistics card and column that show what requests were made for."
+  },
+  "statsPagePurposeHint": "Requests besides chat are counted here too",
+  "@statsPagePurposeHint": {
+    "description": "Note on the purpose card of the statistics page: background requests such as titles and translation are included."
+  },
+  "statsPagePurposeChat": "Chat",
+  "@statsPagePurposeChat": {
+    "description": "Request purpose on the statistics page: the first model request of a chat reply."
+  },
+  "statsPagePurposeToolRound": "Tool rounds",
+  "@statsPagePurposeToolRound": {
+    "description": "Request purpose on the statistics page: follow-up model requests made after tool calls within one reply."
+  },
+  "statsPagePurposeTitleGeneration": "Titles",
+  "@statsPagePurposeTitleGeneration": {
+    "description": "Request purpose on the statistics page: generating conversation titles."
+  },
+  "statsPagePurposeSummary": "Summaries",
+  "@statsPagePurposeSummary": {
+    "description": "Request purpose on the statistics page: summarizing a conversation."
+  },
+  "statsPagePurposeTranslate": "Translation",
+  "@statsPagePurposeTranslate": {
+    "description": "Request purpose on the statistics page: translating text."
+  },
+  "statsPagePurposeOcr": "OCR",
+  "@statsPagePurposeOcr": {
+    "description": "Request purpose on the statistics page: reading text from images."
+  },
+  "statsPagePurposeSuggestion": "Suggestions",
+  "@statsPagePurposeSuggestion": {
+    "description": "Request purpose on the statistics page: generating suggested follow-up questions."
+  },
+  "statsPagePurposeMemory": "Memory",
+  "@statsPagePurposeMemory": {
+    "description": "Request purpose on the statistics page: maintaining assistant memory."
+  },
+  "statsPagePurposeCompression": "Context compression",
+  "@statsPagePurposeCompression": {
+    "description": "Request purpose on the statistics page: compressing conversation context."
+  },
+  "statsPagePurposeScheduled": "Scheduled tasks",
+  "@statsPagePurposeScheduled": {
+    "description": "Request purpose on the statistics page: scheduled tasks."
+  },
+  "statsPagePurposeMedia": "Creation",
+  "@statsPagePurposeMedia": {
+    "description": "Request purpose on the statistics page: text requests made by the media creation workspace, such as prompt enhancement."
+  },
+  "statsPageModelTitle": "Models",
+  "@statsPageModelTitle": {
+    "description": "Title of the statistics card listing usage per model."
+  },
+  "statsPageRequestsColumn": "Requests",
+  "@statsPageRequestsColumn": {
+    "description": "Column header in statistics tables: number of model requests."
+  },
+  "statsPageInputColumn": "Input",
+  "@statsPageInputColumn": {
+    "description": "Column header in statistics tables: input tokens."
+  },
+  "statsPageOutputColumn": "Output",
+  "@statsPageOutputColumn": {
+    "description": "Column header in statistics tables: output tokens."
+  },
+  "statsPageCacheHitColumn": "Cache hit",
+  "@statsPageCacheHitColumn": {
+    "description": "Column header in the statistics model table: share of input tokens read from the cache."
+  },
+  "statsPageSpeedColumn": "Speed",
+  "@statsPageSpeedColumn": {
+    "description": "Column header in statistics tables: output speed in tokens per second."
+  },
+  "statsPageCostColumn": "Cost",
+  "@statsPageCostColumn": {
+    "description": "Column header in statistics tables: money spent."
+  },
+  "statsPageTimeColumn": "Time",
+  "@statsPageTimeColumn": {
+    "description": "Column header in the statistics request list: when the request was made."
+  },
+  "statsPageDurationColumn": "Duration",
+  "@statsPageDurationColumn": {
+    "description": "Column header in the statistics request list: how long the request took."
+  },
+  "statsPageSpeedValue": "{speed} tok/s",
+  "@statsPageSpeedValue": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    },
+    "description": "Output speed in statistics tables; {speed} is tokens per second as a whole number."
+  },
+  "statsPageEstimatedHint": "≈ marks usage the provider did not report; it was estimated locally.",
+  "@statsPageEstimatedHint": {
+    "description": "Footnote on the statistics model card explaining the ≈ prefix on token counts."
+  },
+  "statsPageUnpriced": "No price",
+  "@statsPageUnpriced": {
+    "description": "Badge on the statistics page for a model or request that has no price configured, so its cost is unknown."
+  },
+  "statsPageSetPrice": "Set price",
+  "@statsPageSetPrice": {
+    "description": "Action on the statistics model card that opens the model settings to enter a price."
+  },
+  "statsPageShowMore": "Show more",
+  "@statsPageShowMore": {
+    "description": "Action on a statistics card that expands a truncated list."
+  },
+  "statsPageShowLess": "Show less",
+  "@statsPageShowLess": {
+    "description": "Action on a statistics card that collapses an expanded list."
+  },
+  "statsPageConversationTitle": "Top Conversations",
+  "@statsPageConversationTitle": {
+    "description": "Title of the statistics card ranking conversations by cost."
+  },
+  "statsPageModelUsageTitle": "Model Usage",
+  "@statsPageModelUsageTitle": {
+    "description": "Title of a ranking card at the bottom of the statistics page: models ordered by how many chat messages they wrote in the date range."
+  },
+  "statsPageAssistantUsageTitle": "Assistant Usage",
+  "@statsPageAssistantUsageTitle": {
+    "description": "Title of a ranking card at the bottom of the statistics page: assistants ordered by how many conversations (topics) they have in the date range."
+  },
+  "statsPageTopicVolumeTitle": "Topic Volume",
+  "@statsPageTopicVolumeTitle": {
+    "description": "Title of a ranking card at the bottom of the statistics page: conversations (topics) ordered by how many messages they hold in the date range."
+  },
+  "statsPageTopicColumn": "Topic",
+  "@statsPageTopicColumn": {
+    "description": "Left column header of the topic-volume ranking card on the statistics page; a topic is a conversation."
+  },
+  "statsPageMessagesColumn": "Messages",
+  "@statsPageMessagesColumn": {
+    "description": "Right column header of the model-usage and topic-volume ranking cards on the statistics page: the number of chat messages."
+  },
+  "statsPageTopicsColumn": "Topics",
+  "@statsPageTopicsColumn": {
+    "description": "Right column header of the assistant-usage ranking card on the statistics page: the number of conversations (topics)."
+  },
+  "statsPageShowAll": "Show all",
+  "@statsPageShowAll": {
+    "description": "Action on a statistics ranking card that opens the full list in a dialog or a new page."
+  },
+  "statsPageRankEmpty": "Nothing yet",
+  "@statsPageRankEmpty": {
+    "description": "Placeholder inside a statistics ranking card that has no rows for the date range."
+  },
+  "statsPageDeletedConversation": "Deleted conversation",
+  "@statsPageDeletedConversation": {
+    "description": "Statistics page label for usage whose conversation has since been deleted."
+  },
+  "statsPageDeletedAssistant": "Deleted assistant",
+  "@statsPageDeletedAssistant": {
+    "description": "Statistics page label for usage whose assistant has since been deleted."
+  },
+  "statsPageQuotaTitle": "Subscription Quota",
+  "@statsPageQuotaTitle": {
+    "description": "Title of the statistics card showing remaining usage windows of signed-in subscription accounts."
+  },
+  "statsPageEmptyBody": "Usage is recorded from your next message on. Deleting a conversation does not erase what it already used.",
+  "@statsPageEmptyBody": {
+    "description": "Body of the empty state on the statistics page when the selected range has no recorded requests."
+  },
+  "statsPageUnpricedNotice": "{count, plural, =1{1 model has no price} other{{count} models have no price}}; {tokens} tokens are not included in the cost.",
+  "@statsPageUnpricedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "String"
+      }
+    },
+    "description": "Warning on the statistics cost card; {count} is the number of models without a configured price and {tokens} the formatted token amount they used."
+  },
+  "statsPageOtherCurrencyNotice": "{count, plural, =1{1 request is} other{{count} requests are}} priced in another currency and not included. Set an exchange rate to include them.",
+  "@statsPageOtherCurrencyNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Notice on the statistics cost card; {count} is the number of requests whose stored cost is in a currency other than the display currency and cannot be converted because no exchange rate is set. Setting the rate in the display currency form includes them."
+  },
+  "statsPageFootnote": "Costs are estimated locally from your prices, rates and exchange rate. Your provider's bill is authoritative.",
+  "@statsPageFootnote": {
+    "description": "Footnote at the bottom of the statistics page."
+  },
+  "statsPageReprice": "Recalculate at current prices",
+  "@statsPageReprice": {
+    "description": "Action at the bottom of the statistics page, and the title of its confirmation, that recomputes stored costs."
+  },
+  "statsPageRepriceBody": "Costs in the selected date range will be recalculated with today's model prices, provider rates and exchange rate. Requests whose model no longer has a price keep their cost.",
+  "@statsPageRepriceBody": {
+    "description": "Confirmation text before recomputing stored costs on the statistics page."
+  },
+  "statsPageCurrencyTitle": "Display currency",
+  "@statsPageCurrencyTitle": {
+    "description": "Action at the bottom of the statistics page and title of the form that chooses the currency costs are shown in."
+  },
+  "statsPageCurrencyRateLabel": "Exchange rate",
+  "@statsPageCurrencyRateLabel": {
+    "description": "Field in the display currency form: how many Chinese yuan one US dollar is worth."
+  },
+  "statsPageCurrencyRateHint": "Used to convert prices listed in the other currency. Leave empty to keep them unconverted.",
+  "@statsPageCurrencyRateHint": {
+    "description": "Hint under the exchange rate field in the display currency form."
+  },
+  "statsPageRequestStopped": "Stopped",
+  "@statsPageRequestStopped": {
+    "description": "Badge in the statistics request list for a request the user stopped."
+  },
+  "statsPageRequestFailed": "Failed",
+  "@statsPageRequestFailed": {
+    "description": "Badge in the statistics request list for a request that ended with an error."
+  },
+  "statsPageRequestBackfilled": "History",
+  "@statsPageRequestBackfilled": {
+    "description": "Badge in the statistics request list for an entry imported from a message that predates usage recording."
+  },
+  "providerPricingTitle": "Pricing · {name}",
+  "@providerPricingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "Title of the provider pricing form; {name} is the provider name."
+  },
+  "providerPricingEntry": "Pricing",
+  "@providerPricingEntry": {
+    "description": "Row and tooltip in provider settings that opens the pricing form (price rate and top-up rate)."
+  },
+  "providerPricingRateLabel": "Price rate",
+  "@providerPricingRateLabel": {
+    "description": "Field in the provider pricing form: the multiplier this provider applies to model list prices."
+  },
+  "providerPricingRateSuffix": "× list price",
+  "@providerPricingRateSuffix": {
+    "description": "Suffix after the price rate field in the provider pricing form."
+  },
+  "providerPricingRateHint": "What this provider bills relative to the model's list price. 1 means the list price.",
+  "@providerPricingRateHint": {
+    "description": "Hint under the price rate field in the provider pricing form."
+  },
+  "providerPricingTopUpLabel": "Top-up rate",
+  "@providerPricingTopUpLabel": {
+    "description": "Field in the provider pricing form: what one unit of the provider's credit cost the user in the display currency."
+  },
+  "providerPricingTopUpSuffix": "= 1 credit",
+  "@providerPricingTopUpSuffix": {
+    "description": "Suffix after the top-up rate field in the provider pricing form; the field holds the price paid for one unit of provider credit."
+  },
+  "providerPricingTopUpHint": "What one unit of this provider's credit cost you. Leave empty to use the list currency.",
+  "@providerPricingTopUpHint": {
+    "description": "Hint under the top-up rate field in the provider pricing form."
+  },
+  "providerPricingExampleTitle": "A model listed at $1.00 per million tokens costs",
+  "@providerPricingExampleTitle": {
+    "description": "Heading of the worked example in the provider pricing form."
+  },
+  "providerPricingExampleList": "List price",
+  "@providerPricingExampleList": {
+    "description": "Line in the provider pricing example: the unmodified list price."
+  },
+  "providerPricingExampleRate": "× price rate {rate}",
+  "@providerPricingExampleRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    },
+    "description": "Line in the provider pricing example; {rate} is the entered price rate."
+  },
+  "providerPricingExampleTopUp": "× top-up rate {rate}",
+  "@providerPricingExampleTopUp": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    },
+    "description": "Line in the provider pricing example; {rate} is the entered top-up rate."
   },
   "@sponsorPageMethodsSectionTitle": {
     "description": "Section header on the sponsor page listing sponsorship methods (e.g. Afdian, WeChat); also used as a card title in the desktop about pane."
@@ -11530,35 +11886,8 @@
   "@sideDrawerDateFullPattern": {
     "description": "Date format pattern for dates in other years in the sidebar; includes year."
   },
-  "@sideDrawerSearchHint": {
-    "description": "Placeholder text in the sidebar search field when searching within the current assistant."
-  },
   "@sideDrawerSearchAssistantsHint": {
     "description": "Placeholder text in the side drawer's search field when the search is scoped to assistants only; prompts the user to search assistants."
-  },
-  "@sideDrawerTopicSearchModeLabel": {
-    "description": "Label naming the 'topic mode' of the side drawer search, indicating search is limited to the current topic."
-  },
-  "@sideDrawerGlobalSearchModeLabel": {
-    "description": "Label naming the 'global mode' of the side drawer search, indicating search spans all sessions."
-  },
-  "@sideDrawerSearchModeSwipeToTopicHint": {
-    "description": "Hint shown when in global search mode telling the user to swipe the search bar to switch to topic search."
-  },
-  "@sideDrawerSearchModeSwipeToGlobalHint": {
-    "description": "Hint shown when in topic search mode telling the user to swipe the search bar to switch to global search."
-  },
-  "@sideDrawerGlobalSearchHint": {
-    "description": "Search field placeholder used when the side drawer is in global search mode, prompting a search across all sessions."
-  },
-  "@sideDrawerGlobalSearchEmptyHint": {
-    "description": "Empty-state text in the global search view explaining that titles and messages are searched."
-  },
-  "@sideDrawerGlobalSearchNoResults": {
-    "description": "Empty-state message shown when a global search returns no matching sessions."
-  },
-  "@sideDrawerLinkCopied": {
-    "description": "Success snackbar shown after the user copies the update download link."
   },
   "@sideDrawerPinnedLabel": {
     "description": "Section header label in the sidebar grouping pinned conversations at the top."
@@ -12556,6 +12885,9 @@
   "@providerDetailPageModelsTab": {
     "description": "Tab label for the provider's model list; also appended after the provider name in the desktop model fetch dialog title."
   },
+  "@providerDetailPageMore": {
+    "description": "Navigation row label and page title in mobile provider settings for image and request budgets, network proxy, custom requests, and pricing."
+  },
   "@providerDetailPageCustomRequestTitle": {
     "description": "Title of the custom request page and a nav row label opening it, where per-provider request overrides are edited."
   },
@@ -13518,9 +13850,6 @@
   },
   "@displaySettingsPageKeepAssistantListExpandedOnSidebarCloseTitle": {
     "description": "Toggle row label in display settings: closing the sidebar does not collapse the assistant list."
-  },
-  "@displaySettingsPageShowUpdatesTitle": {
-    "description": "Toggle row label in display settings that shows or hides app update notifications."
   },
   "@displaySettingsPageShowUpdatesSubtitle": {
     "description": "Toggle subtitle explaining app update notifications are displayed."
@@ -24107,7 +24436,11 @@
   "creationReferenceSlotsAvailable": "Choose up to {count} more",
   "@creationReferenceSlotsAvailable": {
     "description": "Hint in the recent images picker. count is the number of free reference slots in this draft.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "creationTapToSelect": "Tap an image to select it",
   "@creationTapToSelect": {
@@ -24690,5 +25023,526 @@
   "creationChatImageReady": "Image created",
   "@creationChatImageReady": {
     "description": "Status line above a chat image while the waiting game shows its completion banner before revealing the finished image."
+  },
+  "conversationSearchHint": "Search topics and messages",
+  "@conversationSearchHint": {
+    "description": "Placeholder of the search capsule in the sidebar and of the text field on the conversation search page and desktop search panel; the search covers topic titles and message text."
+  },
+  "conversationSearchCancel": "Cancel",
+  "@conversationSearchCancel": {
+    "description": "Text button beside the field on the mobile conversation search page; closes the page and discards the query."
+  },
+  "conversationSearchScopeAll": "All assistants",
+  "@conversationSearchScopeAll": {
+    "description": "Second option of the scope switch under the conversation search field; searches the topics of every assistant instead of only the current one. The first option shows the current assistant's name."
+  },
+  "conversationSearchRecentQueries": "Recent searches",
+  "@conversationSearchRecentQueries": {
+    "description": "Section header above the chips of recently used queries, shown on the conversation search surface before anything is typed."
+  },
+  "conversationSearchClearRecent": "Clear",
+  "@conversationSearchClearRecent": {
+    "description": "Action at the end of the 'Recent searches' header; deletes the remembered recent queries."
+  },
+  "conversationSearchRecentTopics": "Recent topics",
+  "@conversationSearchRecentTopics": {
+    "description": "Section header above the most recently updated topics (conversations), shown on the conversation search surface before anything is typed."
+  },
+  "conversationSearchTopicsSection": "Topics",
+  "@conversationSearchTopicsSection": {
+    "description": "Section header above search results whose topic (conversation) title matches the query; followed by the number of such topics."
+  },
+  "conversationSearchMessagesSection": "Messages",
+  "@conversationSearchMessagesSection": {
+    "description": "Section header above search results whose message text matches the query; followed by the number of matching messages."
+  },
+  "conversationSearchShowAllTopics": "Show all {count} topics",
+  "@conversationSearchShowAllTopics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Row under the first few title matches in conversation search; reveals the rest. {count} is the total number of topics whose title matches and is always greater than five."
+  },
+  "conversationSearchMoreMatches": "{count, plural, =1{1 more match} other{{count} more matches}}",
+  "@conversationSearchMoreMatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Pill under a message search result that groups one topic; expands the other matching messages of that topic. {count} is how many further messages match, at least one."
+  },
+  "conversationSearchCollapse": "Collapse",
+  "@conversationSearchCollapse": {
+    "description": "Pill under an expanded message search result; hides the additional matching messages of that topic again."
+  },
+  "conversationSearchHiddenMatches": "{count, plural, =1{1 more match is not shown} other{{count} more matches are not shown}}",
+  "@conversationSearchHiddenMatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Note under an expanded topic in conversation search when it has more matching messages than the list shows. {count} is the number left out."
+  },
+  "conversationSearchRoleUser": "You: ",
+  "@conversationSearchRoleUser": {
+    "description": "Prefix before a message excerpt in conversation search results when the user wrote the matching message; includes the trailing separator."
+  },
+  "conversationSearchRoleAssistant": "Assistant: ",
+  "@conversationSearchRoleAssistant": {
+    "description": "Prefix before a message excerpt in conversation search results when the assistant (the AI) wrote the matching message; includes the trailing separator."
+  },
+  "conversationSearchIndexingTitle": "Indexing your message history",
+  "@conversationSearchIndexingTitle": {
+    "description": "Title of the progress card in conversation search while the one-time full-text index of existing messages is being built; a percentage is shown beside it."
+  },
+  "conversationSearchIndexingBody": "This happens once. You can keep typing or leave; messages indexed so far appear below.",
+  "@conversationSearchIndexingBody": {
+    "description": "Body of the indexing progress card in conversation search; reassures that the build is a one-time task, can be left running, and that partial results are already listed."
+  },
+  "conversationSearchNoResultsTitle": "No results for “{query}”",
+  "@conversationSearchNoResultsTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    },
+    "description": "Title of the empty state in conversation search when neither a topic title nor a message matches. {query} is the text the user typed."
+  },
+  "conversationSearchNoResultsInAssistant": "No topic title or message of {assistant} contains it.",
+  "@conversationSearchNoResultsInAssistant": {
+    "placeholders": {
+      "assistant": {
+        "type": "String"
+      }
+    },
+    "description": "Explanation under the no-results title when the search was limited to the current assistant. {assistant} is that assistant's name; 'it' refers to the query."
+  },
+  "conversationSearchNoResultsAnywhere": "No topic title or message contains it.",
+  "@conversationSearchNoResultsAnywhere": {
+    "description": "Explanation under the no-results title when every assistant was searched; 'it' refers to the query."
+  },
+  "conversationSearchSearchAll": "Search all assistants",
+  "@conversationSearchSearchAll": {
+    "description": "Button in the no-results state of conversation search; widens the search from the current assistant to every assistant."
+  },
+  "conversationSearchTruncated": "Showing the {count} most recent matching messages. Add words to narrow the search.",
+  "@conversationSearchTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Note at the end of conversation search results when more messages match than the list holds. {count} is the number of messages listed."
+  },
+  "conversationSearchSummary": "{topics, plural, =1{1 topic} other{{topics} topics}} · {messages} messages",
+  "@conversationSearchSummary": {
+    "placeholders": {
+      "topics": {
+        "type": "int"
+      },
+      "messages": {
+        "type": "String"
+      }
+    },
+    "description": "Footer of the desktop conversation search panel summarising the results. {topics} is the number of topics whose title matches; {messages} is the number of matching messages as text, with a plus sign when the list is cut off, e.g. '2000+'."
+  },
+  "conversationSearchKeySelect": "Select",
+  "@conversationSearchKeySelect": {
+    "description": "Keyboard hint in the footer of the desktop conversation search panel, shown after the up and down arrow keys: they move the selected result."
+  },
+  "conversationSearchKeyOpen": "Open",
+  "@conversationSearchKeyOpen": {
+    "description": "Keyboard hint in the footer of the desktop conversation search panel, shown after the Enter key: it opens the selected result."
+  },
+  "conversationSearchKeyScope": "Switch scope",
+  "@conversationSearchKeyScope": {
+    "description": "Keyboard hint in the footer of the desktop conversation search panel, shown after the Tab key: it switches between the current assistant and all assistants."
+  },
+  "conversationSearchKeyClose": "Close",
+  "@conversationSearchKeyClose": {
+    "description": "Keyboard hint in the footer of the desktop conversation search panel, shown after the Esc key: it closes the panel."
+  },
+  "appUpdateSection": "Software update",
+  "@appUpdateSection": {
+    "description": "Heading above the update settings in About."
+  },
+  "appUpdateAboutVersion": "Version {version} ({build}) · {system}",
+  "@appUpdateAboutVersion": {
+    "description": "About header beneath the app name. The placeholders are the installed version, build number and operating system.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      },
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateOther": "Other",
+  "@appUpdateOther": {
+    "description": "Section heading above the remaining links in About."
+  },
+  "appUpdateCheck": "Check for updates",
+  "@appUpdateCheck": {
+    "description": "About row that contacts the update server when tapped."
+  },
+  "appUpdateChecking": "Checking…",
+  "@appUpdateChecking": {
+    "description": "About status while contacting the update server."
+  },
+  "appUpdateLastCheck": "Last checked {time}",
+  "@appUpdateLastCheck": {
+    "description": "About subtitle. The time is a localized date and time or a relative time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateLatest": "Up to date",
+  "@appUpdateLatest": {
+    "description": "About result after checking the installed version."
+  },
+  "appUpdateCheckFailed": "Could not reach the update server",
+  "@appUpdateCheckFailed": {
+    "description": "About error when checking the release or its package fails."
+  },
+  "appUpdateAvailable": "{version} available",
+  "@appUpdateAvailable": {
+    "description": "About result with the new version number.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateAuto": "Automatically check for updates",
+  "@appUpdateAuto": {
+    "description": "About switch controlling the update check at startup."
+  },
+  "appUpdateAutoHint": "Check once at startup and show new versions in the sidebar",
+  "@appUpdateAutoHint": {
+    "description": "About subtitle describing the automatic check."
+  },
+  "appUpdateNew": "New version {version}",
+  "@appUpdateNew": {
+    "description": "Sidebar card announcing the available version number.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateCurrent": "Current {version}",
+  "@appUpdateCurrent": {
+    "description": "Sidebar card subtitle with the currently installed version number.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateView": "View",
+  "@appUpdateView": {
+    "description": "Button that opens update details."
+  },
+  "appUpdateUpdate": "Update",
+  "@appUpdateUpdate": {
+    "description": "Sidebar card button opening the new release details."
+  },
+  "appUpdateStoreHint": "Update in the App Store",
+  "@appUpdateStoreHint": {
+    "description": "iOS update card subtitle."
+  },
+  "appUpdateReleaseHint": "Update from the release page",
+  "@appUpdateReleaseHint": {
+    "description": "Sidebar subtitle for externally installed packages."
+  },
+  "appUpdateDownloading": "Downloading {version}",
+  "@appUpdateDownloading": {
+    "description": "Sidebar title with the version currently being downloaded.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateProgress": "Downloading",
+  "@appUpdateProgress": {
+    "description": "Update details progress label."
+  },
+  "appUpdateRemaining": "About {seconds}s left",
+  "@appUpdateRemaining": {
+    "description": "Download progress estimate. The placeholder is the remaining seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "appUpdateReady": "Update ready",
+  "@appUpdateReady": {
+    "description": "Sidebar title when the complete package is on this device."
+  },
+  "appUpdateRestartHint": "Restart to update to {version}",
+  "@appUpdateRestartHint": {
+    "description": "Desktop update card subtitle with the downloaded version number.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateInstallHint": "Install to update to {version}",
+  "@appUpdateInstallHint": {
+    "description": "Android update card subtitle with the downloaded version number.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateRestart": "Restart",
+  "@appUpdateRestart": {
+    "description": "Compact desktop card action to install and restart."
+  },
+  "appUpdateInstall": "Install",
+  "@appUpdateInstall": {
+    "description": "Android update action that opens the system installer."
+  },
+  "appUpdateManualTitle": "{version} downloaded",
+  "@appUpdateManualTitle": {
+    "description": "Sidebar title with the version of a downloaded package requiring manual installation.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateManualHint": "Manual installation required",
+  "@appUpdateManualHint": {
+    "description": "Sidebar subtitle when the package cannot be installed automatically."
+  },
+  "appUpdateInterrupted": "Download interrupted",
+  "@appUpdateInterrupted": {
+    "description": "Title for an interrupted update download."
+  },
+  "appUpdatePartial": "{size} downloaded · Can resume",
+  "@appUpdatePartial": {
+    "description": "Sidebar status with the retained partial file size including units.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateResume": "Resume",
+  "@appUpdateResume": {
+    "description": "Compact sidebar button to resume a partial download."
+  },
+  "appUpdateCancelDownload": "Cancel download",
+  "@appUpdateCancelDownload": {
+    "description": "Action to stop the current update download."
+  },
+  "appUpdateSkip": "Skip this version",
+  "@appUpdateSkip": {
+    "description": "Suppress this release in automatic checks."
+  },
+  "appUpdateLater": "Later",
+  "@appUpdateLater": {
+    "description": "Dismiss update details without changing the update."
+  },
+  "appUpdateDownload": "Download update",
+  "@appUpdateDownload": {
+    "description": "Primary desktop update download action."
+  },
+  "appUpdateDownloadInstall": "Download and install",
+  "@appUpdateDownloadInstall": {
+    "description": "Android button to start the download before installation."
+  },
+  "appUpdateStore": "Update in the App Store",
+  "@appUpdateStore": {
+    "description": "iOS primary button to open the store listing."
+  },
+  "appUpdateBackground": "Continue in background",
+  "@appUpdateBackground": {
+    "description": "Dismiss update details while downloading continues."
+  },
+  "appUpdateDownloaded": "Downloaded",
+  "@appUpdateDownloaded": {
+    "description": "Status above or beside the install button."
+  },
+  "appUpdateRestartInstall": "Restart and update",
+  "@appUpdateRestartInstall": {
+    "description": "Desktop primary button to install the downloaded package."
+  },
+  "appUpdateInterruptedHint": "Download stopped. The {size} already downloaded will be kept so you can resume.",
+  "@appUpdateInterruptedHint": {
+    "description": "Download error detail. The size includes the unit.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateResumeDownload": "Resume download",
+  "@appUpdateResumeDownload": {
+    "description": "Primary action to continue an interrupted download."
+  },
+  "appUpdateReleaseLink": "Download from the release page",
+  "@appUpdateReleaseLink": {
+    "description": "Link to this version on GitHub."
+  },
+  "appUpdateManual": "Automatic installation unavailable",
+  "@appUpdateManual": {
+    "description": "Heading explaining that a downloaded package needs manual installation."
+  },
+  "appUpdateManualMac": "Open the downloaded disk image and drag Kelivo into Applications.",
+  "@appUpdateManualMac": {
+    "description": "Instructions when the current Mac app cannot be replaced."
+  },
+  "appUpdateManualDesktop": "Open the downloaded package to finish installing this update.",
+  "@appUpdateManualDesktop": {
+    "description": "Manual installation instructions for desktop packages."
+  },
+  "appUpdateOpenPackage": "Open package",
+  "@appUpdateOpenPackage": {
+    "description": "Opens a downloaded package with the operating system."
+  },
+  "appUpdateInstalling": "Installing {version}",
+  "@appUpdateInstalling": {
+    "description": "Status while preparing or handing off the named version for installation.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateReopen": "Kelivo will reopen automatically",
+  "@appUpdateReopen": {
+    "description": "Desktop status while handing off installation."
+  },
+  "appUpdateAndroidHint": "If asked, choose Package installer. Kelivo will close during installation. Once installed, tap Open to return to your chat.",
+  "@appUpdateAndroidHint": {
+    "description": "Android ready state explaining the system handoff."
+  },
+  "appUpdatePermission": "Allow Kelivo to install updates",
+  "@appUpdatePermission": {
+    "description": "Android permission explanation title before opening system settings."
+  },
+  "appUpdatePermissionHint": "Android requires the “Install unknown apps” permission for Kelivo to install its own updates.",
+  "@appUpdatePermissionHint": {
+    "description": "Explanation of the Android per-app installation permission."
+  },
+  "appUpdatePermissionOpen": "Open settings",
+  "@appUpdatePermissionOpen": {
+    "description": "Open the Android permission screen for Kelivo."
+  },
+  "appUpdatePermissionLater": "Not now",
+  "@appUpdatePermissionLater": {
+    "description": "Dismiss the Android permission explanation."
+  },
+  "appUpdateBusy": "{count, plural, =1{One reply is being generated} other{{count} replies are being generated}}",
+  "@appUpdateBusy": {
+    "description": "Desktop restart confirmation. Count is the number of active replies.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appUpdateBusyHint": "Restarting now will interrupt the replies. Kelivo can wait until they finish, then restart and update.",
+  "@appUpdateBusyHint": {
+    "description": "Desktop confirmation explaining what happens to active replies."
+  },
+  "appUpdateRestartNow": "Restart anyway",
+  "@appUpdateRestartNow": {
+    "description": "Restart immediately despite active replies."
+  },
+  "appUpdateWait": "Restart after replies finish",
+  "@appUpdateWait": {
+    "description": "Defer the update restart until ongoing replies finish."
+  },
+  "appUpdateWaiting": "Waiting for replies to finish",
+  "@appUpdateWaiting": {
+    "description": "Ready card status when a restart is scheduled after active replies."
+  },
+  "appUpdateInstalled": "Updated to {version}",
+  "@appUpdateInstalled": {
+    "description": "One-time notification after the new version starts.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateWhatsNew": "See what changed",
+  "@appUpdateWhatsNew": {
+    "description": "Notification action opening notes for the installed version."
+  },
+  "appUpdateNotes": "What’s new in Kelivo {version}",
+  "@appUpdateNotes": {
+    "description": "Heading above release notes for the newly installed version.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateAllNotes": "See full release on GitHub",
+  "@appUpdateAllNotes": {
+    "description": "Post-update notes link to the release on GitHub."
+  },
+  "appUpdateDone": "Got it",
+  "@appUpdateDone": {
+    "description": "Close notes after a successful update."
+  },
+  "appUpdateDate": "Released {date}",
+  "@appUpdateDate": {
+    "description": "Update detail header. Date is localized.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateOpenFailed": "Could not open the installer or link. Please try again.",
+  "@appUpdateOpenFailed": {
+    "description": "Update detail feedback when handing off to another app fails."
+  },
+  "appUpdateInvalidPackage": "Invalid update package",
+  "@appUpdateInvalidPackage": {
+    "description": "Sidebar and detail error title when the downloaded desktop package is damaged or contains the wrong app or version."
+  },
+  "appUpdateInvalidHint": "This package could not be used for this update. Download a fresh copy to try again.",
+  "@appUpdateInvalidHint": {
+    "description": "Update detail and sidebar explanation for a rejected desktop package."
+  },
+  "appUpdateDownloadAgain": "Download again",
+  "@appUpdateDownloadAgain": {
+    "description": "Update card and detail action that discards rejected bytes and downloads a fresh package."
+  },
+  "appUpdateManualLinux": "Open the folder and move the new AppImage to a writable location where you keep Kelivo. Launch it from there.",
+  "@appUpdateManualLinux": {
+    "description": "Manual Linux installation instructions for a downloaded AppImage that cannot replace the currently installed file."
+  },
+  "appUpdateOpenFolder": "Open folder",
+  "@appUpdateOpenFolder": {
+    "description": "Linux update detail button that opens the directory containing the downloaded AppImage."
+  },
+  "appUpdateCannotRead": "Could not open the disk image",
+  "@appUpdateCannotRead": {
+    "description": "Update card and detail title when macOS cannot mount the downloaded DMG."
+  },
+  "appUpdateCannotReadHint": "The download is still available. Retry installation or download a fresh copy.",
+  "@appUpdateCannotReadHint": {
+    "description": "Update detail and sidebar explanation after a macOS disk image mount failure. The error may be temporary."
   }
 }

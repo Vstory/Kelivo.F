@@ -1,4 +1,5 @@
-import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -6,12 +7,15 @@ import '../shared/widgets/emoji_text.dart';
 import '../l10n/app_localizations.dart';
 import '../core/providers/user_provider.dart';
 import '../core/providers/settings_provider.dart';
+import '../core/providers/update_provider.dart';
 import 'user_profile_dialog.dart';
 import '../icons/lucide_adapter.dart' as lucide;
 import '../shared/widgets/avatar_image.dart';
 import '../shared/widgets/sliding_segmented_tabs.dart';
 import '../theme/app_font_weights.dart';
 import 'widgets/desktop_pane_surface.dart';
+import 'widgets/window_pin_button.dart';
+import '../shared/responsive/screen_type_helper.dart';
 import '../core/models/sidebar_layout.dart';
 import '../shared/widgets/sidebar_entry_labels.dart';
 import 'desktop_context_menu.dart';
@@ -23,14 +27,12 @@ class DesktopNavRail extends StatelessWidget {
   const DesktopNavRail({
     super.key,
     required this.activeTab,
-    this.globalSearchActive = false,
     required this.onTapChat,
     required this.onTapEntry,
     required this.onTapSettings,
   });
 
   final DesktopTab activeTab;
-  final bool globalSearchActive;
   final VoidCallback onTapChat;
   final ValueChanged<SidebarEntry> onTapEntry;
   final VoidCallback onTapSettings;
@@ -38,11 +40,10 @@ class DesktopNavRail extends StatelessWidget {
   static const double width = 64.0;
 
   bool _isActive(SidebarEntry entry) => switch (entry) {
-    SidebarEntry.search => globalSearchActive,
     SidebarEntry.media => activeTab == DesktopTab.media,
     SidebarEntry.translate => activeTab == DesktopTab.translate,
     SidebarEntry.storage => activeTab == DesktopTab.storage,
-    SidebarEntry.history => false,
+    SidebarEntry.search || SidebarEntry.history => false,
   };
 
   @override
@@ -57,14 +58,19 @@ class DesktopNavRail extends StatelessWidget {
     ).where((entry) => entry != SidebarEntry.history);
     final more = sidebarEntriesWithVisibility(entries, SidebarVisibility.more);
 
+    final isMac = defaultTargetPlatform == TargetPlatform.macOS;
     final rail = Column(
       children: [
+        if (isMac) ...[
+          const SizedBox(height: 36),
+          if (!ResponsiveHelper.isMobile(context)) const WindowPinButton(),
+        ],
         Expanded(
           child: SingleChildScrollView(
             primary: false,
             child: Column(
               children: [
-                SizedBox(height: Platform.isMacOS ? 36 : 8),
+                if (!isMac) const SizedBox(height: 8),
                 _UserAvatarButton(),
                 const SizedBox(height: 12),
                 _CircleAction(
@@ -75,9 +81,7 @@ class DesktopNavRail extends StatelessWidget {
                     context,
                     details.globalPosition,
                   ),
-                  iconColor: activeTab == DesktopTab.chat && !globalSearchActive
-                      ? cs.primary
-                      : null,
+                  iconColor: activeTab == DesktopTab.chat ? cs.primary : null,
                 ),
                 for (final entry in shown) ...[
                   const SizedBox(height: 8),
@@ -147,6 +151,7 @@ class DesktopNavRail extends StatelessWidget {
           tooltip: l10n.desktopNavSettingsTooltip,
           icon: lucide.Lucide.Settings,
           onTap: onTapSettings,
+          unread: context.select((UpdateProvider? u) => u?.visible ?? false),
           iconColor: activeTab == DesktopTab.settings ? cs.primary : null,
         ),
         const SizedBox(height: 12),
