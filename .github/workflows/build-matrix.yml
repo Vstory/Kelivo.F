@@ -209,6 +209,7 @@ jobs:
             echo "tag=v${VER}-r${STAMP2//-/.}.${SHORT}-mw"
           } >> "$GITHUB_OUTPUT"
           {
+            echo "SHORT=${SHORT}"
             echo "VER=${VER}"
             echo "CODE=${CODE}"
             echo "STAMP2=${STAMP2}"
