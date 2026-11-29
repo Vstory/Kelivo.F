@@ -37,8 +37,14 @@ on:
         type: boolean
         default: true
 
-# 并发不设在 workflow 级：那会在 run 启动前就排队（cancel-in-progress: false），
-# 新的触发根本等不到"顶掉"的机会。抢占放在 build job 上，publish 不受影响。
+# 新触发的矩阵顶掉上一次还没跑完的：手动重跑的意图就是「要最新那次」，旧的继续跑只是白烧 runner。
+# 必须放在 workflow 级 —— 矩阵的两个组合同属一个 run，job 级同 group 会让 Android 与 Windows
+# 互相取消（实测：Windows 一启动就被顶掉）。
+# 取舍：正卡在 publish 上传的旧 run 也会被打断，留下资产不全的 release 页；同一提交重跑会覆盖
+# 同名 tag，跨提交的残页与主 CI 一样需要手工删。
+concurrency:
+  group: build-matrix-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write   # 发布 Release 需要写权限
@@ -86,11 +92,6 @@ jobs:
 
   build:
     needs: plan
-    # 手动重跑时顶掉上一次还在跑的矩阵 —— 两个平台各占一台 runner，同时烧没意义。
-    # 只挂在 build 上（不挂 workflow 级）：发布中的 run 不该被新触发打断，传一半的包比不传更麻烦。
-    concurrency:
-      group: matrix-build-${{ github.ref }}
-      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
