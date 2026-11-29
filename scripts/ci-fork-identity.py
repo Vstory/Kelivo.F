@@ -17,6 +17,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):
+    # Windows runner 的 Python 默认 cp1252，打印中文进度会 UnicodeEncodeError
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EDITS_DIR = REPO_ROOT / "scripts" / "fork_edits"
 

@@ -57,7 +57,8 @@ env:
   EXPECT_ABI: arm64-v8a
   # tokens/Signing/Vstory.jks（别名 Vstory）的 SHA-256，去冒号大写
   EXPECTED_CERT_SHA256: '8D1B6022D3E3BB837A3BA1870E0EEAC8650F9470B8287EDF549DACEC9E9E2A64'
-  # versionCode = 基数 + 运行序号。5000 远高于上游当前的 80（pubspec），且不随提交数倒退
+  # versionCode = 基数 + 提交总数 × 2，由 scripts/version-code.py 统一算（矩阵构建调同一个脚本，
+  # 同一次提交两边必然同号）。5000 远高于上游 pubspec 里的 80，且不随提交数倒退
   CI_VERSION_CODE_BASE: '5000'
   FLUTTER_VERSION: '3.47.6'
   JAVA_VERSION: '17'
@@ -201,12 +202,13 @@ jobs:
       - name: Resolve APK name
         id: target
         env:
+          GH_TOKEN: ${{ github.token }}   # version-code.py 走 GraphQL 数提交，gh 需要凭据
           TS: ${{ steps.info.outputs.ts }}
           SHORT: ${{ steps.info.outputs.short }}
         run: |
           set -euo pipefail
           VER="$(sed -nE 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' pubspec.yaml | head -1)"
-          CODE="$(( CI_VERSION_CODE_BASE + GITHUB_RUN_NUMBER ))"
+          CODE="$(python3 scripts/version-code.py)"
           if [ "$CODE" -gt 2100000000 ]; then
             echo "::error::versionCode=$CODE 超过 2100000000 —— 查 CI_VERSION_CODE_BASE 是不是被改大了"
             exit 1
