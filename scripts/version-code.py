@@ -83,7 +83,9 @@ def main() -> int:
         print(f"::error::versionCode={code} 超过 {MAX_CODE}")
         return 1
 
-    print(f"提交总数 {count} × 2 + {base} = versionCode {code}（commit {sha[:8]}）")
+    # stdout 只留纯数字：工作流用 CODE="$(...)" 抓它，混进中文会让整数比较直接报错
+    print(f"提交总数 {count} × 2 + {base} = versionCode {code}（commit {sha[:8]}）", file=sys.stderr)
+    print(code)
     if not args.dry_run:
         env_file = os.environ.get("GITHUB_ENV")
         if env_file:
