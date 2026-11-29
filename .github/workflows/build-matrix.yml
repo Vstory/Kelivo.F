@@ -198,7 +198,8 @@ jobs:
 
           # 北京时间无夏令时，直接对 run 的 UTC 起始时间加 8 小时；
           # 不用 TZ=Asia/Shanghai：windows runner 的 git bash 不认这个时区名
-          START="$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)"
+          # 端点不能带前导斜杠：Git Bash（Windows）会把 /repos/... 改写成 C:/Program Files/Git/repos/...
+          START="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)"
           [ -n "$START" ] || { echo "::error::读不到本 run 的 created_at"; exit 1; }
           STAMP="$(date -u -d "${START} + 8 hours" +%Y%m%d-%H%M)"
           # 年份压两位：20261129-2141 → 261129-2141
