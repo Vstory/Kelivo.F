@@ -88,6 +88,11 @@ jobs:
 
   build:
     needs: plan
+    # 手动重跑时顶掉上一次还在跑的矩阵 —— 两个平台各占一台 runner，同时烧没意义。
+    # 只挂在 build 上（不挂 workflow 级）：发布中的 run 不该被新触发打断，传一半的包比不传更麻烦。
+    concurrency:
+      group: matrix-build-${{ github.ref }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
