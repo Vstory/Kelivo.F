@@ -24,6 +24,8 @@ FILES = (
     "lib/features/browser/pages/browser_page.dart",
     "lib/core/services/notification_service.dart",
     "lib/desktop/desktop_tray_controller.dart",
+    "windows/runner/main.cpp",
+    "windows/runner/Runner.rc",
 )
 
 FORBIDDEN = (
@@ -36,6 +38,9 @@ FORBIDDEN = (
     "                'Kelivo',",
     "ticker: 'Kelivo',",
     "setToolTip('Kelivo')",
+    'window.Create(L"kelivo"',
+    'CreateMutexW(nullptr, TRUE, L"KelivoMutex")',
+    'VALUE "ProductName", "kelivo"',
 )
 
 L10N_SKIP_KEYS = {

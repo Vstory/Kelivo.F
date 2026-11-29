@@ -9,9 +9,9 @@
 #   - tag 带 -mw 后缀且保留 `-rYYMMDD.HHMM.` 结构：主 CI 的清理只按这个结构取排序键，
 #     这样本工作流产出的页也会进它的保留窗口；而它的「取消残留页」清理要求 tag 以
 #     短号结尾，-mw 页不匹配，不会被误删
-#   - Windows 侧不跑 scripts/ci-fork-identity.py：那些锚点按 LF 文本匹配，windows runner
-#     的检出换行不可控；Windows 版的身份区分放在安装包层（独立 AppId + 独立安装目录），
-#     不会覆盖上游安装，应用内显示名沿用上游
+#   - 两个平台都跑 scripts/ci-fork-identity.py：_common.apply 用文本模式读写（通用换行），
+#     CRLF 检出的文件进内存就是 LF，锚点照样命中，写回时再落回本地换行 —— Windows 侧
+#     另有 s11 专管窗口标题、单实例互斥体与 exe 文件属性（互斥体不改会让两版互相顶掉）
 # ══════════════════════════════════════════════════════════════════════════════
 name: Build · Matrix · Android + Windows
 
@@ -153,9 +153,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ env.FLUTTER_VERSION }}-pub-
 
-      # 只改工作区，不入库：包名落进仓库会让每次 rebase 上游都撞冲突
+      # 只改工作区，不入库：身份落进仓库会让每次 rebase 上游都撞冲突。
+      # Windows 侧改的是窗口标题 / 互斥体 / exe 属性，Android 侧改包名与显示名
       - name: Apply fork identity
-        if: matrix.platform == 'android'
         run: ${{ matrix.py }} scripts/ci-fork-identity.py --app-id "$EXPECT_PACKAGE" --label "$FORK_LABEL"
 
       - name: Set up JDK
@@ -334,8 +334,27 @@ jobs:
             throw "构建产物缺少 kelivo.exe"
           }
 
+          # exe 属性是 s11 的产物，也是用户区分两版的第一眼依据，构建时就断言掉
+          $exe = Get-Item "$release/kelivo.exe"
+          $vi = $exe.VersionInfo
+          if ($vi.ProductName -ne $env:FORK_LABEL) { throw "exe 的 ProductName 仍是『$($vi.ProductName)』，s11 没生效" }
+          if ($vi.FileDescription -ne $env:FORK_LABEL) { throw "exe 的 FileDescription 仍是『$($vi.FileDescription)』" }
+          Write-Host "exe 属性：ProductName=$($vi.ProductName) / FileDescription=$($vi.FileDescription)"
+
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path "$release/*" -DestinationPath "dist/$env:ARTIFACT_NAME" -Force
+
+          # 压缩包是否真的可跑：缺 exe / 引擎 dll / AOT 产物都是「打得开、装了不能用」
+          $zip = Get-Item "dist/$env:ARTIFACT_NAME"
+          if ($zip.Length -lt 15MB) { throw "zip 只有 $($zip.Length) 字节，产物疑似不完整" }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip.FullName)
+          $names = $archive.Entries | ForEach-Object { $_.FullName }
+          $archive.Dispose()
+          foreach ($need in @('kelivo.exe', 'flutter_windows.dll', 'data/app.so')) {
+            if (-not ($names -contains $need)) { throw "zip 里缺少 $need（共 $($names.Count) 个条目）" }
+          }
+          Write-Host "zip 校验通过：$($names.Count) 个条目，含 exe / 引擎 dll / AOT 产物"
 
           choco install innosetup -y --no-progress
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
@@ -391,6 +410,7 @@ jobs:
 
           $setup = "$env:SETUP_BASE.exe"
           if (-not (Test-Path $setup)) { throw "未生成安装包 $setup" }
+          if ((Get-Item $setup).Length -lt 15MB) { throw "安装包只有 $((Get-Item $setup).Length) 字节，疑似空壳" }
           Move-Item -Force $setup dist/
 
           Get-ChildItem dist | Format-Table Name, Length

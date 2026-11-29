@@ -36,6 +36,7 @@ STEPS = (
     ("s08_phone_control_label.py", "无障碍服务名"),
     ("s09_about_fork_link.py", "关于页 fork 入口"),
     ("s10_version_long_press.py", "版本行改长按"),
+    ("s11_windows_brand.py", "Windows 显示名"),
     ("s99_identity_check.py", "身份残留校验"),
 )
 
