@@ -1,0 +1,453 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# 手动矩阵构建：Android（arm64 APK）与 Windows（zip + 安装包）并行出包。
+#   - 只手动触发，不跟 push：日常 CI 出包仍走 build-ci-release.yml，两者互不影响
+#   - 矩阵由 plan job 按输入生成，每个平台一个 runner，fail-fast: false 让一方失败
+#     不拖累另一方（失败方单独重跑即可，另一方产物照样在）
+#   - 构建环境对齐上游 build-stable-47.yml：Flutter 3.47.6 stable / JDK 17 zulu
+#   - 时间戳取整个 run 的 created_at（不是各 job 的当前时间）：矩阵两个实例并行，
+#     各算各的会在跨分钟时给出两个 STAMP，publish 就不知道该发到哪个 tag 下
+#   - tag 带 -mw 后缀且保留 `-rYYMMDD.HHMM.` 结构：主 CI 的清理只按这个结构取排序键，
+#     这样本工作流产出的页也会进它的保留窗口；而它的「取消残留页」清理要求 tag 以
+#     短号结尾，-mw 页不匹配，不会被误删
+#   - Windows 侧不跑 scripts/ci-fork-identity.py：那些锚点按 LF 文本匹配，windows runner
+#     的检出换行不可控；Windows 版的身份区分放在安装包层（独立 AppId + 独立安装目录），
+#     不会覆盖上游安装，应用内显示名沿用上游
+# ══════════════════════════════════════════════════════════════════════════════
+name: Build · Matrix · Android + Windows
+
+run-name: "Matrix · Android + Windows · ${{ github.ref_name }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_android:
+        description: '构建 Android（arm64 APK）'
+        type: boolean
+        default: true
+      build_windows:
+        description: '构建 Windows（zip + 安装包）'
+        type: boolean
+        default: true
+      publish_release:
+        description: '发布到 Release（tag 自动按 v<版本>-r<时间>.\<短号>-mw 生成）'
+        type: boolean
+        default: false
+      prerelease:
+        description: '标记为预发布'
+        type: boolean
+        default: true
+
+# 手动构建不互相取消：中途取消会留下传了一半的 release 页
+concurrency:
+  group: build-matrix-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # 发布 Release 需要写权限
+  actions: read     # gh run download / gh api 读本 run 的 artifact
+
+env:
+  # 进产物名与安装目录，只允许 A-Za-z0-9._-
+  FORK_LABEL: Kelivo.F
+  # 与 build-ci-release.yml 同源，改身份时两处一起改
+  EXPECT_PACKAGE: com.psyche.kelivo.fork
+  EXPECT_ACTIVITY: com.psyche.kelivo.MainActivity
+  EXPECT_ABI: arm64-v8a
+  EXPECTED_CERT_SHA256: '8D1B6022D3E3BB837A3BA1870E0EEAC8650F9470B8287EDF549DACEC9E9E2A64'
+  FLUTTER_VERSION: '3.47.6'
+  JAVA_VERSION: '17'
+  # 与 build-ci-release.yml 同源：versionCode = 基数 + 运行序号，两处递增共用一套编号
+  CI_VERSION_CODE_BASE: '5000'
+
+jobs:
+  # 矩阵不能按 inputs 过滤（job 级 if 拿不到 matrix 上下文），故先算出一份 include 列表
+  plan:
+    runs-on: ubuntu-26.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Resolve matrix
+        id: plan
+        env:
+          BUILD_ANDROID: ${{ inputs.build_android }}
+          BUILD_WINDOWS: ${{ inputs.build_windows }}
+        run: |
+          set -euo pipefail
+          matrix="$(jq -cn \
+            --argjson a "${BUILD_ANDROID:-false}" \
+            --argjson w "${BUILD_WINDOWS:-false}" '
+              [ {platform: "android", os: "ubuntu-26.04", py: "python3", pub_cache: "~/.pub-cache"},
+                {platform: "windows", os: "windows-latest", py: "python", pub_cache: "~/AppData/Local/Pub/Cache"} ]
+              | map(select((.platform == "android" and $a) or (.platform == "windows" and $w)))')"
+          if [ "$matrix" = "[]" ]; then
+            echo "::error::build_android 与 build_windows 至少要选一个"
+            exit 1
+          fi
+          echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
+          echo "本次构建：${matrix}"
+
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    # 两个实例用同一套算法（run 的 created_at），故输出值一致；publish 取其中一个即可
+    outputs:
+      tag: ${{ steps.info.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # 不用 subosito/flutter-action：它内部引用未钉 SHA 的 actions/cache，
+      # 本仓库「只认完整 SHA」的策略会连嵌套引用一起拦。直接下官方 SDK。
+      - name: Restore Flutter SDK
+        id: flutter-sdk
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.tool_cache }}/flutter
+          key: flutter-${{ runner.os }}-${{ env.FLUTTER_VERSION }}
+
+      - name: Install Flutter (Linux)
+        if: matrix.platform == 'android' && steps.flutter-sdk.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/flutter.tar.xz \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          rm -rf "$RUNNER_TOOL_CACHE/flutter"
+          tar xf /tmp/flutter.tar.xz -C "$RUNNER_TOOL_CACHE"
+
+      - name: Install Flutter (Windows)
+        if: matrix.platform == 'windows' && steps.flutter-sdk.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_$env:FLUTTER_VERSION-stable.zip"
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\flutter.zip"
+          Remove-Item -Recurse -Force "$env:RUNNER_TOOL_CACHE\flutter" -ErrorAction SilentlyContinue
+          Expand-Archive -Path "$env:RUNNER_TEMP\flutter.zip" -DestinationPath $env:RUNNER_TOOL_CACHE -Force
+
+      # 命中与否都要走一遍：GITHUB_PATH 只对后续步骤生效，缓存命中时也得补上。
+      - name: Expose Flutter (Linux)
+        if: matrix.platform == 'android'
+        run: |
+          set -euo pipefail
+          echo "$RUNNER_TOOL_CACHE/flutter/bin" >> "$GITHUB_PATH"
+          git config --global --add safe.directory "$RUNNER_TOOL_CACHE/flutter"
+          "$RUNNER_TOOL_CACHE/flutter/bin/flutter" --version
+
+      - name: Expose Flutter (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:RUNNER_TOOL_CACHE\flutter\bin"
+          git config --global --add safe.directory "$env:RUNNER_TOOL_CACHE/flutter"
+          & "$env:RUNNER_TOOL_CACHE\flutter\bin\flutter.bat" --version
+
+      - name: Cache pub
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ matrix.pub_cache }}
+          key: ${{ runner.os }}-${{ env.FLUTTER_VERSION }}-pub-${{ hashFiles('pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ env.FLUTTER_VERSION }}-pub-
+
+      # 只改工作区，不入库：包名落进仓库会让每次 rebase 上游都撞冲突
+      - name: Apply fork identity
+        if: matrix.platform == 'android'
+        run: ${{ matrix.py }} scripts/ci-fork-identity.py --app-id "$EXPECT_PACKAGE" --label "$FORK_LABEL"
+
+      - name: Set up JDK
+        if: matrix.platform == 'android'
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
+        with:
+          distribution: 'zulu'
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Compute build info
+        id: info
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ matrix.platform }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          COMMIT="$(git rev-parse HEAD)"
+          SHORT="${COMMIT:0:8}"
+          VER="$(sed -nE 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' pubspec.yaml | head -1)"
+          [ -n "$VER" ] || { echo "::error::读不到 pubspec.yaml 的 version"; exit 1; }
+
+          CODE="$(( CI_VERSION_CODE_BASE + GITHUB_RUN_NUMBER ))"
+          if [ "$CODE" -gt 2100000000 ]; then
+            echo "::error::versionCode=${CODE} 超过 2100000000"
+            exit 1
+          fi
+
+          # 北京时间无夏令时，直接对 run 的 UTC 起始时间加 8 小时；
+          # 不用 TZ=Asia/Shanghai：windows runner 的 git bash 不认这个时区名
+          START="$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)"
+          [ -n "$START" ] || { echo "::error::读不到本 run 的 created_at"; exit 1; }
+          STAMP="$(date -u -d "${START} + 8 hours" +%Y%m%d-%H%M)"
+          # 年份压两位：20261129-2141 → 261129-2141
+          STAMP2="${STAMP:2:6}-${STAMP##*-}"
+
+          case "$PLATFORM" in
+            android)
+              NAME="${FORK_LABEL}_${VER}.${CODE}_${STAMP2}_ci-release_${SHORT}.apk"
+              ;;
+            windows)
+              NAME="${FORK_LABEL}_windows_${VER}.${CODE}_${STAMP2}_${SHORT}.zip"
+              echo "SETUP_BASE=${FORK_LABEL}_windows_${VER}.${CODE}_${STAMP2}_${SHORT}_setup" >> "$GITHUB_ENV"
+              ;;
+            *) echo "::error::未知平台 $PLATFORM"; exit 1 ;;
+          esac
+
+          {
+            echo "commit=${COMMIT}"
+            echo "short=${SHORT}"
+            echo "tag=v${VER}-r${STAMP2//-/.}.${SHORT}-mw"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "VER=${VER}"
+            echo "CODE=${CODE}"
+            echo "STAMP2=${STAMP2}"
+            echo "ARTIFACT_NAME=${NAME}"
+          } >> "$GITHUB_ENV"
+          echo "产物：${NAME}"
+
+      # 上游把 SiliconFlow 兜底 key 放在被 gitignore 的 lib/secrets/fallback.dart 里，
+      # 不生成这个文件就编译不过；secret 缺失时写空串
+      - name: Inject fallback
+        env:
+          SILICONFLOW_KEY: ${{ secrets.SILICONFLOW_KEY }}
+        shell: bash
+        run: |
+          mkdir -p lib/secrets
+          printf "const String siliconflowFallbackKey = '%s';\n" "${SILICONFLOW_KEY}" > lib/secrets/fallback.dart
+
+      # 签名：固定钥 tokens/Signing/Vstory.jks（各项目共用）。缺 secret 直接失败，
+      # 不回退 debug 签名 —— 「构建成功、签名不对」要等覆盖安装时才暴露
+      - name: Prepare signing
+        if: matrix.platform == 'android'
+        env:
+          KEY_BASE64: ${{ secrets.KEY_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=""
+          for v in KEY_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::缺少签名 secret:$missing —— 拒绝回退（那会让产物无法覆盖升级）"
+            exit 1
+          fi
+          printf '%s' "$KEY_BASE64" | base64 -d > android/app/key.jks
+          keytool -list -keystore android/app/key.jks -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" >/dev/null 2>&1 \
+            || { echo "::error::密钥库打不开或别名不存在 —— 核对 KEY_BASE64 / SIGNING_STORE_PASSWORD / SIGNING_KEY_ALIAS"; exit 1; }
+          {
+            printf 'storeFile=key.jks\n'
+            printf 'storePassword=%s\n' "$STORE_PASSWORD"
+            printf 'keyAlias=%s\n' "$KEY_ALIAS"
+            printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+          } > android/key.properties
+          echo "签名配置已写入"
+
+      - name: Build Android
+        if: matrix.platform == 'android'
+        run: |
+          set -euo pipefail
+          flutter pub get
+          # 不用 --split-per-abi：它会给每个 ABI 叠加 versionCode 偏移，与 CI 生成的
+          # versionCode 对不上；只出一个 ABI，splits 本就没有意义
+          CI_VERSION_NAME="${VER}+ci-release.${SHORT}" \
+          CI_VERSION_CODE="$CODE" \
+            flutter build apk --release --target-platform android-arm64
+          mkdir -p dist
+          cp -- build/app/outputs/flutter-apk/app-release.apk "dist/${ARTIFACT_NAME}"
+          ls -la dist
+
+      # 断言产物真的可用：全是静默失败模式（包照样装，只是身份或签名不对）
+      - name: Verify APK
+        if: matrix.platform == 'android'
+        run: |
+          set -euo pipefail
+          APK="dist/${ARTIFACT_NAME}"
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          APKSIGNER="$(ls -d "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)"
+          AAPT2="$(ls -d "$SDK"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)"
+          [ -n "$APKSIGNER" ] && [ -n "$AAPT2" ] || { echo "::error::找不到 apksigner / aapt2"; exit 1; }
+
+          BADGING="$("$AAPT2" dump badging "$APK" 2>/dev/null || true)"
+          PKG_LINE="$(printf '%s' "$BADGING" | grep -m1 "^package:" || true)"
+          [ -n "$PKG_LINE" ] || { echo "::error::读不到 badging 的 package 行"; exit 1; }
+          printf '%s' "$PKG_LINE" | grep -Fq "name='${EXPECT_PACKAGE}'" \
+            || { echo "::error::包名不对：$PKG_LINE"; exit 1; }
+          printf '%s' "$BADGING" | grep -m1 "^application-label:" | grep -Fq "'${FORK_LABEL}'" \
+            || { echo "::error::显示名不是 ${FORK_LABEL}"; exit 1; }
+          printf '%s' "$BADGING" | grep -Fq "launchable-activity: name='${EXPECT_ACTIVITY}'" \
+            || { echo "::error::启动类不对 —— namespace 是否被改过？"; exit 1; }
+          NC="$(printf '%s' "$BADGING" | grep -m1 "^native-code:" || true)"
+          [ "$NC" = "native-code: '${EXPECT_ABI}'" ] \
+            || { echo "::error::native-code 不是单一 ${EXPECT_ABI}：${NC:-未读到}"; exit 1; }
+          printf '%s' "$PKG_LINE" | grep -q "versionCode='${CODE}'" \
+            || { echo "::error::versionCode 不符：$PKG_LINE"; exit 1; }
+          printf '%s' "$PKG_LINE" | grep -Fq "versionName='${VER}+ci-release.${SHORT}'" \
+            || { echo "::error::versionName 不符：$PKG_LINE"; exit 1; }
+
+          OUT="$("$APKSIGNER" verify --print-certs "$APK" 2>&1 || true)"
+          if printf '%s' "$OUT" | grep -qi 'DOES NOT VERIFY\|Missing.*signature\|no signature'; then
+            echo "::error::未通过签名校验"; printf '%s\n' "$OUT"; exit 1
+          fi
+          ACTUAL="$(printf '%s' "$OUT" | sed -nE 's/^.*certificate SHA-256 digest: ([0-9a-fA-F]+).*$/\1/p' | head -1 | tr -d ':' | tr 'a-f' 'A-F')"
+          [ "$ACTUAL" = "$EXPECTED_CERT_SHA256" ] \
+            || { echo "::error::签名指纹与固定密钥不符：${ACTUAL:-未读到}"; exit 1; }
+
+          # 带 --min-sdk-version 24：默认按 manifest 的 minSdk 判定，minSdk ≥ 28 时
+          # apksig 视 v2 为冗余、跳过上报 ⇒ 会误报 v2: false
+          VERBOSE="$("$APKSIGNER" verify --verbose --min-sdk-version 24 "$APK" 2>&1 || true)"
+          for s in v2 v3; do
+            printf '%s' "$VERBOSE" | grep -qE "Verified using ${s} scheme.*: true" \
+              || { echo "::error::未启用 ${s} 签名方案"; exit 1; }
+          done
+          echo "✅ APK 校验通过：包名 / 显示名 / 启动类 / 单 ABI / 版本号 / 签名"
+
+      - name: Build Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          flutter pub get
+          flutter build windows --release
+
+      - name: Package Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = "build/windows/x64/runner/Release"
+          if (-not (Test-Path "$release/kelivo.exe")) {
+            Write-Host "构建目录："; Get-ChildItem -Recurse build/windows -ErrorAction SilentlyContinue | Select-Object -First 40 FullName
+            throw "构建产物缺少 kelivo.exe"
+          }
+
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path "$release/*" -DestinationPath "dist/$env:ARTIFACT_NAME" -Force
+
+          choco install innosetup -y --no-progress
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "找不到 Inno Setup 编译器：$iscc" }
+
+          # 中文语言包在部分 runner 缺失，缺了就用英文向导，不额外下载
+          $langLines = @('Name: "english"; MessagesFile: "compiler:Default.isl"')
+          $zh = "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl"
+          if (Test-Path $zh) {
+            $langLines = @('Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"') + $langLines
+          }
+          $languages = "[Languages]`n" + ($langLines -join "`n")
+
+          # AppId 与上游安装包不同 ⇒ 两者可并存，装这个不会顶掉上游那个
+          $iss = @"
+          [Setup]
+          AppId={{8F3C2A51-7B4D-4E9A-9C61-2D5B7A3E8F42}
+          AppName=$env:FORK_LABEL
+          AppVersion=$env:VER
+          AppPublisher=$env:FORK_LABEL
+          PrivilegesRequired=lowest
+          PrivilegesRequiredOverridesAllowed=commandline
+          DefaultDirName={autopf}\$env:FORK_LABEL
+          DefaultGroupName=$env:FORK_LABEL
+          OutputDir=.
+          OutputBaseFilename=$env:SETUP_BASE
+          Compression=lzma2
+          SolidCompression=yes
+          WizardStyle=modern
+          ArchitecturesInstallIn64BitMode=x64
+          ArchitecturesAllowed=x64
+          UninstallDisplayIcon={app}\kelivo.exe
+          $languages
+
+          [Tasks]
+          Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+          [Files]
+          Source: "build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+          [Icons]
+          Name: "{group}\$env:FORK_LABEL"; Filename: "{app}\kelivo.exe"
+          Name: "{group}\{cm:UninstallProgram,$env:FORK_LABEL}"; Filename: "{uninstallexe}"
+          Name: "{autodesktop}\$env:FORK_LABEL"; Filename: "{app}\kelivo.exe"; Tasks: desktopicon
+
+          [Run]
+          Filename: "{app}\kelivo.exe"; Description: "{cm:LaunchProgram,$env:FORK_LABEL}"; Flags: nowait postinstall skipifsilent
+          "@
+          # BOM 保证中文路径与中文串在 Inno 里正确解析
+          $iss | Out-File -FilePath installer.iss -Encoding utf8BOM
+          & $iscc installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup 编译失败（exit $LASTEXITCODE）" }
+
+          $setup = "$env:SETUP_BASE.exe"
+          if (-not (Test-Path $setup)) { throw "未生成安装包 $setup" }
+          Move-Item -Force $setup dist/
+
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: matrix-${{ matrix.platform }}-${{ github.run_number }}
+          path: dist/*
+          if-no-files-found: error
+
+  # 汇总发布：一个 tag 一页，两个平台的产物都挂上去
+  publish:
+    needs: build
+    if: ${{ inputs.publish_release }}
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          COMMIT: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          REPO="${GITHUB_REPOSITORY}"
+
+          if [ -z "${TAG:-}" ]; then
+            echo "::error::没拿到 build 的 tag（矩阵输出为空）"
+            exit 1
+          fi
+
+          FILES=()
+          while IFS= read -r f; do FILES+=("$f"); done < <(ls dist/* 2>/dev/null || true)
+          [ "${#FILES[@]}" -gt 0 ] || { echo "::error::dist 里没有产物"; exit 1; }
+
+          NOTES="$(
+            echo "**Commit** [\`${COMMIT:0:8}\`](https://github.com/${REPO}/commit/${COMMIT})　·　**Branch** ${BRANCH}　·　手动矩阵构建"
+            echo
+            echo "- Android：单 ABI \`arm64-v8a\`，包名 \`com.psyche.kelivo.fork\` / 显示名 Kelivo.F，可与上游原版并存安装。"
+            echo "- Windows：zip 解压即用；安装包 AppId 与上游不同、装到 \`Kelivo.F\` 目录，同样可与上游并存。"
+          )"
+
+          PRE=""
+          [ "$PRERELEASE" = "true" ] && PRE="--prerelease"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "tag $TAG 已存在 —— 按重跑处理"
+            gh release edit "$TAG" --notes "$NOTES" $PRE --latest=false
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" --title "$TAG" --notes "$NOTES" $PRE
+          fi
+          echo "已发布：https://github.com/${REPO}/releases/tag/${TAG}"
