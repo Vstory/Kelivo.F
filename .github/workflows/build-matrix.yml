@@ -3,7 +3,13 @@
 #   - 只手动触发，不跟 push：日常 CI 出包仍走 build-ci-release.yml，两者互不影响
 #   - 矩阵由 plan job 按输入生成，每个平台一个 runner，fail-fast: false 让一方失败
 #     不拖累另一方（失败方单独重跑即可，另一方产物照样在）
+#   - Windows 照上游 build-stable-47.yml 出两版渲染器：Impeller（默认）与 Skia
+#     （产物带 -NoImpeller），共 4 个文件 —— 与上游发布页的产物数一致
 #   - 构建环境对齐上游 build-stable-47.yml：Flutter 3.47.6 stable / JDK 17 zulu
+#   - 当前定版（runner 钉版本，禁用 -latest —— 迁移日历会把它重指到别的镜像）：
+#       ubuntu-26.04 / windows-2025 · Inno Setup 6.7.1（choco 钉版本，路径同为 InnoSetup 6）
+#       actions/checkout v7.0.1 · cache v6.1.0 · setup-java v6.3.0
+#       upload-artifact v7.0.2 · download-artifact v8.0.2（全部钉完整 commit SHA）
 #   - 时间戳取整个 run 的 created_at（不是各 job 的当前时间）：矩阵两个实例并行，
 #     各算各的会在跨分钟时给出两个 STAMP，publish 就不知道该发到哪个 tag 下
 #   - tag 带 -mw 后缀且保留 `-rYYMMDD.HHMM.` 结构：主 CI 的清理只按这个结构取排序键，
@@ -43,7 +49,7 @@ on:
 # 取舍：正卡在 publish 上传的旧 run 也会被打断，留下资产不全的 release 页；同一提交重跑会覆盖
 # 同名 tag，跨提交的残页与主 CI 一样需要手工删。
 concurrency:
-  group: build-matrix-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -80,8 +86,11 @@ jobs:
           matrix="$(jq -cn \
             --argjson a "${BUILD_ANDROID:-false}" \
             --argjson w "${BUILD_WINDOWS:-false}" '
-              [ {platform: "android", os: "ubuntu-26.04", py: "python3", pub_cache: "~/.pub-cache"},
-                {platform: "windows", os: "windows-latest", py: "python", pub_cache: "~/AppData/Local/Pub/Cache"} ]
+              [ {platform: "android", os: "ubuntu-26.04", py: "python3", pub_cache: "~/.pub-cache", suffix: ""},
+                {platform: "windows", os: "windows-2025", py: "python", pub_cache: "~/AppData/Local/Pub/Cache",
+                 renderer: "Impeller", suffix: ""},
+                {platform: "windows", os: "windows-2025", py: "python", pub_cache: "~/AppData/Local/Pub/Cache",
+                 renderer: "Skia", suffix: "-NoImpeller"} ]
               | map(select((.platform == "android" and $a) or (.platform == "windows" and $w)))')"
           if [ "$matrix" = "[]" ]; then
             echo "::error::build_android 与 build_windows 至少要选一个"
@@ -106,13 +115,13 @@ jobs:
     outputs:
       tag: ${{ steps.info.outputs.tag }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # 不用 subosito/flutter-action：它内部引用未钉 SHA 的 actions/cache，
       # 本仓库「只认完整 SHA」的策略会连嵌套引用一起拦。直接下官方 SDK。
       - name: Restore Flutter SDK
         id: flutter-sdk
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.tool_cache }}/flutter
           key: flutter-${{ runner.os }}-${{ env.FLUTTER_VERSION }}
@@ -155,7 +164,7 @@ jobs:
           & "$env:RUNNER_TOOL_CACHE\flutter\bin\flutter.bat" --version
 
       - name: Cache pub
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ matrix.pub_cache }}
           key: ${{ runner.os }}-${{ env.FLUTTER_VERSION }}-pub-${{ hashFiles('pubspec.lock') }}
@@ -168,9 +177,29 @@ jobs:
         shell: bash
         run: ${{ matrix.py }} scripts/ci-fork-identity.py --app-id "$EXPECT_PACKAGE" --label "$FORK_LABEL"
 
+      # Windows 出两版渲染器（对齐上游 build-stable-47）：Impeller 默认，Skia 版给 Impeller
+      # 花屏的机器回退。关闭 Impeller 要两处同时改 —— 这里改 main.cpp，构建时再给 dart-define，
+      # 只改一处仍然是 Impeller 构建
+      - name: Disable Impeller (Skia)
+        if: matrix.platform == 'windows' && matrix.renderer == 'Skia'
+        shell: python
+        run: |
+          from pathlib import Path
+
+          path = Path('windows/runner/main.cpp')
+          source = path.read_text(encoding='utf-8')
+          anchor = '  flutter::DartProject project(L"data");'
+          if source.count(anchor) != 1 or 'set_impeller_switch(' in source:
+              raise SystemExit('Unexpected Windows Impeller configuration; review the Skia build step.')
+          source = source.replace(
+              anchor,
+              anchor + '\n  project.set_impeller_switch(flutter::ImpellerSwitch::Disabled);',
+          )
+          path.write_text(source, encoding='utf-8')
+
       - name: Set up JDK
         if: matrix.platform == 'android'
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
           java-version: ${{ env.JAVA_VERSION }}
@@ -180,6 +209,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PLATFORM: ${{ matrix.platform }}
+          SUFFIX: ${{ matrix.suffix }}
         shell: bash
         run: |
           set -euo pipefail
@@ -210,8 +240,8 @@ jobs:
               NAME="${FORK_LABEL}_${VER}.${CODE}_${STAMP2}_ci-release_${SHORT}.apk"
               ;;
             windows)
-              NAME="${FORK_LABEL}_windows_${VER}.${CODE}_${STAMP2}_${SHORT}.zip"
-              echo "SETUP_BASE=${FORK_LABEL}_windows_${VER}.${CODE}_${STAMP2}_${SHORT}_setup" >> "$GITHUB_ENV"
+              NAME="${FORK_LABEL}_windows_${VER}.${CODE}_${STAMP2}_${SHORT}${SUFFIX}.zip"
+              echo "SETUP_BASE=${FORK_LABEL}_windows_${VER}.${CODE}_${STAMP2}_${SHORT}${SUFFIX}_setup" >> "$GITHUB_ENV"
               ;;
             *) echo "::error::未知平台 $PLATFORM"; exit 1 ;;
           esac
@@ -338,7 +368,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           flutter pub get
-          flutter build windows --release
+          flutter build windows --release --dart-define=KELIVO_NO_IMPELLER=${{ matrix.renderer == 'Skia' }}
 
       - name: Package Windows
         if: matrix.platform == 'windows'
@@ -373,7 +403,7 @@ jobs:
           }
           Write-Host "zip 校验通过：$($names.Count) 个条目，含 exe / 引擎 dll / AOT 产物"
 
-          choco install innosetup -y --no-progress
+          choco install innosetup --version=6.7.1 -y --no-progress
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { throw "找不到 Inno Setup 编译器：$iscc" }
 
@@ -433,9 +463,10 @@ jobs:
           Get-ChildItem dist | Format-Table Name, Length
 
       - name: Upload artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: matrix-${{ matrix.platform }}-${{ github.run_number }}
+          # 同 run 内 artifact 名不能重复，故带 suffix（两个 Windows 渲染器各一份）
+          name: matrix-${{ matrix.platform }}${{ matrix.suffix }}-${{ github.run_number }}
           path: dist/*
           if-no-files-found: error
 
@@ -446,7 +477,7 @@ jobs:
     if: ${{ inputs.publish_release && needs.build.result == 'success' }}
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist
           merge-multiple: true
@@ -478,6 +509,7 @@ jobs:
             echo
             echo "- Android：单 ABI \`arm64-v8a\`，包名 \`com.psyche.kelivo.fork\` / 显示名 Kelivo.F，可与上游原版并存安装。"
             echo "- Windows：zip 解压即用；安装包 AppId 与上游不同、装到 \`Kelivo.F\` 目录，同样可与上游并存。"
+            echo "  - \`_windows_…\` 为默认 Impeller 版；\`_windows_…-NoImpeller.zip\` / \`…-NoImpeller_setup.exe\` 为 Skia 回退版（部分显卡上 Impeller 会花屏）。"
           )"
 
           PRE=""
