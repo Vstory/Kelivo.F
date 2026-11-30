@@ -3071,6 +3071,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kod blokları için önceki renkleri, yuvarlatılmış köşeleri ve aralıkları geri yükle.';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle =>
+      'Eski daraltılabilir blok stili';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      'Markdown daraltılabilir blokları için daha sıkı aralık, daha ince kenarlık ve daha yumuşak arka plan kullan.';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle =>
       'Kullanıcı mesajlarını Markdown ile oluştur';
 
@@ -4477,6 +4485,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Varsayılanı kullanmak için boş bırakın';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      '20 ücretsiz denemeyle hemen sohbet etmeye başlayın; kayıt veya API anahtarı gerekmez. Resmi web sitesindeki aylık planlar, kredi takibi olmadan sınırsız sohbet sunar. Kaydolun ve her gün giriş yaparak ücretsiz kredi kazanın. Rumeng (入梦), DeepSeek, Gemini ve Claude dahil popüler modeller; arkadaşlık, yaratıcı yazarlık ve günlük sohbet için kullanılabilir.';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API, orijinal GPT, Claude, Gemini ve diğer önde gelen modellere doğrudan ve istikrarlı erişim sunar; şeffaf 1:1 kredi dönüşümü vardır ve sohbetler saklanmaz.\nÖzel süreli kredileri almak için kelivo yazın!';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '芯云, yapay zeka duygusal arkadaşlık için modelleri kendi sunucularında barındırır. En empatik modeli deepseek v3.2-wj, duygusal arkadaşlıkta Gemini\'den daha iyi performans gösterir.';
+
+  @override
   String get providerDetailPageHideTooltip => 'Gizle';
 
   @override
@@ -4613,7 +4633,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca POST ile gönderilir. Gövde göndermemek için boş bırakın. Content-Type varsayılan olarak application/json\'dır; başka bir biçim kullanmak için başlık ekleyin.';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel => 'Sonuç JSON Yolu';
+  String get providerDetailPageBalanceResultPathLabel => 'Bakiye değeri';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return 'Puanları dönüştürmek için $example kullanın.';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => 'Bakiyeyi Kontrol Et';
@@ -9970,14 +9995,36 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown =>
-      'İçerik geri yüklenene kadar bilinmiyor';
+  String get localSnapshotViewChats => 'Sohbetleri görüntüle';
+
+  @override
+  String get localSnapshotSearchTitles => 'Sohbet başlıklarında ara';
+
+  @override
+  String get localSnapshotChooseChat =>
+      'Mesajlarını okumak için bir sohbet seçin';
+
+  @override
+  String get localSnapshotEmptyChat => 'Bu sohbette mesaj yok';
+
+  @override
+  String get localSnapshotNoText => 'Önizlenecek metin yok';
+
+  @override
+  String get localSnapshotPreviewTooNew =>
+      'Bu kopyayı görüntülemek için Kelivo\'yu güncelleyin.';
+
+  @override
+  String get localSnapshotPreviewInvalid => 'Bu kopya doğrulanamadı.';
 
   @override
   String get localSnapshotCopyPinned => 'Saklanıyor';
 
   @override
   String get localSnapshotActionRestore => 'Geri yükle';
+
+  @override
+  String get localSnapshotRestoreAll => 'Tümünü geri yükle';
 
   @override
   String get localSnapshotActionExport => 'Dışa aktar';
@@ -17088,6 +17135,31 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gösterilecek dilleri açın. Sıralamak için sürükleyin.';
 
   @override
+  String get translationLanguageManagerAdd => 'Dil ekle';
+
+  @override
+  String get translationLanguageManagerEdit => 'Dili düzenle';
+
+  @override
+  String get translationLanguageManagerDelete => 'Dili sil';
+
+  @override
+  String get translationLanguageManagerName => 'Dil adı';
+
+  @override
+  String get translationLanguageManagerFlag => 'Bayrak emojisi (isteğe bağlı)';
+
+  @override
+  String get translationLanguageManagerInvalidFlag =>
+      'Tek bir bayrak emojisi girin.';
+
+  @override
+  String get translationLanguageManagerAddAction => 'Ekle';
+
+  @override
+  String get translationLanguageManagerDuplicate => 'Bu dil zaten listede.';
+
+  @override
   String get translationLanguageManagerShown => 'Menülerde gösterilir';
 
   @override
@@ -19529,7 +19601,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateStoreHint => 'App Store\'dan güncelle';
 
   @override
-  String get appUpdateReleaseHint => 'Sürüm sayfasından güncelle';
+  String get appUpdateReleaseHint => 'Kelivo web sitesinden güncelleyin';
 
   @override
   String appUpdateDownloading(String version) {
@@ -19618,7 +19690,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateResumeDownload => 'İndirmeye devam et';
 
   @override
-  String get appUpdateReleaseLink => 'Sürüm sayfasından indir';
+  String get appUpdateReleaseLink => 'Kelivo web sitesinden indirin';
 
   @override
   String get appUpdateManual => 'Otomatik kurulum kullanılamıyor';

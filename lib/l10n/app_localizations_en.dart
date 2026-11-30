@@ -3045,6 +3045,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Restore the previous colors, rounded corners, and spacing for code blocks.';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle =>
+      'Legacy collapsible block style';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      'Use tighter spacing, a thinner border, and a softer background for Markdown collapsible blocks.';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle =>
       'Render user messages with Markdown';
 
@@ -4444,6 +4452,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerDetailPageApiKeyHint => 'Leave empty to use default';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      'Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API offers direct, stable access to genuine GPT, Claude, Gemini, and other leading models, with transparent 1:1 credit conversion and no conversation storage.\nEnter kelivo to claim exclusive limited-time credits!';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '芯云 self-hosts models for AI emotional companionship. Its most empathetic model, deepseek v3.2-wj, outperforms Gemini at emotional companionship.';
+
+  @override
   String get providerDetailPageHideTooltip => 'Hide';
 
   @override
@@ -4578,7 +4598,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sent with POST only. Leave empty to send no body. Content-Type defaults to application/json; add a header to use another format.';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel => 'Result JSON Path';
+  String get providerDetailPageBalanceResultPathLabel => 'Balance value';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return 'To convert points, use $example.';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => 'Check Balance';
@@ -9894,14 +9919,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown =>
-      'Contents unknown until restored';
+  String get localSnapshotViewChats => 'View chats';
+
+  @override
+  String get localSnapshotSearchTitles => 'Search chat titles';
+
+  @override
+  String get localSnapshotChooseChat => 'Select a chat to read its messages';
+
+  @override
+  String get localSnapshotEmptyChat => 'This chat has no messages';
+
+  @override
+  String get localSnapshotNoText => 'No text to preview';
+
+  @override
+  String get localSnapshotPreviewTooNew => 'Update Kelivo to view this copy.';
+
+  @override
+  String get localSnapshotPreviewInvalid => 'This copy could not be verified.';
 
   @override
   String get localSnapshotCopyPinned => 'Kept';
 
   @override
   String get localSnapshotActionRestore => 'Restore';
+
+  @override
+  String get localSnapshotRestoreAll => 'Restore all';
 
   @override
   String get localSnapshotActionExport => 'Export';
@@ -16982,6 +17027,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn on the languages to show. Drag to reorder.';
 
   @override
+  String get translationLanguageManagerAdd => 'Add language';
+
+  @override
+  String get translationLanguageManagerEdit => 'Edit language';
+
+  @override
+  String get translationLanguageManagerDelete => 'Delete language';
+
+  @override
+  String get translationLanguageManagerName => 'Language name';
+
+  @override
+  String get translationLanguageManagerFlag => 'Flag emoji (optional)';
+
+  @override
+  String get translationLanguageManagerInvalidFlag =>
+      'Enter a single flag emoji.';
+
+  @override
+  String get translationLanguageManagerAddAction => 'Add';
+
+  @override
+  String get translationLanguageManagerDuplicate =>
+      'This language is already in the list.';
+
+  @override
   String get translationLanguageManagerShown => 'Shown in menus';
 
   @override
@@ -19420,7 +19491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateStoreHint => 'Update in the App Store';
 
   @override
-  String get appUpdateReleaseHint => 'Update from the release page';
+  String get appUpdateReleaseHint => 'Update from the Kelivo website';
 
   @override
   String appUpdateDownloading(String version) {
@@ -19509,7 +19580,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateResumeDownload => 'Resume download';
 
   @override
-  String get appUpdateReleaseLink => 'Download from the release page';
+  String get appUpdateReleaseLink => 'Download from the Kelivo website';
 
   @override
   String get appUpdateManual => 'Automatic installation unavailable';

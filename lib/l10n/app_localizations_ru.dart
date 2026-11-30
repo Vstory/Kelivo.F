@@ -3091,6 +3091,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Восстановить прежние цвета, скругления и отступы для блоков кода.';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle =>
+      'Старый стиль сворачиваемых блоков';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      'Использовать более плотные отступы, тонкую рамку и более мягкий фон для сворачиваемых блоков Markdown.';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle =>
       'Рендеринг сообщений пользователя в Markdown';
 
@@ -4502,6 +4510,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Оставьте пустым, чтобы использовать значение по умолчанию';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      'Начните общаться сразу: 20 бесплатных попыток, без регистрации и API-ключа. Месячные тарифы на официальном сайте предлагают неограниченные чаты без учёта кредитов. Зарегистрируйтесь и отмечайтесь ежедневно, чтобы получать бесплатные кредиты. Доступны популярные модели, включая Rumeng (入梦), DeepSeek, Gemini и Claude, для общения, творческого письма и повседневных бесед.';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API предлагает прямой и стабильный доступ к подлинным GPT, Claude, Gemini и другим ведущим моделям, с прозрачной конвертацией кредитов 1:1 и без хранения чатов.\nВведите kelivo, чтобы получить эксклюзивные кредиты на ограниченное время!';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '芯云 самостоятельно размещает модели для эмоционального общения с ИИ. Её самая эмпатичная модель deepseek v3.2-wj превосходит Gemini в эмоциональном общении.';
+
+  @override
   String get providerDetailPageHideTooltip => 'Скрыть';
 
   @override
@@ -4640,8 +4660,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отправляется только с POST. Оставьте пустым, чтобы не отправлять тело. Content-Type по умолчанию — application/json; добавьте заголовок, чтобы использовать другой формат.';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel =>
-      'JSON-путь к результату';
+  String get providerDetailPageBalanceResultPathLabel => 'Значение баланса';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return 'Для пересчёта баллов используйте $example.';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => 'Проверить баланс';
@@ -10049,14 +10073,36 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown =>
-      'Содержимое станет известно после восстановления';
+  String get localSnapshotViewChats => 'Просмотр чатов';
+
+  @override
+  String get localSnapshotSearchTitles => 'Поиск по названиям чатов';
+
+  @override
+  String get localSnapshotChooseChat =>
+      'Выберите чат, чтобы прочитать сообщения';
+
+  @override
+  String get localSnapshotEmptyChat => 'В этом чате нет сообщений';
+
+  @override
+  String get localSnapshotNoText => 'Нет текста для предпросмотра';
+
+  @override
+  String get localSnapshotPreviewTooNew =>
+      'Обновите Kelivo, чтобы просмотреть эту копию.';
+
+  @override
+  String get localSnapshotPreviewInvalid => 'Не удалось проверить эту копию.';
 
   @override
   String get localSnapshotCopyPinned => 'Сохранена';
 
   @override
   String get localSnapshotActionRestore => 'Восстановить';
+
+  @override
+  String get localSnapshotRestoreAll => 'Восстановить всё';
 
   @override
   String get localSnapshotActionExport => 'Экспорт';
@@ -17274,6 +17320,32 @@ class AppLocalizationsRu extends AppLocalizations {
       'Включите языки, которые должны отображаться. Перетаскивайте для изменения порядка.';
 
   @override
+  String get translationLanguageManagerAdd => 'Добавить язык';
+
+  @override
+  String get translationLanguageManagerEdit => 'Изменить язык';
+
+  @override
+  String get translationLanguageManagerDelete => 'Удалить язык';
+
+  @override
+  String get translationLanguageManagerName => 'Название языка';
+
+  @override
+  String get translationLanguageManagerFlag => 'Эмодзи флага (необязательно)';
+
+  @override
+  String get translationLanguageManagerInvalidFlag =>
+      'Введите один эмодзи флага.';
+
+  @override
+  String get translationLanguageManagerAddAction => 'Добавить';
+
+  @override
+  String get translationLanguageManagerDuplicate =>
+      'Этот язык уже есть в списке.';
+
+  @override
   String get translationLanguageManagerShown => 'Показаны в меню';
 
   @override
@@ -19769,7 +19841,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateStoreHint => 'Обновите в App Store';
 
   @override
-  String get appUpdateReleaseHint => 'Обновите со страницы выпуска';
+  String get appUpdateReleaseHint => 'Обновите с сайта Kelivo';
 
   @override
   String appUpdateDownloading(String version) {
@@ -19858,7 +19930,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateResumeDownload => 'Продолжить загрузку';
 
   @override
-  String get appUpdateReleaseLink => 'Скачать со страницы релиза';
+  String get appUpdateReleaseLink => 'Скачать с сайта Kelivo';
 
   @override
   String get appUpdateManual => 'Автоматическая установка недоступна';

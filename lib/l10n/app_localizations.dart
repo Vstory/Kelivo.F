@@ -5554,6 +5554,18 @@ abstract class AppLocalizations {
   /// **'Restore the previous colors, rounded corners, and spacing for code blocks.'**
   String get displaySettingsPageUseLegacyCodeBlockStyleSubtitle;
 
+  /// Toggle label in Display > Rendering settings to restore the compact appearance of Markdown collapsible blocks authored with HTML details and summary tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Legacy collapsible block style'**
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle;
+
+  /// Tooltip next to the legacy collapsible block style toggle in Rendering settings. It describes the reduced padding, finer border, and subtler background of the Markdown details block.
+  ///
+  /// In en, this message translates to:
+  /// **'Use tighter spacing, a thinner border, and a softer background for Markdown collapsible blocks.'**
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle;
+
   /// Toggle label in display settings to render user messages with Markdown.
   ///
   /// In en, this message translates to:
@@ -8083,6 +8095,24 @@ abstract class AppLocalizations {
   /// **'Leave empty to use default'**
   String get providerDetailPageApiKeyHint;
 
+  /// Sean AI's sponsor description at the top of its provider details in Kelivo. The 20 free trials are chat requests. Keep the model brand 入梦 recognizable.
+  ///
+  /// In en, this message translates to:
+  /// **'Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.'**
+  String get providerSponsorSeanAiDescription;
+
+  /// Mumu API's sponsor description at the top of its provider details in Kelivo. Keep the promo code kelivo lowercase and preserve the line break.
+  ///
+  /// In en, this message translates to:
+  /// **'Mumu API offers direct, stable access to genuine GPT, Claude, Gemini, and other leading models, with transparent 1:1 credit conversion and no conversation storage.\nEnter kelivo to claim exclusive limited-time credits!'**
+  String get providerSponsorMumuApiDescription;
+
+  /// 芯云's sponsor description at the top of its provider details, including its comparison with Gemini for empathetic AI companionship. Keep the brand name 芯云 and the model name deepseek v3.2-wj.
+  ///
+  /// In en, this message translates to:
+  /// **'芯云 self-hosts models for AI emotional companionship. Its most empathetic model, deepseek v3.2-wj, outperforms Gemini at emotional companionship.'**
+  String get providerSponsorXinyunDescription;
+
   /// Tooltip on the eye icon button that hides an obscured value such as an API key or environment variable.
   ///
   /// In en, this message translates to:
@@ -8305,11 +8335,17 @@ abstract class AppLocalizations {
   /// **'Sent with POST only. Leave empty to send no body. Content-Type defaults to application/json; add a header to use another format.'**
   String get providerDetailPageBalanceBodyHint;
 
-  /// Label for the JSON path field used to extract the balance value from the response.
+  /// Label for the field that tells the account balance query how to read or calculate the displayed balance from the response JSON.
   ///
   /// In en, this message translates to:
-  /// **'Result JSON Path'**
+  /// **'Balance value'**
   String get providerDetailPageBalanceResultPathLabel;
+
+  /// Helper text under the balance value field. It shows how to divide a JSON field by a number to convert the provider's quota points. {example} is a literal expression such as data.quota / 500000.
+  ///
+  /// In en, this message translates to:
+  /// **'To convert points, use {example}.'**
+  String providerDetailPageBalanceResultPathHint(String example);
 
   /// Button label that triggers a balance query; replaced by the querying label while loading.
   ///
@@ -17671,17 +17707,53 @@ abstract class AppLocalizations {
   /// **'Set aside by recovery'**
   String get localSnapshotKindRecovered;
 
-  /// Summary of a copy's contents as pluralized chat and message counts; falls back to the unknown string when counts are unavailable.
+  /// Summary on a local copy card and in its read-only viewer. The placeholders count chats and messages in this copy.
   ///
   /// In en, this message translates to:
   /// **'{conversations, plural, =1{1 chat} other{{conversations} chats}} · {messages, plural, =1{1 message} other{{messages} messages}}'**
   String localSnapshotCopyContents(int conversations, int messages);
 
-  /// Shown in place of the contents summary when conversation/message counts are not yet known and require a restore to confirm.
+  /// Action on a local database copy card and title of its read-only chat viewer.
   ///
   /// In en, this message translates to:
-  /// **'Contents unknown until restored'**
-  String get localSnapshotCopyContentsUnknown;
+  /// **'View chats'**
+  String get localSnapshotViewChats;
+
+  /// Search field hint above the list of chats in the selected local copy. It matches chat titles.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chat titles'**
+  String get localSnapshotSearchTitles;
+
+  /// Empty detail pane in the wide local copy viewer before a chat is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a chat to read its messages'**
+  String get localSnapshotChooseChat;
+
+  /// Empty state when the selected chat in a local copy contains no messages.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat has no messages'**
+  String get localSnapshotEmptyChat;
+
+  /// Placeholder for a saved message with no displayable text or attachments in the local copy viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'No text to preview'**
+  String get localSnapshotNoText;
+
+  /// Read-only viewer error when this local copy requires a newer database or archive format.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Kelivo to view this copy.'**
+  String get localSnapshotPreviewTooNew;
+
+  /// Read-only viewer error when a local copy fails its archive or database integrity checks.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy could not be verified.'**
+  String get localSnapshotPreviewInvalid;
 
   /// Short badge/status label indicating a copy is pinned and thus kept from automatic cleanup.
   ///
@@ -17694,6 +17766,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore'**
   String get localSnapshotActionRestore;
+
+  /// Action on a local copy card and its confirmation button that restores the whole copy, replacing current chats and settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore all'**
+  String get localSnapshotRestoreAll;
 
   /// Button label and file-save dialog title for exporting a copy to a file.
   ///
@@ -29784,6 +29862,54 @@ abstract class AppLocalizations {
   /// **'Turn on the languages to show. Drag to reorder.'**
   String get translationLanguageManagerHint;
 
+  /// Action in the translation language manager and title of the form for adding a custom target language for model translations.
+  ///
+  /// In en, this message translates to:
+  /// **'Add language'**
+  String get translationLanguageManagerAdd;
+
+  /// Tooltip on a custom target's edit button and title of the form for changing that translation language's name or flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit language'**
+  String get translationLanguageManagerEdit;
+
+  /// Destructive action in the edit form that removes the custom translation language from the draft list. The change takes effect when the user saves the language manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete language'**
+  String get translationLanguageManagerDelete;
+
+  /// Text field label when adding a custom translation target. The entered name appears in the picker and is passed to the translation model, for example Cantonese or Brazilian Portuguese.
+  ///
+  /// In en, this message translates to:
+  /// **'Language name'**
+  String get translationLanguageManagerName;
+
+  /// Text field label in the custom translation language form. The user can paste a single flag emoji to display beside the language name. Leaving the field blank uses a globe.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag emoji (optional)'**
+  String get translationLanguageManagerFlag;
+
+  /// Validation message in the custom translation language form when the optional flag field contains text other than a single country or regional flag emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a single flag emoji.'**
+  String get translationLanguageManagerInvalidFlag;
+
+  /// Confirmation button in the custom translation language form. Adds the entered language to the draft list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get translationLanguageManagerAddAction;
+
+  /// Validation message below the custom translation language name field when the same name already exists among visible or hidden translation targets.
+  ///
+  /// In en, this message translates to:
+  /// **'This language is already in the list.'**
+  String get translationLanguageManagerDuplicate;
+
   /// Section heading above the enabled translation languages. These languages appear in translation menus in this order.
   ///
   /// In en, this message translates to:
@@ -33834,10 +33960,10 @@ abstract class AppLocalizations {
   /// **'Update in the App Store'**
   String get appUpdateStoreHint;
 
-  /// Sidebar subtitle for externally installed packages.
+  /// Update card subtitle when the user can download an installer from the official Kelivo website.
   ///
   /// In en, this message translates to:
-  /// **'Update from the release page'**
+  /// **'Update from the Kelivo website'**
   String get appUpdateReleaseHint;
 
   /// Sidebar title with the version currently being downloaded.
@@ -33984,10 +34110,10 @@ abstract class AppLocalizations {
   /// **'Resume download'**
   String get appUpdateResumeDownload;
 
-  /// Link to this version on GitHub.
+  /// Update details button that opens the official Kelivo downloads page for a manual download.
   ///
   /// In en, this message translates to:
-  /// **'Download from the release page'**
+  /// **'Download from the Kelivo website'**
   String get appUpdateReleaseLink;
 
   /// Heading explaining that a downloaded package needs manual installation.

@@ -2976,6 +2976,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '코드 블록의 이전 색상, 모서리 둥글기, 간격을 복원합니다.';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle =>
+      '레거시 접이식 블록 스타일';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      'Markdown 접이식 블록에 더 좁은 간격, 얇은 테두리, 부드러운 배경을 사용합니다.';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle =>
       '사용자 메시지 Markdown 렌더링';
 
@@ -4340,6 +4348,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerDetailPageApiKeyHint => '비워 두면 기본값 사용';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      '가입이나 API 키 없이 20회 무료 체험으로 바로 채팅을 시작하세요. 공식 웹사이트의 월간 요금제는 크레딧을 따지지 않고 무제한 채팅을 제공합니다. 가입하고 매일 출석하면 무료 크레딧을 받을 수 있습니다. 입몽(入梦), DeepSeek, Gemini, Claude 등 인기 모델을 통해 대화 동반, 창작 글쓰기, 일상 채팅을 즐길 수 있습니다.';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API는 정품 GPT, Claude, Gemini 등 주요 모델에 안정적으로 직접 연결되며, 1:1 투명 크레딧 환율과 대화 미저장 정책을 제공합니다.\nkelivo를 입력하고 독점 한정 크레딧을 받으세요!';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '芯云는 AI 정서적 동반을 위해 모델을 자체 호스팅합니다. 가장 공감 능력이 뛰어난 모델인 deepseek v3.2-wj는 정서적 동반에서 Gemini를 능가합니다.';
+
+  @override
   String get providerDetailPageHideTooltip => '숨기기';
 
   @override
@@ -4471,7 +4491,12 @@ class AppLocalizationsKo extends AppLocalizations {
       'POST로만 전송됩니다. 비워 두면 본문을 보내지 않습니다. Content-Type은 기본적으로 application/json이며, 다른 형식을 사용하려면 헤더를 추가하세요.';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel => '결과 JSON 경로';
+  String get providerDetailPageBalanceResultPathLabel => '잔액 값';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return '포인트를 환산하려면 $example을(를) 사용하세요.';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => '잔액 확인';
@@ -9609,24 +9634,45 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       conversations,
       locale: localeName,
-      other: '대화 $conversations개',
+      other: '$conversations개 대화',
     );
     String _temp1 = intl.Intl.pluralLogic(
       messages,
       locale: localeName,
-      other: '메시지 $messages개',
+      other: '$messages개 메시지',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown => '내용은 복원 후에 확인할 수 있습니다';
+  String get localSnapshotViewChats => '대화 보기';
+
+  @override
+  String get localSnapshotSearchTitles => '대화 제목 검색';
+
+  @override
+  String get localSnapshotChooseChat => '대화를 선택하여 메시지를 확인하세요';
+
+  @override
+  String get localSnapshotEmptyChat => '이 대화에는 메시지가 없습니다';
+
+  @override
+  String get localSnapshotNoText => '미리 볼 텍스트가 없습니다';
+
+  @override
+  String get localSnapshotPreviewTooNew => '이 복사본을 보려면 Kelivo를 업데이트하세요.';
+
+  @override
+  String get localSnapshotPreviewInvalid => '이 복사본을 검증할 수 없습니다.';
 
   @override
   String get localSnapshotCopyPinned => '보관됨';
 
   @override
   String get localSnapshotActionRestore => '복원';
+
+  @override
+  String get localSnapshotRestoreAll => '전체 복원';
 
   @override
   String get localSnapshotActionExport => '내보내기';
@@ -16460,6 +16506,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translationLanguageManagerHint => '표시할 언어를 켜세요. 드래그하여 순서를 변경하세요.';
 
   @override
+  String get translationLanguageManagerAdd => '언어 추가';
+
+  @override
+  String get translationLanguageManagerEdit => '언어 편집';
+
+  @override
+  String get translationLanguageManagerDelete => '언어 삭제';
+
+  @override
+  String get translationLanguageManagerName => '언어 이름';
+
+  @override
+  String get translationLanguageManagerFlag => '국기 이모지(선택 사항)';
+
+  @override
+  String get translationLanguageManagerInvalidFlag => '국기 이모지를 하나만 입력하세요.';
+
+  @override
+  String get translationLanguageManagerAddAction => '추가';
+
+  @override
+  String get translationLanguageManagerDuplicate => '이 언어는 이미 목록에 있습니다.';
+
+  @override
   String get translationLanguageManagerShown => '메뉴에 표시됨';
 
   @override
@@ -18827,7 +18897,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUpdateStoreHint => 'App Store에서 업데이트';
 
   @override
-  String get appUpdateReleaseHint => '릴리스 페이지에서 업데이트';
+  String get appUpdateReleaseHint => 'Kelivo 웹사이트에서 업데이트';
 
   @override
   String appUpdateDownloading(String version) {
@@ -18916,7 +18986,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUpdateResumeDownload => '다운로드 계속';
 
   @override
-  String get appUpdateReleaseLink => '릴리스 페이지에서 다운로드';
+  String get appUpdateReleaseLink => 'Kelivo 웹사이트에서 다운로드';
 
   @override
   String get appUpdateManual => '자동 설치를 사용할 수 없음';

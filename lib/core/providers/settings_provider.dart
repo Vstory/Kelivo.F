@@ -126,10 +126,13 @@ class SettingsProvider extends ChangeNotifier {
     'OpenRouter',
     'KelivoIN',
     '10dian-API',
+    'Sean AI',
     'DeepSeek',
     'SiliconFlow',
     'AIhubmix',
     '随想AI中转站',
+    'Mumu API',
+    '芯云',
     'MaruCode',
     '砂糖酒馆',
     'Vercel',
@@ -354,6 +357,8 @@ class SettingsProvider extends ChangeNotifier {
       'display_use_legacy_inline_code_style_v1';
   static const String _displayUseLegacyCodeBlockStyleKey =
       'display_use_legacy_code_block_style_v1';
+  static const String _displayUseLegacyDetailsBlockStyleKey =
+      'display_use_legacy_details_block_style_v1';
   static const String _displayEnableUserMarkdownKey =
       'display_enable_user_markdown_v1';
   static const String _displayEnableReasoningMarkdownKey =
@@ -452,6 +457,8 @@ class SettingsProvider extends ChangeNotifier {
   static const String _translateTargetLangKey = 'translate_target_lang_v1';
   static const String _translateVisibleLanguageCodesKey =
       'translate_visible_language_codes_v1';
+  static const String _translateCustomLanguagesKey =
+      'translate_custom_languages_v1';
   static const String _ocrEnabledKey = 'ocr_enabled_v1';
   static const String _learningModeEnabledKey = 'learning_mode_enabled_v1';
   static const String _learningModePromptKey = 'learning_mode_prompt_v1';
@@ -911,12 +918,15 @@ class SettingsProvider extends ChangeNotifier {
         ? defaultTranslatePrompt
         : transp;
     // load translate target language
-    final targetLang = prefs.getString(_translateTargetLangKey);
-    if (targetLang != null && targetLang.trim().isNotEmpty) {
-      _translateTargetLang = targetLang.trim();
+    if (_translateTargetRevision == 0) {
+      _translateTargetLang = _savedTranslateTargetLang;
     }
+    _customTranslationLanguages = _decodeCustomTranslationLanguages(
+      prefs.get(_translateCustomLanguagesKey),
+    );
     final visibleLanguages = _translationLanguagesForCodes(
       prefs.getStringList(_translateVisibleLanguageCodesKey) ?? const [],
+      _customTranslationLanguages,
     );
     _visibleTranslationLanguages = visibleLanguages.isEmpty
         ? supportedLanguages
@@ -1358,6 +1368,8 @@ class SettingsProvider extends ChangeNotifier {
         prefs.getBool(_displayUseLegacyInlineCodeStyleKey) ?? false;
     _useLegacyCodeBlockStyle =
         prefs.getBool(_displayUseLegacyCodeBlockStyleKey) ?? true;
+    _useLegacyDetailsBlockStyle =
+        prefs.getBool(_displayUseLegacyDetailsBlockStyleKey) ?? false;
     _enableUserMarkdown = prefs.getBool(_displayEnableUserMarkdownKey) ?? true;
     _enableReasoningMarkdown =
         prefs.getBool(_displayEnableReasoningMarkdownKey) ?? true;
@@ -1699,6 +1711,9 @@ class SettingsProvider extends ChangeNotifier {
       ensureProviderConfig('Tensdaq', defaultName: 'Tensdaq');
       ensureProviderConfig('SiliconFlow', defaultName: 'SiliconFlow');
       ensureProviderConfig('AIhubmix', defaultName: 'AIhubmix');
+    }
+    if (!_providerConfigs.containsKey('Sean AI')) {
+      ensureProviderConfig('Sean AI');
       final seededConfigs = _providerConfigs.map(
         (key, config) => MapEntry(key, config.toJson()),
       );
@@ -2806,7 +2821,7 @@ class SettingsProvider extends ChangeNotifier {
     bool changed = false;
     final knownKeys = _knownProviderKeys();
 
-    // Clean providers order: remove non-existing and dedupe, append new at end.
+    // Preserve the order of saved entries while adding missing presets.
     final nextOrder = <String>[];
     final seen = <String>{};
     for (final k in _providersOrder) {
@@ -2826,7 +2841,13 @@ class SettingsProvider extends ChangeNotifier {
     ];
     for (final k in mergedDefault) {
       if (knownKeys.contains(k) && seen.add(k)) {
-        nextOrder.add(k);
+        final previous = switch (k) {
+          'Sean AI' => nextOrder.indexOf('10dian-API'),
+          'Mumu API' => nextOrder.indexOf('随想AI中转站'),
+          '芯云' => nextOrder.indexOf('Mumu API'),
+          _ => -1,
+        };
+        nextOrder.insert(previous == -1 ? nextOrder.length : previous + 1, k);
         changed = true;
       }
     }
@@ -4347,15 +4368,82 @@ Please translate the <source_text> section:
   String get translatePrompt => _translatePrompt;
   String? _translateTargetLang;
   String? get translateTargetLang => _translateTargetLang;
+  int _translateTargetRevision = 0;
+
+  String? get _savedTranslateTargetLang {
+    final code = _preferences.getString(_translateTargetLangKey)?.trim();
+    return code == null || code.isEmpty ? null : code;
+  }
+
   List<LanguageOption> _visibleTranslationLanguages = supportedLanguages;
   List<LanguageOption> get visibleTranslationLanguages =>
       _visibleTranslationLanguages;
+  List<LanguageOption> _customTranslationLanguages = const [];
+  List<LanguageOption> get customTranslationLanguages =>
+      _customTranslationLanguages;
+
+  static List<LanguageOption> _decodeCustomTranslationLanguages(Object? value) {
+    if (value is! String) return const [];
+    try {
+      final decoded = jsonDecode(value);
+      if (decoded is! Map<String, dynamic>) return const [];
+      return _normalizeCustomTranslationLanguages([
+        for (final entry in decoded.entries)
+          if (entry.value case {
+            'name': final String name,
+            'flag': final String flag,
+          })
+            LanguageOption.custom(name, flag: flag, code: entry.key)
+          else if (entry.value case final String flag)
+            // Preserve the saved code of entries created before names were editable.
+            LanguageOption.custom(
+              entry.key,
+              flag: flag,
+              code: 'custom:${entry.key.trim()}',
+            ),
+      ]);
+    } on FormatException {
+      return const [];
+    }
+  }
+
+  static List<LanguageOption> _normalizeCustomTranslationLanguages(
+    Iterable<LanguageOption> options,
+  ) {
+    final usedNames = {
+      for (final language in supportedLanguages) ...[
+        language.displayName.toLowerCase(),
+        language.nativeName.toLowerCase(),
+      ],
+    };
+    final usedCodes = <String>{};
+    final languages = <LanguageOption>[];
+    for (final option in options) {
+      if (!option.isCustom) continue;
+      final language = LanguageOption.custom(
+        option.displayName,
+        flag: option.flag,
+        code: option.code,
+      );
+      final name = language.displayName.toLowerCase();
+      if (name.isEmpty ||
+          usedNames.contains(name) ||
+          !usedCodes.add(language.code)) {
+        continue;
+      }
+      usedNames.add(name);
+      languages.add(language);
+    }
+    return List.unmodifiable(languages);
+  }
 
   static List<LanguageOption> _translationLanguagesForCodes(
     Iterable<String> codes,
+    List<LanguageOption> customLanguages,
   ) {
     final byCode = {
       for (final language in supportedLanguages) language.code: language,
+      for (final language in customLanguages) language.code: language,
     };
     return List.unmodifiable([
       for (final code in codes.toSet())
@@ -4363,19 +4451,48 @@ Please translate the <source_text> section:
     ]);
   }
 
-  Future<void> setVisibleTranslationLanguages(Iterable<String> codes) async {
-    final languages = _translationLanguagesForCodes(codes);
+  static bool _isMissingCustomTranslationTarget(
+    String? code,
+    List<LanguageOption> customLanguages,
+  ) =>
+      (code?.startsWith('custom:') ?? false) &&
+      !customLanguages.any((language) => language.code == code);
+
+  Future<void> setTranslationLanguages({
+    required Iterable<String> visibleCodes,
+    required Iterable<LanguageOption> customLanguages,
+  }) async {
+    final custom = _normalizeCustomTranslationLanguages(customLanguages);
+    final languages = _translationLanguagesForCodes(visibleCodes, custom);
     if (languages.isEmpty) return;
     await loaded;
-    if (listEquals(languages, supportedLanguages)) {
-      await _preferences.remove(_translateVisibleLanguageCodesKey);
-    } else {
-      await _preferences.setStringList(_translateVisibleLanguageCodesKey, [
-        for (final language in languages) language.code,
-      ]);
-    }
-    _visibleTranslationLanguages = languages;
-    notifyListeners();
+    await _preferences.runExclusiveMutation(() async {
+      final savedTarget = _savedTranslateTargetLang;
+      final targetDeleted = _isMissingCustomTranslationTarget(
+        savedTarget,
+        custom,
+      );
+      await _preferences.setMany({
+        _translateCustomLanguagesKey: jsonEncode({
+          for (final language in custom)
+            language.code: {
+              'name': language.displayName,
+              'flag': language.flag,
+            },
+        }),
+        _translateVisibleLanguageCodesKey:
+            listEquals(languages, supportedLanguages)
+            ? const <String>[]
+            : [for (final language in languages) language.code],
+        if (targetDeleted) _translateTargetLangKey: '',
+      });
+      _customTranslationLanguages = custom;
+      _visibleTranslationLanguages = languages;
+      if (_isMissingCustomTranslationTarget(_translateTargetLang, custom)) {
+        _translateTargetLang = targetDeleted ? null : savedTarget;
+      }
+      notifyListeners();
+    });
   }
 
   Future<void> setTranslateModel(String providerKey, String modelId) async {
@@ -4405,18 +4522,40 @@ Please translate the <source_text> section:
       setTranslatePrompt(defaultTranslatePrompt);
   Future<void> setTranslateTargetLang(String code) async {
     final trimmed = code.trim();
-    if (trimmed.isEmpty) return;
+    if (trimmed.isEmpty ||
+        _isMissingCustomTranslationTarget(
+          trimmed,
+          _customTranslationLanguages,
+        )) {
+      return;
+    }
     _translateTargetLang = trimmed;
+    final revision = ++_translateTargetRevision;
+    final write = _preferences.runExclusiveMutation(() async {
+      if (_isMissingCustomTranslationTarget(
+        trimmed,
+        _customTranslationLanguages,
+      )) {
+        if (revision == _translateTargetRevision) {
+          _translateTargetLang = _savedTranslateTargetLang;
+          notifyListeners();
+        }
+        return;
+      }
+      await _preferences.setString(_translateTargetLangKey, trimmed);
+    });
     notifyListeners();
-    final prefs = _preferences;
-    await prefs.setString(_translateTargetLangKey, trimmed);
+    await write;
   }
 
   Future<void> resetTranslateTargetLang() async {
     _translateTargetLang = null;
+    _translateTargetRevision++;
+    final write = _preferences.runExclusiveMutation(
+      () => _preferences.remove(_translateTargetLangKey),
+    );
     notifyListeners();
-    final prefs = _preferences;
-    await prefs.remove(_translateTargetLangKey);
+    await write;
   }
 
   // OCR model, prompt and toggle
@@ -6044,6 +6183,15 @@ Requirements:
     await _preferences.setBool(_displayUseLegacyCodeBlockStyleKey, value);
   }
 
+  bool _useLegacyDetailsBlockStyle = false;
+  bool get useLegacyDetailsBlockStyle => _useLegacyDetailsBlockStyle;
+  Future<void> setUseLegacyDetailsBlockStyle(bool value) async {
+    if (_useLegacyDetailsBlockStyle == value) return;
+    _useLegacyDetailsBlockStyle = value;
+    notifyListeners();
+    await _preferences.setBool(_displayUseLegacyDetailsBlockStyleKey, value);
+  }
+
   // Display: render user messages with Markdown
   bool _enableUserMarkdown = true;
   bool get enableUserMarkdown => _enableUserMarkdown;
@@ -6874,6 +7022,7 @@ Requirements:
     copy._translatePrompt = _translatePrompt;
     copy._translateTargetLang = _translateTargetLang;
     copy._visibleTranslationLanguages = _visibleTranslationLanguages;
+    copy._customTranslationLanguages = _customTranslationLanguages;
     copy._ocrModelProvider = _ocrModelProvider;
     copy._ocrModelId = _ocrModelId;
     copy._ocrPrompt = _ocrPrompt;
@@ -6995,6 +7144,7 @@ Requirements:
     copy._chatMathFont = _chatMathFont;
     copy._useLegacyInlineCodeStyle = _useLegacyInlineCodeStyle;
     copy._useLegacyCodeBlockStyle = _useLegacyCodeBlockStyle;
+    copy._useLegacyDetailsBlockStyle = _useLegacyDetailsBlockStyle;
     copy._enableUserMarkdown = _enableUserMarkdown;
     copy._enableReasoningMarkdown = _enableReasoningMarkdown;
     copy._enableAssistantMarkdown = _enableAssistantMarkdown;
@@ -7800,6 +7950,9 @@ class ProviderConfig {
     if (k.contains('aihubmix')) return 'https://aihubmix.com/v1';
     if (k.contains('sta1n')) return 'https://sta1n.ai/v1';
     if (k.contains('10dian')) return 'https://api.10dianai.com/v1';
+    if (k == 'sean ai') return 'https://speed.toter.me/v1';
+    if (k == 'mumu api') return 'https://api.mutoken.top/v1';
+    if (k == '芯云') return 'https://xinyuntoken.com/v1';
     if (k.contains('随想')) return 'https://sui-xiang.com/v1';
     if (k.contains('marucode') || k.contains('muteki')) {
       return 'https://api.muteki.site/v1';
@@ -7840,6 +7993,7 @@ class ProviderConfig {
       if (s.contains('silicon')) return true;
       if (s.contains('openrouter')) return true;
       if (s.contains('kelivoin')) return true;
+      if (s == 'sean ai') return true;
       return false; // others disabled by default
     }
 
@@ -7966,6 +8120,12 @@ class ProviderConfig {
           chatPath: '/chat/completions',
           useResponseApi: lowerKey == 'marucode',
           models: switch (lowerKey) {
+            'sean ai' => const [
+              'deepseek-v4.1-flash',
+              'deepseek-v4-pro',
+              'gemini-3.1-pro',
+              '入梦 Flash',
+            ],
             'fal' => falModels.keys.toList(),
             'modelscope' => modelScopeCreationModels,
             'replicate' => [
@@ -7976,7 +8136,16 @@ class ProviderConfig {
           autoVersionDisabled: lowerKey == 'fal',
           avatarType: lowerKey == 'fal' ? 'icon' : null,
           avatarValue: lowerKey == 'fal' ? 'assets/icons/fal-color.svg' : null,
-          modelOverrides: const {},
+          modelOverrides: lowerKey == 'sean ai'
+              ? const {
+                  '入梦 Flash': {
+                    'type': 'chat',
+                    'input': ['text', 'image'],
+                    'output': ['text'],
+                    'abilities': ['tool', 'reasoning'],
+                  },
+                }
+              : const {},
           proxyEnabled: false,
           proxyHost: '',
           proxyPort: '8080',

@@ -371,10 +371,13 @@ class _DesktopProvidersBodyState extends State<_DesktopProvidersBody> {
       (name: 'OpenRouter', key: 'OpenRouter'),
       (name: 'KelivoIN', key: 'KelivoIN'),
       (name: '10dian-API', key: '10dian-API'),
+      (name: 'Sean AI', key: 'Sean AI'),
       (name: 'DeepSeek', key: 'DeepSeek'),
       (name: l10n.providersPageSiliconFlowName, key: 'SiliconFlow'),
       (name: 'AIhubmix', key: 'AIhubmix'),
       (name: '随想AI中转站', key: '随想AI中转站'),
+      (name: 'Mumu API', key: 'Mumu API'),
+      (name: '芯云', key: '芯云'),
       (name: 'MaruCode', key: 'MaruCode'),
       (name: '砂糖酒馆', key: '砂糖酒馆'),
       (name: 'Vercel AI Gateway', key: 'Vercel'),
@@ -3398,9 +3401,16 @@ class _DesktopProviderDetailPaneState extends State<DesktopProviderDetailPane> {
                                             ),
                                             controller: _balanceResultPathCtrl,
                                             style: TextStyle(fontSize: 13),
-                                            decoration: _proxyInputDecoration(
-                                              ctx,
-                                            ),
+                                            decoration:
+                                                _proxyInputDecoration(
+                                                  ctx,
+                                                ).copyWith(
+                                                  helperText: l10n
+                                                      .providerDetailPageBalanceResultPathHint(
+                                                        'data.quota / 500000',
+                                                      ),
+                                                  helperMaxLines: 3,
+                                                ),
                                             onChanged: (_) async {
                                               if (_balanceResultPathCtrl
                                                   .value

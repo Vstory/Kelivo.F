@@ -2918,6 +2918,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '恢复代码块原有的配色、圆角和间距。';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle => '旧版折叠栏样式';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      '为 Markdown 折叠栏使用更紧凑的间距、细边框和更柔和的底色。';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle => '用户消息 Markdown 渲染';
 
   @override
@@ -4267,6 +4274,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerDetailPageApiKeyHint => '留空则使用上层默认';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      '免注册、免填密钥，打开就能直接试聊 20 次！官网包月不限次数畅聊，不用算额度；注册、每日签到还送大量免费额度。提供入梦、DeepSeek、Gemini、Claude 等热门模型，陪伴创作、日常畅聊都拿手。';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API ——稳定直连、不掺水、不存对话的 1:1 透明汇率中转站，覆盖 GPT、Claude、Gemini 等主流模型。\n输入 kelivo 即可领取专属限时额度！';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '机房自部署模型，致力AI情感陪伴，最强共情能力的模型deepseek v3.2-wj超越gemini';
+
+  @override
   String get providerDetailPageHideTooltip => '隐藏';
 
   @override
@@ -4393,7 +4412,12 @@ class AppLocalizationsZh extends AppLocalizations {
       '仅随 POST 发送，留空则不发送请求体。Content-Type 默认为 application/json，可添加请求头指定其他格式。';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel => '结果 JSON 路径';
+  String get providerDetailPageBalanceResultPathLabel => '余额取值';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return '可用 $example 换算积分。';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => '查询余额';
@@ -9450,13 +9474,34 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown => '内容需恢复后才能确认';
+  String get localSnapshotViewChats => '查看对话';
+
+  @override
+  String get localSnapshotSearchTitles => '搜索对话标题';
+
+  @override
+  String get localSnapshotChooseChat => '选择一段对话查看聊天记录';
+
+  @override
+  String get localSnapshotEmptyChat => '这段对话里没有消息';
+
+  @override
+  String get localSnapshotNoText => '没有可预览的文字';
+
+  @override
+  String get localSnapshotPreviewTooNew => '请更新 Kelivo 后查看这份副本。';
+
+  @override
+  String get localSnapshotPreviewInvalid => '这份副本未通过校验。';
 
   @override
   String get localSnapshotCopyPinned => '已保留';
 
   @override
   String get localSnapshotActionRestore => '恢复';
+
+  @override
+  String get localSnapshotRestoreAll => '整份恢复';
 
   @override
   String get localSnapshotActionExport => '导出';
@@ -16071,6 +16116,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translationLanguageManagerHint => '开启开关即可显示，拖动调整顺序。';
 
   @override
+  String get translationLanguageManagerAdd => '添加语言';
+
+  @override
+  String get translationLanguageManagerEdit => '编辑语言';
+
+  @override
+  String get translationLanguageManagerDelete => '删除语言';
+
+  @override
+  String get translationLanguageManagerName => '语言名称';
+
+  @override
+  String get translationLanguageManagerFlag => '国旗表情（可选）';
+
+  @override
+  String get translationLanguageManagerInvalidFlag => '请输入一个国旗表情。';
+
+  @override
+  String get translationLanguageManagerAddAction => '添加';
+
+  @override
+  String get translationLanguageManagerDuplicate => '列表中已有此语言。';
+
+  @override
   String get translationLanguageManagerShown => '显示在菜单中';
 
   @override
@@ -18297,7 +18366,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdateStoreHint => '在 App Store 更新';
 
   @override
-  String get appUpdateReleaseHint => '前往发布页更新';
+  String get appUpdateReleaseHint => '前往官网更新';
 
   @override
   String appUpdateDownloading(String version) {
@@ -18386,7 +18455,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdateResumeDownload => '继续下载';
 
   @override
-  String get appUpdateReleaseLink => '去发布页手动下载';
+  String get appUpdateReleaseLink => '前往官网下载';
 
   @override
   String get appUpdateManual => '无法自动安装';
@@ -21505,6 +21574,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '恢复代码块原有的配色、圆角和间距。';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle => '旧版折叠栏样式';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      '为 Markdown 折叠栏使用更紧凑的间距、细边框和更柔和的底色。';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle => '用户消息 Markdown 渲染';
 
   @override
@@ -22854,6 +22930,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get providerDetailPageApiKeyHint => '留空则使用上层默认';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      '免注册、免填密钥，打开就能直接试聊 20 次！官网包月不限次数畅聊，不用算额度；注册、每日签到还送大量免费额度。提供入梦、DeepSeek、Gemini、Claude 等热门模型，陪伴创作、日常畅聊都拿手。';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API ——稳定直连、不掺水、不存对话的 1:1 透明汇率中转站，覆盖 GPT、Claude、Gemini 等主流模型。\n输入 kelivo 即可领取专属限时额度！';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '机房自部署模型，致力AI情感陪伴，最强共情能力的模型deepseek v3.2-wj超越gemini';
+
+  @override
   String get providerDetailPageHideTooltip => '隐藏';
 
   @override
@@ -22980,7 +23068,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '仅随 POST 发送，留空则不发送请求体。Content-Type 默认为 application/json，可添加请求头指定其他格式。';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel => '结果 JSON 路径';
+  String get providerDetailPageBalanceResultPathLabel => '余额取值';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return '可用 $example 换算积分。';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => '查询余额';
@@ -28037,13 +28130,34 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown => '内容需恢复后才能确认';
+  String get localSnapshotViewChats => '查看对话';
+
+  @override
+  String get localSnapshotSearchTitles => '搜索对话标题';
+
+  @override
+  String get localSnapshotChooseChat => '选择一段对话查看聊天记录';
+
+  @override
+  String get localSnapshotEmptyChat => '这段对话里没有消息';
+
+  @override
+  String get localSnapshotNoText => '没有可预览的文字';
+
+  @override
+  String get localSnapshotPreviewTooNew => '请更新 Kelivo 后查看这份副本。';
+
+  @override
+  String get localSnapshotPreviewInvalid => '这份副本未通过校验。';
 
   @override
   String get localSnapshotCopyPinned => '已保留';
 
   @override
   String get localSnapshotActionRestore => '恢复';
+
+  @override
+  String get localSnapshotRestoreAll => '整份恢复';
 
   @override
   String get localSnapshotActionExport => '导出';
@@ -34658,6 +34772,30 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get translationLanguageManagerHint => '开启开关即可显示，拖动调整顺序。';
 
   @override
+  String get translationLanguageManagerAdd => '添加语言';
+
+  @override
+  String get translationLanguageManagerEdit => '编辑语言';
+
+  @override
+  String get translationLanguageManagerDelete => '删除语言';
+
+  @override
+  String get translationLanguageManagerName => '语言名称';
+
+  @override
+  String get translationLanguageManagerFlag => '国旗表情（可选）';
+
+  @override
+  String get translationLanguageManagerInvalidFlag => '请输入一个国旗表情。';
+
+  @override
+  String get translationLanguageManagerAddAction => '添加';
+
+  @override
+  String get translationLanguageManagerDuplicate => '列表中已有此语言。';
+
+  @override
   String get translationLanguageManagerShown => '显示在菜单中';
 
   @override
@@ -36884,7 +37022,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get appUpdateStoreHint => '在 App Store 更新';
 
   @override
-  String get appUpdateReleaseHint => '前往发布页更新';
+  String get appUpdateReleaseHint => '前往官网更新';
 
   @override
   String appUpdateDownloading(String version) {
@@ -36973,7 +37111,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get appUpdateResumeDownload => '继续下载';
 
   @override
-  String get appUpdateReleaseLink => '去发布页手动下载';
+  String get appUpdateReleaseLink => '前往官网下载';
 
   @override
   String get appUpdateManual => '无法自动安装';
@@ -40102,6 +40240,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '還原程式碼區塊原有的配色、圓角和間距。';
 
   @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleTitle => '舊版摺疊區塊樣式';
+
+  @override
+  String get displaySettingsPageUseLegacyDetailsBlockStyleSubtitle =>
+      '為 Markdown 摺疊區塊使用更緊湊的間距、更細的邊框和更柔和的底色。';
+
+  @override
   String get displaySettingsPageEnableUserMarkdownTitle => '使用者訊息 Markdown 渲染';
 
   @override
@@ -41451,6 +41596,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get providerDetailPageApiKeyHint => '留空則使用上層預設';
 
   @override
+  String get providerSponsorSeanAiDescription =>
+      '免註冊、免填金鑰，開啟即可直接試聊 20 次！官網包月不限次數暢聊，無需計算額度；註冊、每日簽到還送大量免費額度。提供入夢、DeepSeek、Gemini、Claude 等熱門模型，陪伴創作、日常暢聊都拿手。';
+
+  @override
+  String get providerSponsorMumuApiDescription =>
+      'Mumu API ——穩定直連、不摻水、不存對話的 1:1 透明匯率中轉站，覆蓋 GPT、Claude、Gemini 等主流模型。\n輸入 kelivo 即可領取專屬限時額度！';
+
+  @override
+  String get providerSponsorXinyunDescription =>
+      '機房自部署模型，致力 AI 情感陪伴，最強共情能力的模型 deepseek v3.2-wj 超越 gemini';
+
+  @override
   String get providerDetailPageHideTooltip => '隱藏';
 
   @override
@@ -41577,7 +41734,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '僅隨 POST 傳送，留空則不傳送請求主體。Content-Type 預設為 application/json，可新增標頭指定其他格式。';
 
   @override
-  String get providerDetailPageBalanceResultPathLabel => '結果 JSON 路徑';
+  String get providerDetailPageBalanceResultPathLabel => '餘額取值';
+
+  @override
+  String providerDetailPageBalanceResultPathHint(String example) {
+    return '可用 $example 換算積分。';
+  }
 
   @override
   String get providerDetailPageBalanceQueryButton => '查詢餘額';
@@ -46640,13 +46802,34 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get localSnapshotCopyContentsUnknown => '內容需還原後才能確認';
+  String get localSnapshotViewChats => '檢視對話';
+
+  @override
+  String get localSnapshotSearchTitles => '搜尋對話標題';
+
+  @override
+  String get localSnapshotChooseChat => '選擇對話以閱讀訊息';
+
+  @override
+  String get localSnapshotEmptyChat => '此對話沒有訊息';
+
+  @override
+  String get localSnapshotNoText => '沒有可預覽的文字';
+
+  @override
+  String get localSnapshotPreviewTooNew => '請更新 Kelivo 以檢視此副本。';
+
+  @override
+  String get localSnapshotPreviewInvalid => '無法驗證此副本。';
 
   @override
   String get localSnapshotCopyPinned => '已保留';
 
   @override
   String get localSnapshotActionRestore => '還原';
+
+  @override
+  String get localSnapshotRestoreAll => '全部還原';
 
   @override
   String get localSnapshotActionExport => '匯出';
@@ -53267,6 +53450,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translationLanguageManagerHint => '開啟開關即可顯示，拖曳調整順序。';
 
   @override
+  String get translationLanguageManagerAdd => '新增語言';
+
+  @override
+  String get translationLanguageManagerEdit => '編輯語言';
+
+  @override
+  String get translationLanguageManagerDelete => '刪除語言';
+
+  @override
+  String get translationLanguageManagerName => '語言名稱';
+
+  @override
+  String get translationLanguageManagerFlag => '國旗表情（選填）';
+
+  @override
+  String get translationLanguageManagerInvalidFlag => '請輸入一個國旗表情符號。';
+
+  @override
+  String get translationLanguageManagerAddAction => '新增';
+
+  @override
+  String get translationLanguageManagerDuplicate => '清單中已有此語言。';
+
+  @override
   String get translationLanguageManagerShown => '顯示於選單中';
 
   @override
@@ -55540,7 +55747,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appUpdateStoreHint => '在 App Store 更新';
 
   @override
-  String get appUpdateReleaseHint => '前往發佈頁更新';
+  String get appUpdateReleaseHint => '從官網更新';
 
   @override
   String appUpdateDownloading(String version) {
@@ -55629,7 +55836,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appUpdateResumeDownload => '繼續下載';
 
   @override
-  String get appUpdateReleaseLink => '前往發佈頁手動下載';
+  String get appUpdateReleaseLink => '從 Kelivo 官網下載';
 
   @override
   String get appUpdateManual => '無法自動安裝';

@@ -1532,6 +1532,8 @@
   "displaySettingsPageUseLegacyInlineCodeStyleSubtitle": "Use a lighter background, a thin border, and more line spacing for inline code.",
   "displaySettingsPageUseLegacyCodeBlockStyleTitle": "Legacy code block style",
   "displaySettingsPageUseLegacyCodeBlockStyleSubtitle": "Restore the previous colors, rounded corners, and spacing for code blocks.",
+  "displaySettingsPageUseLegacyDetailsBlockStyleTitle": "Legacy collapsible block style",
+  "displaySettingsPageUseLegacyDetailsBlockStyleSubtitle": "Use tighter spacing, a thinner border, and a softer background for Markdown collapsible blocks.",
   "displaySettingsPageEnableUserMarkdownTitle": "Render user messages with Markdown",
   "displaySettingsPageEnableReasoningMarkdownTitle": "Render reasoning (thinking) with Markdown",
   "displaySettingsPageEnableAssistantMarkdownTitle": "Render assistant messages with Markdown",
@@ -2149,6 +2151,9 @@
   "providerDetailPageManageSectionTitle": "Manage",
   "providerDetailPageNameLabel": "Name",
   "providerDetailPageApiKeyHint": "Leave empty to use default",
+  "providerSponsorSeanAiDescription": "Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.",
+  "providerSponsorMumuApiDescription": "Mumu API offers direct, stable access to genuine GPT, Claude, Gemini, and other leading models, with transparent 1:1 credit conversion and no conversation storage.\nEnter kelivo to claim exclusive limited-time credits!",
+  "providerSponsorXinyunDescription": "芯云 self-hosts models for AI emotional companionship. Its most empathetic model, deepseek v3.2-wj, outperforms Gemini at emotional companionship.",
   "providerDetailPageHideTooltip": "Hide",
   "providerDetailPageShowTooltip": "Show",
   "providerDetailPageApiPathLabel": "API Path",
@@ -2260,7 +2265,16 @@
   },
   "providerDetailPageBalanceBodyLabel": "Request Body (Optional)",
   "providerDetailPageBalanceBodyHint": "Sent with POST only. Leave empty to send no body. Content-Type defaults to application/json; add a header to use another format.",
-  "providerDetailPageBalanceResultPathLabel": "Result JSON Path",
+  "providerDetailPageBalanceResultPathLabel": "Balance value",
+  "providerDetailPageBalanceResultPathHint": "To convert points, use {example}.",
+  "@providerDetailPageBalanceResultPathHint": {
+    "description": "Helper text under the balance value field. It shows how to divide a JSON field by a number to convert the provider's quota points. {example} is a literal expression such as data.quota / 500000.",
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
   "providerDetailPageBalanceQueryButton": "Check Balance",
   "providerDetailPageBalanceQuerying": "Checking...",
   "providerDetailPageBalanceResetDefaultsButton": "Restore default balance settings",
@@ -4765,11 +4779,42 @@
         "type": "int"
       }
     },
-    "description": "Summary of a copy's contents as pluralized chat and message counts; falls back to the unknown string when counts are unavailable."
+    "description": "Summary on a local copy card and in its read-only viewer. The placeholders count chats and messages in this copy."
   },
-  "localSnapshotCopyContentsUnknown": "Contents unknown until restored",
+  "localSnapshotViewChats": "View chats",
+  "@localSnapshotViewChats": {
+    "description": "Action on a local database copy card and title of its read-only chat viewer."
+  },
+  "localSnapshotSearchTitles": "Search chat titles",
+  "@localSnapshotSearchTitles": {
+    "description": "Search field hint above the list of chats in the selected local copy. It matches chat titles."
+  },
+  "localSnapshotChooseChat": "Select a chat to read its messages",
+  "@localSnapshotChooseChat": {
+    "description": "Empty detail pane in the wide local copy viewer before a chat is selected."
+  },
+  "localSnapshotEmptyChat": "This chat has no messages",
+  "@localSnapshotEmptyChat": {
+    "description": "Empty state when the selected chat in a local copy contains no messages."
+  },
+  "localSnapshotNoText": "No text to preview",
+  "@localSnapshotNoText": {
+    "description": "Placeholder for a saved message with no displayable text or attachments in the local copy viewer."
+  },
+  "localSnapshotPreviewTooNew": "Update Kelivo to view this copy.",
+  "@localSnapshotPreviewTooNew": {
+    "description": "Read-only viewer error when this local copy requires a newer database or archive format."
+  },
+  "localSnapshotPreviewInvalid": "This copy could not be verified.",
+  "@localSnapshotPreviewInvalid": {
+    "description": "Read-only viewer error when a local copy fails its archive or database integrity checks."
+  },
   "localSnapshotCopyPinned": "Kept",
   "localSnapshotActionRestore": "Restore",
+  "localSnapshotRestoreAll": "Restore all",
+  "@localSnapshotRestoreAll": {
+    "description": "Action on a local copy card and its confirmation button that restores the whole copy, replacing current chats and settings."
+  },
   "localSnapshotActionExport": "Export",
   "localSnapshotActionDelete": "Delete",
   "localSnapshotActionPin": "Keep this copy",
@@ -8659,6 +8704,38 @@
   "@translationLanguageManagerHint": {
     "description": "Brief instructions above the translation languages list. Turning on a switch shows its language in translation menus. Drag handles on those rows change the order."
   },
+  "translationLanguageManagerAdd": "Add language",
+  "@translationLanguageManagerAdd": {
+    "description": "Action in the translation language manager and title of the form for adding a custom target language for model translations."
+  },
+  "translationLanguageManagerEdit": "Edit language",
+  "@translationLanguageManagerEdit": {
+    "description": "Tooltip on a custom target's edit button and title of the form for changing that translation language's name or flag."
+  },
+  "translationLanguageManagerDelete": "Delete language",
+  "@translationLanguageManagerDelete": {
+    "description": "Destructive action in the edit form that removes the custom translation language from the draft list. The change takes effect when the user saves the language manager."
+  },
+  "translationLanguageManagerName": "Language name",
+  "@translationLanguageManagerName": {
+    "description": "Text field label when adding a custom translation target. The entered name appears in the picker and is passed to the translation model, for example Cantonese or Brazilian Portuguese."
+  },
+  "translationLanguageManagerFlag": "Flag emoji (optional)",
+  "@translationLanguageManagerFlag": {
+    "description": "Text field label in the custom translation language form. The user can paste a single flag emoji to display beside the language name. Leaving the field blank uses a globe."
+  },
+  "translationLanguageManagerInvalidFlag": "Enter a single flag emoji.",
+  "@translationLanguageManagerInvalidFlag": {
+    "description": "Validation message in the custom translation language form when the optional flag field contains text other than a single country or regional flag emoji."
+  },
+  "translationLanguageManagerAddAction": "Add",
+  "@translationLanguageManagerAddAction": {
+    "description": "Confirmation button in the custom translation language form. Adds the entered language to the draft list."
+  },
+  "translationLanguageManagerDuplicate": "This language is already in the list.",
+  "@translationLanguageManagerDuplicate": {
+    "description": "Validation message below the custom translation language name field when the same name already exists among visible or hidden translation targets."
+  },
   "translationLanguageManagerShown": "Shown in menus",
   "@translationLanguageManagerShown": {
     "description": "Section heading above the enabled translation languages. These languages appear in translation menus in this order."
@@ -11637,6 +11714,12 @@
   "@displaySettingsPageUseLegacyCodeBlockStyleSubtitle": {
     "description": "Tooltip/description for the legacy code block style toggle, restoring previous colors, corners, and spacing."
   },
+  "@displaySettingsPageUseLegacyDetailsBlockStyleTitle": {
+    "description": "Toggle label in Display > Rendering settings to restore the compact appearance of Markdown collapsible blocks authored with HTML details and summary tags."
+  },
+  "@displaySettingsPageUseLegacyDetailsBlockStyleSubtitle": {
+    "description": "Tooltip next to the legacy collapsible block style toggle in Rendering settings. It describes the reduced padding, finer border, and subtler background of the Markdown details block."
+  },
   "@displaySettingsPageEnableUserMarkdownTitle": {
     "description": "Toggle label in display settings to render user messages with Markdown."
   },
@@ -12834,6 +12917,15 @@
   "@providerDetailPageApiKeyHint": {
     "description": "Hint text for the API key field indicating that leaving it empty falls back to the parent/default key."
   },
+  "@providerSponsorSeanAiDescription": {
+    "description": "Sean AI's sponsor description at the top of its provider details in Kelivo. The 20 free trials are chat requests. Keep the model brand 入梦 recognizable."
+  },
+  "@providerSponsorMumuApiDescription": {
+    "description": "Mumu API's sponsor description at the top of its provider details in Kelivo. Keep the promo code kelivo lowercase and preserve the line break."
+  },
+  "@providerSponsorXinyunDescription": {
+    "description": "芯云's sponsor description at the top of its provider details, including its comparison with Gemini for empathetic AI companionship. Keep the brand name 芯云 and the model name deepseek v3.2-wj."
+  },
   "@providerDetailPageHideTooltip": {
     "description": "Tooltip on the eye icon button that hides an obscured value such as an API key or environment variable."
   },
@@ -12895,7 +12987,7 @@
     "description": "Hint explaining the body is sent only with POST, empty sends none, and Content-Type defaults to application/json unless a header overrides it."
   },
   "@providerDetailPageBalanceResultPathLabel": {
-    "description": "Label for the JSON path field used to extract the balance value from the response."
+    "description": "Label for the field that tells the account balance query how to read or calculate the displayed balance from the response JSON."
   },
   "@providerDetailPageBalanceQueryButton": {
     "description": "Button label that triggers a balance query; replaced by the querying label while loading."
@@ -17215,9 +17307,6 @@
   },
   "@localSnapshotKindRecovered": {
     "description": "Label for a copy set aside during a fault-recovery process, shown instead of the origin label."
-  },
-  "@localSnapshotCopyContentsUnknown": {
-    "description": "Shown in place of the contents summary when conversation/message counts are not yet known and require a restore to confirm."
   },
   "@localSnapshotCopyPinned": {
     "description": "Short badge/status label indicating a copy is pinned and thus kept from automatic cleanup."
@@ -25186,9 +25275,9 @@
   "@appUpdateStoreHint": {
     "description": "iOS update card subtitle."
   },
-  "appUpdateReleaseHint": "Update from the release page",
+  "appUpdateReleaseHint": "Update from the Kelivo website",
   "@appUpdateReleaseHint": {
-    "description": "Sidebar subtitle for externally installed packages."
+    "description": "Update card subtitle when the user can download an installer from the official Kelivo website."
   },
   "appUpdateDownloading": "Downloading {version}",
   "@appUpdateDownloading": {
@@ -25321,9 +25410,9 @@
   "@appUpdateResumeDownload": {
     "description": "Primary action to continue an interrupted download."
   },
-  "appUpdateReleaseLink": "Download from the release page",
+  "appUpdateReleaseLink": "Download from the Kelivo website",
   "@appUpdateReleaseLink": {
-    "description": "Link to this version on GitHub."
+    "description": "Update details button that opens the official Kelivo downloads page for a manual download."
   },
   "appUpdateManual": "Automatic installation unavailable",
   "@appUpdateManual": {
