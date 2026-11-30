@@ -7350,7 +7350,8 @@ ORDER BY m.message_order DESC LIMIT 20
             current.extrasJson,
             reasoningTokens: message.reasoningTokens,
             cacheWriteTokens: message.cacheWriteTokens,
-            finishUsage: message.finishUsage,
+            finishUsage: Value(message.finishUsage),
+            requestCount: message.requestCount,
             firstResponseMs: message.firstResponseMs,
             firstTokenMs: message.firstTokenMs,
             quotes: message.quotes,
@@ -8660,6 +8661,7 @@ ORDER BY m.message_order DESC LIMIT 20
       firstTokenMs: _tokenExtraInt(extras, _firstTokenMsExtraKey),
       reasoningTokens: _tokenExtraInt(extras, _reasoningTokensExtraKey),
       cacheWriteTokens: _tokenExtraInt(extras, _cacheWriteTokensExtraKey),
+      requestCount: _tokenExtraInt(extras, _requestCountExtraKey),
       finishUsage: extras[_finishUsageExtraKey] is Map
           ? TokenUsage.fromJson(
               Map<String, dynamic>.from(extras[_finishUsageExtraKey] as Map),
@@ -8985,7 +8987,8 @@ ORDER BY m.message_order DESC LIMIT 20
           '{}',
           reasoningTokens: message.reasoningTokens,
           cacheWriteTokens: message.cacheWriteTokens,
-          finishUsage: message.finishUsage,
+          finishUsage: Value(message.finishUsage),
+          requestCount: message.requestCount,
           firstResponseMs: message.firstResponseMs,
           firstTokenMs: message.firstTokenMs,
           quotes: message.quotes,
@@ -9044,6 +9047,7 @@ ORDER BY m.message_order DESC LIMIT 20
   static const _reasoningTokensExtraKey = 'tokens.reasoning';
   static const _cacheWriteTokensExtraKey = 'tokens.cacheWrite';
   static const _finishUsageExtraKey = 'tokens.finish';
+  static const _requestCountExtraKey = 'tokens.requests';
   static const _firstTokenMsExtraKey = 'timing.firstTokenMs';
   static const _firstResponseMsExtraKey = 'timing.firstResponseMs';
 
@@ -9070,7 +9074,8 @@ ORDER BY m.message_order DESC LIMIT 20
     String existing, {
     int? reasoningTokens,
     int? cacheWriteTokens,
-    TokenUsage? finishUsage,
+    Value<TokenUsage?> finishUsage = const Value.absent(),
+    int? requestCount,
     int? firstResponseMs,
     int? firstTokenMs,
     List<QuoteRef>? quotes,
@@ -9082,8 +9087,14 @@ ORDER BY m.message_order DESC LIMIT 20
     if (cacheWriteTokens != null) {
       extras[_cacheWriteTokensExtraKey] = cacheWriteTokens;
     }
-    if (finishUsage != null) {
-      extras[_finishUsageExtraKey] = finishUsage.toJson();
+    if (requestCount != null) extras[_requestCountExtraKey] = requestCount;
+    if (finishUsage.present) {
+      final usage = finishUsage.value;
+      if (usage == null) {
+        extras.remove(_finishUsageExtraKey);
+      } else {
+        extras[_finishUsageExtraKey] = usage.toJson();
+      }
     }
     if (firstResponseMs != null) {
       extras[_firstResponseMsExtraKey] = firstResponseMs;

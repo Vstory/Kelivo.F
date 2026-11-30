@@ -13,6 +13,7 @@ enum SettingsSearchDestination {
   theme,
   themeAdvanced,
   chatDisplay,
+  tokenUsage,
   rendering,
   behavior,
   image,
@@ -53,6 +54,7 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.themeAdvanced => l.themeAdvancedSettingsPageTitle,
     SettingsSearchDestination.chatDisplay =>
       l.displaySettingsPageChatItemDisplayTitle,
+    SettingsSearchDestination.tokenUsage => l.tokenUsageDisplayTitle,
     SettingsSearchDestination.rendering =>
       l.displaySettingsPageRenderingSettingsTitle,
     SettingsSearchDestination.behavior =>
@@ -95,6 +97,7 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.theme => LucideIcons.palette,
     SettingsSearchDestination.themeAdvanced => LucideIcons.layers,
     SettingsSearchDestination.chatDisplay => LucideIcons.messageCircle,
+    SettingsSearchDestination.tokenUsage => LucideIcons.calculator,
     SettingsSearchDestination.rendering => LucideIcons.textInitial,
     SettingsSearchDestination.behavior => LucideIcons.settings2,
     SettingsSearchDestination.image => LucideIcons.image,
@@ -131,6 +134,7 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.theme ||
     SettingsSearchDestination.themeAdvanced ||
     SettingsSearchDestination.chatDisplay ||
+    SettingsSearchDestination.tokenUsage ||
     SettingsSearchDestination.rendering ||
     SettingsSearchDestination.behavior ||
     SettingsSearchDestination.image ||
@@ -225,6 +229,8 @@ class SettingsSearchIndex {
           l.settingsPageDisplay,
         if (!desktop && destination == SettingsSearchDestination.themeAdvanced)
           l.displaySettingsPageThemeSettingsTitle,
+        if (!desktop && destination == SettingsSearchDestination.tokenUsage)
+          l.displaySettingsPageChatItemDisplayTitle,
         if (!page) destination.title(l),
       ];
       items.add(
@@ -635,9 +641,19 @@ class SettingsSearchIndex {
       keywords: 'token usage 令牌 消耗 用量',
     );
     add(
+      'tokenUsageDisplayTitle',
+      SettingsSearchDestination.tokenUsage,
+      (l) => l.tokenUsageDisplayTitle,
+      page: true,
+      targetLabel: desktop ? l.displaySettingsPageShowTokenStatsTitle : null,
+      keywords:
+          'token usage footer position cache speed cost requests 页脚 位置 缓存 速度 费用 请求次数',
+    );
+    add(
       'displaySettingsPageShowTotalTokensTitle',
-      SettingsSearchDestination.chatDisplay,
+      SettingsSearchDestination.tokenUsage,
       (l) => l.displaySettingsPageShowTotalTokensTitle,
+      targetLabel: desktop ? null : l.tokenUsageShowWholeTurn,
       keywords: 'token usage total API finish 累计 整轮 消耗 用量',
     );
     add(
