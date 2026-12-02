@@ -16,3 +16,5 @@ c2eabf0f0c692574f63d2ef57c1e156566340861:lib/core/providers/settings_provider.da
 f4836a7c0fb2770c7d8fd5f3388827a87c405441:lib/core/providers/settings_provider.dart:generic-api-key:136
 # 聊天图片移除测试用固定 UUID 作临时目录名（.kelivo-pending-chat-image-<token>），非密钥
 f55e048b04b8b8f2a55e36b24cfefe1837c1bb56:test/core/services/storage/storage_chat_image_removal_test.dart:generic-api-key:206
+# ChaCha20-Poly1305 多块流测试的固定密钥向量（32 字节 hex，与 OpenSSL 输出对照），非真实密钥
+984fcc4f51d40457480677045117ec9e2dde5731:test/core/services/backup/backup_encryption_test.dart:generic-api-key:206
