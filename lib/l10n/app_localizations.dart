@@ -10633,6 +10633,18 @@ abstract class AppLocalizations {
   /// **'Hide system title bar'**
   String get linuxHideTitleBarTitle;
 
+  /// Label for an opt-in switch in macOS display settings that changes the Kelivo app icon in the Dock with the system's light or dark appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Dock icon to system appearance'**
+  String get macosDockIconFollowsAppearance;
+
+  /// Tooltip for the macOS Dock icon switch in display settings. It explains that the icon follows the operating system appearance while the app is running.
+  ///
+  /// In en, this message translates to:
+  /// **'While Kelivo is running, its Dock icon switches between light and dark with macOS.'**
+  String get macosDockIconFollowsAppearanceDescription;
+
   /// Switch in Windows and macOS display settings controlling the visibility of the button that keeps the Kelivo window above other windows.
   ///
   /// In en, this message translates to:
@@ -30894,11 +30906,29 @@ abstract class AppLocalizations {
   /// **'Image deleted'**
   String get storageAttachmentImageDeleted;
 
-  /// Hint on the Storage Space Images page explaining how to open an image’s chat sources or delete the local photo, and what bulk cleanup removes.
+  /// Hint when usage details are enabled in the Storage Space image gallery. Describes manual selection and the per-photo chat source action.
   ///
   /// In en, this message translates to:
-  /// **'Tap an image’s chat names to view the original message or delete the local image. Clean unused removes images no longer in use.'**
+  /// **'Select photos to delete. Tap a chat name below a photo to view its original message.'**
   String get storageAttachmentImagesCleanupHint;
+
+  /// Compact toggle button beside the selection actions in the Storage Space image gallery. Shows or hides chat reference details and cleanup of unused images. The image type filters are always available.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage details'**
+  String get storageImagesShowUsage;
+
+  /// Confirmation before deleting selected images from this device. count is the number eligible for removal and chats is the number of distinct affected conversations, including forks. Chat text is retained. Keep count and chats numeric in each plural form, including one for values like 21 in Russian.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {count, plural, one{{count} local image} other{{count} local images}}? {chats, plural, =0{No chats use these images.} one{{chats} chat will show “Image deleted” in place of its pictures.} other{{chats} chats will show “Image deleted” in place of their pictures.}}'**
+  String storageImagesConfirmRemoval(int count, int chats);
+
+  /// Additional line in the image deletion confirmation when some selected images are protected or no longer match the selected files. count is the number skipped. Keep its numeric placeholder even in the one form.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} selected image will be kept.} other{{count} selected images will be kept.}}'**
+  String storageImagesKeptCount(int count);
 
   /// Storage Space notification after the original was removed but a conversation copy could not be cleaned. Cleanup is retried during attachment maintenance.
   ///
@@ -31596,6 +31626,18 @@ abstract class AppLocalizations {
   /// **'The password couldn’t be saved on this device. This backup will continue.'**
   String get backupManualPasswordNotSaved;
 
+  /// Label of the algorithm picker in backup settings. It selects the cipher for future encrypted backups and is also the picker title.
+  ///
+  /// In en, this message translates to:
+  /// **'Encryption algorithm'**
+  String get backupEncryptionAlgorithm;
+
+  /// Footer in the backup encryption algorithm picker. Explains the default and why someone might choose the faster option. Keep both algorithm names unchanged. The restore requirement applies to backups created with ChaCha20-Poly1305.
+  ///
+  /// In en, this message translates to:
+  /// **'AES-256-GCM is the default. ChaCha20-Poly1305 can speed up large backups. To restore them, use a version of Kelivo that supports ChaCha20-Poly1305.'**
+  String get backupEncryptionAlgorithmHint;
+
   /// Action in backup encryption settings to choose a new password for future external backups while keeping encryption enabled.
   ///
   /// In en, this message translates to:
@@ -32106,6 +32148,66 @@ abstract class AppLocalizations {
   /// **'Reference images must total 20 MB or less.'**
   String get creationReferenceTooLarge;
 
+  /// Label above the reference images and video frames selector in the Create video composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Image use'**
+  String get creationImageUse;
+
+  /// Model editor label for automatic routing. The protocol placeholder is the name of the creation API actually selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto · {protocol}'**
+  String creationAutoProtocol(String protocol);
+
+  /// Model editor name for a video API that accepts only a first frame. The protocol placeholder is the API name.
+  ///
+  /// In en, this message translates to:
+  /// **'{protocol} (first frame only)'**
+  String creationProtocolFirstFrameOnly(String protocol);
+
+  /// Hint below the creation API selector for a Seedance model using a generic video gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'The name suggests a Seedance model'**
+  String get creationSeedanceProtocolHint;
+
+  /// Action in the model editor to explicitly select the Ark / Seedance video API for a custom gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Ark / Seedance'**
+  String get creationSwitchToArk;
+
+  /// Hint beside the Undo action after selecting the Ark video API on a custom gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Using Ark / Seedance. Your gateway must support the Ark API.'**
+  String get creationArkRelayHint;
+
+  /// Hint under the display name of an Ark endpoint whose model family is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the model name, such as Seedance 2.5, to identify this endpoint.'**
+  String get creationArkEndpointNameHint;
+
+  /// Confirmation below the display name of an Ark endpoint. The model placeholder is the recognized model family.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized from the name as {model}'**
+  String creationArkEndpointRecognized(String model);
+
+  /// Help for the maximum number of ordinary reference images a video model can use independently of first and last frames.
+  ///
+  /// In en, this message translates to:
+  /// **'Set to zero to hide reference image mode for this video model.'**
+  String get creationVideoReferenceLimitHelp;
+
+  /// Tooltip for the number of images kept in the inactive video image mode. The count placeholder is the number of retained images.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} images kept'**
+  String creationKeptImageCount(int count);
+
   /// Provider model settings field that selects the wire protocol used for this model in the image or video creation workbench.
   ///
   /// In en, this message translates to:
@@ -32316,6 +32418,18 @@ abstract class AppLocalizations {
   /// **'Copy prompt'**
   String get creationCopyPrompt;
 
+  /// Short menu label on an image or generation batch in Creation. Inputs are the original prompt, reference images and compatible settings placed in the current draft for editing before generating again.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse inputs'**
+  String get creationReuseSettings;
+
+  /// Message after reusing an image generation when some original references are missing or have no matching input field on the selected model. The other inputs have already been placed in the draft. {count} is the number of skipped images.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One reference image could not be added to the draft.} other{{count} reference images could not be added to the draft.}}'**
+  String creationReuseSkippedReferences(int count);
+
   /// Save a creation to a local file or the photo library.
   ///
   /// In en, this message translates to:
@@ -32435,6 +32549,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image size'**
   String get creationImageSize;
+
+  /// Image size option in Creation for entering exact output dimensions in pixels.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size'**
+  String get creationCustomImageSize;
+
+  /// Placeholder in the Creation custom image size field. Both numbers are pixel dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Width × height, e.g. 1536×864'**
+  String get creationCustomImageSizeHint;
+
+  /// Validation message under a custom GPT Image size in Creation when its shape or pixel budget is unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Use multiples of 16, up to 3840 px per side and 8,294,400 pixels total. The ratio must be between 1:3 and 3:1. Still images need at least 655,360 pixels.'**
+  String get creationInvalidImageSize;
+
+  /// Rendering quality option for GPT Image in Creation, above High and below Max.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra high'**
+  String get creationExtraHighQuality;
+
+  /// Highest rendering quality option for GPT Image in Creation.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get creationMaxQuality;
+
+  /// Percentage slider for JPEG or WebP compression in Creation.
+  ///
+  /// In en, this message translates to:
+  /// **'Output compression'**
+  String get creationOutputCompression;
+
+  /// Number of animation frames to generate for GIF output in Creation.
+  ///
+  /// In en, this message translates to:
+  /// **'GIF frames'**
+  String get creationGifFrameCount;
+
+  /// Delay in milliseconds between frames of an animated GIF in Creation.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame duration (ms)'**
+  String get creationGifFrameDuration;
+
+  /// Controls the upstream GPT Image moderation level for generation or editing in Creation.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation level'**
+  String get creationImageModeration;
+
+  /// Switch in Creation allowing supported Gemini image models to look up current information with Google Search.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Search'**
+  String get creationGoogleSearch;
+
+  /// Label for selecting the response modalities of a Gemini image model in Creation.
+  ///
+  /// In en, this message translates to:
+  /// **'Response content'**
+  String get creationImageResponse;
+
+  /// Gemini response option in Creation requesting images alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Images only'**
+  String get creationImagesOnly;
+
+  /// Gemini response option in Creation requesting images and accompanying text.
+  ///
+  /// In en, this message translates to:
+  /// **'Images and text'**
+  String get creationImagesAndText;
 
   /// Image rendering quality control in the creation generation options.
   ///
@@ -32945,6 +33137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop to add reference images'**
   String get creationReferenceDrop;
+
+  /// Drop target on the desktop Create page when adding an image will fill the empty last frame of a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop to set the last frame'**
+  String get creationLastFrameDrop;
 
   /// Drag overlay in video mode when dropping a first-frame image.
   ///

@@ -15,8 +15,10 @@ import '../../../core/models/model_spec.dart';
 import '../../../utils/sandbox_path_resolver.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/api/chat_api_service.dart';
-import '../../../core/services/api/chat_api_helpers.dart' show apiModelId;
+import '../../../core/services/api/chat_api_helpers.dart'
+    show apiModelId, customBody;
 import '../../../core/services/media/adapters/fal_media.dart';
+import '../../../core/services/media/adapters/openai_images.dart';
 import '../../../core/services/media/fal_model_discovery.dart';
 import '../../../core/services/media/media_adapter_resolver.dart';
 import '../../../core/services/media/media_generation_runner.dart';
@@ -33,6 +35,12 @@ enum CreationReferenceResult {
   unsupported,
   empty,
 }
+
+typedef _ImageFormats = ({
+  List<String> choices,
+  String? selected,
+  String? output,
+});
 
 class CreationDraft {
   const CreationDraft({
@@ -399,7 +407,12 @@ class MediaCreationController extends ChangeNotifier {
     final refs = imageReferences(topicId).length;
     final inputs = _currentFalInputs(choice);
     return inputs == null
-        ? choice.capabilities.outputLimit(refs)
+        ? choice.capabilities.outputLimit(
+            refs,
+            format: choice.capabilities.generationOnlyFormats.isEmpty
+                ? null
+                : _formatsFor(topicId).output,
+          )
         : FalMediaAdapter.requestLimit(choice.capabilities, refs, inputs);
   }
 
@@ -413,12 +426,14 @@ class MediaCreationController extends ChangeNotifier {
         : _currentOptions.count;
   }
 
+  bool framesLockRatio(String? topicId) =>
+      model?.capabilities.framesUseAutomaticRatio == true &&
+      showsFrames(topicId) &&
+      frame(topicId, MediaReferenceRole.firstFrame) != null;
+
   List<String> ratiosFor(String? topicId) {
     final caps = model?.capabilities;
-    if (caps == null ||
-        (caps.framesUseAutomaticRatio &&
-            showsFrames(topicId) &&
-            frame(topicId, MediaReferenceRole.firstFrame) != null)) {
+    if (caps == null || framesLockRatio(topicId)) {
       return const ['auto'];
     }
     return caps.ratiosFor(resolutionFor(topicId));
@@ -430,6 +445,66 @@ class MediaCreationController extends ChangeNotifier {
         ? _currentOptions.ratio
         : ratios.firstOrNull ?? 'auto';
   }
+
+  List<String> imageSizesFor(MediaModelChoice choice, String ratio) {
+    final saved = _currentOptions;
+    final selected = saved.parameters[choice.key]?['size'];
+    return choice.capabilities.sizesForRatio(
+      ratio,
+      selectedSize: saved.model == choice.key ? selected : null,
+    );
+  }
+
+  List<String> imageFormatsFor(String? topicId) => _formatsFor(topicId).choices;
+
+  _ImageFormats _formatsFor(String? topicId) {
+    final choice = model;
+    if (choice == null) {
+      return const (choices: [], selected: null, output: null);
+    }
+    return _resolveFormats(
+      choice,
+      parameters,
+      hasReferences: imageReferences(topicId).isNotEmpty,
+      extra: extraParameters,
+    );
+  }
+
+  static _ImageFormats _resolveFormats(
+    MediaModelChoice choice,
+    Map<String, dynamic> draft, {
+    required bool hasReferences,
+    required Map<String, dynamic>? extra,
+  }) {
+    final caps = choice.capabilities;
+    // These two scalar fields follow the same precedence as the outgoing request.
+    final settings = {
+      if (caps.supportsTransparent) 'background': draft['background'],
+      ...customBody(choice.provider, choice.spec.id),
+      ...MediaAdapterResolver.overrides(choice.provider, choice.spec.id).extra,
+      ...?extra,
+    };
+    final choices = caps.formatsFor(
+      editing: caps.usesReferenceImages && hasReferences,
+      transparent: settings['background'] == 'transparent',
+    );
+    final format = draft['format'];
+    final selected = format is String && choices.contains(format)
+        ? format
+        : null;
+    settings.putIfAbsent('output_format', () => selected);
+    return (
+      choices: choices,
+      selected: selected,
+      output: OpenAiImagesAdapter.outputFormat(settings),
+    );
+  }
+
+  String? customImageSizeFor(String? topicId) =>
+      OpenAiImagesAdapter.customDimensions(
+        parameters['customSize'],
+        gif: _formatsFor(topicId).output == 'gif',
+      );
 
   bool canFetchFalSettings(MediaModelChoice choice) =>
       choice.provider.usesOfficialFalQueue &&
@@ -484,11 +559,19 @@ class MediaCreationController extends ChangeNotifier {
   List<MediaParameter> platformOptionsFor(String? topicId) {
     final options =
         model?.capabilities.platformOptions ?? const <MediaParameter>[];
-    if (!showsFrames(topicId) ||
-        frame(topicId, MediaReferenceRole.lastFrame) == null) {
-      return options;
-    }
-    return options.where((p) => p.availableWithLastFrame).toList();
+    final hasLastFrame =
+        showsFrames(topicId) &&
+        frame(topicId, MediaReferenceRole.lastFrame) != null;
+    final format = options.any((p) => p.outputFormats.isNotEmpty)
+        ? _formatsFor(topicId).output
+        : null;
+    return options
+        .where(
+          (p) =>
+              (!hasLastFrame || p.availableWithLastFrame) &&
+              (p.outputFormats.isEmpty || p.outputFormats.contains(format)),
+        )
+        .toList();
   }
 
   List<int> durationsFor(String? topicId) =>
@@ -536,6 +619,7 @@ class MediaCreationController extends ChangeNotifier {
   }
 
   void selectRatio(String value) => _updateOptions(ratio: value);
+
   void selectCount(int value) {
     final count = value.clamp(1, MediaGenerationRunner.maxCount);
     final choice = model;
@@ -565,17 +649,31 @@ class MediaCreationController extends ChangeNotifier {
       _currentOptions.parameters[model?.key] ?? const {};
 
   void setParameter(String field, Object? value) {
-    final key = model?.key;
-    if (key == null) return;
+    final selected = model;
+    if (selected == null) return;
+    final key = selected.key;
     final update = {...parameters};
     if (value == null || value == '') {
       update.remove(field);
     } else {
       update[field] = value;
     }
-    final selected = model;
+    if (field == 'background' &&
+        value == 'transparent' &&
+        const {'jpeg', 'svg', 'gif'}.contains(update['format'])) {
+      final choices = _resolveFormats(
+        selected,
+        update,
+        hasReferences: false,
+        extra: extraParameters,
+      ).choices;
+      if (!choices.contains(update['format'])) {
+        update['format'] = choices.contains('png')
+            ? 'png'
+            : choices.firstOrNull;
+      }
+    }
     if (field == 'fal:background' &&
-        selected != null &&
         FalMediaAdapter.transparentEdit(selected.spec.upstreamId, {
           'background': value,
         })) {
@@ -637,6 +735,23 @@ class MediaCreationController extends ChangeNotifier {
         (caps.requiresFirstFrame || draftFor(topicId).videoFrames);
   }
 
+  bool addsImagesAsFrames(String? topicId) =>
+      mode == MediaMode.video &&
+      (model?.capabilities.usesReferenceImages != true || showsFrames(topicId));
+
+  MediaReferenceRole? nextImageFrame(String? topicId) {
+    if (!addsImagesAsFrames(topicId)) return null;
+    final caps = model?.capabilities;
+    if (caps != null &&
+        caps.usesReferenceImages &&
+        caps.frameRoles.contains(MediaReferenceRole.lastFrame) &&
+        frame(topicId, MediaReferenceRole.firstFrame) != null &&
+        frame(topicId, MediaReferenceRole.lastFrame) == null) {
+      return MediaReferenceRole.lastFrame;
+    }
+    return MediaReferenceRole.firstFrame;
+  }
+
   MediaReference? frame(String? topicId, MediaReferenceRole role) =>
       draftFor(topicId).references.where((ref) => ref.role == role).firstOrNull;
 
@@ -662,7 +777,8 @@ class MediaCreationController extends ChangeNotifier {
     String? topicId,
     MediaCapabilities caps,
   ) => [
-    if (caps.usesReferenceImages) ...imageReferences(topicId),
+    if (caps.usesReferenceImages && !showsFrames(topicId))
+      ...imageReferences(topicId),
     if (mode == MediaMode.video && showsFrames(topicId))
       for (final role in caps.frameRoles)
         if (frame(topicId, role) case final value?) value,
@@ -687,6 +803,9 @@ class MediaCreationController extends ChangeNotifier {
         _deletingTopics.contains(topicId) ||
         ratiosFor(topicId).isEmpty ||
         extra == null ||
+        (options['size'] == 'custom' &&
+            caps.sizes.contains('custom') &&
+            customImageSizeFor(topicId) == null) ||
         (caps.supportsSeed &&
             options['seed'] != null &&
             int.tryParse(options['seed'].toString()) == null)) {
@@ -755,7 +874,8 @@ class MediaCreationController extends ChangeNotifier {
         }
       }
     }
-    if (mode == MediaMode.image || caps.usesReferenceImages) {
+    if (mode == MediaMode.image ||
+        caps.usesReferenceImages && !showsFrames(topicId)) {
       final limits = caps.referenceLimits(parameters);
       return refs.length >= limits.min && refs.length <= limits.max;
     }
@@ -773,8 +893,8 @@ class MediaCreationController extends ChangeNotifier {
     if (paths.isEmpty) return CreationReferenceResult.empty;
     final caps = model?.capabilities;
     if (caps == null) return CreationReferenceResult.unsupported;
-    if (mode == MediaMode.video && !caps.usesReferenceImages) {
-      final role = frameRole ?? MediaReferenceRole.firstFrame;
+    final role = frameRole ?? nextImageFrame(topicId);
+    if (mode == MediaMode.video && role != null) {
       if (!caps.frameRoles.contains(role)) {
         return CreationReferenceResult.unsupported;
       }
@@ -819,6 +939,135 @@ class MediaCreationController extends ChangeNotifier {
     _drafts[topicId] = draftFor(topicId).copyWith(prompt: value);
   }
 
+  /// Replaces the visible draft with a past image request and returns the
+  /// number of reference images that could not be restored.
+  int reuseImageSettings(String? topicId, String batchId) {
+    final source = batch(batchId);
+    if (source == null || source.mode != MediaMode.image) {
+      throw StateError('Image generation is unavailable');
+    }
+    final request = MediaRequest.fromBatch(source);
+    _mode = MediaMode.image;
+    final selected = model;
+    final references = <MediaReference>[];
+    final platformImages = <(String, String), String>{};
+    for (final ref in request.references) {
+      if (ref.unavailable || !SandboxPathResolver.localFileExists(ref.path)) {
+        continue;
+      }
+      if (ref.role == MediaReferenceRole.image) {
+        references.add(ref);
+      } else if (ref.role == MediaReferenceRole.platform &&
+          selected != null &&
+          selected.capabilities.platformOptions.any(
+            (field) =>
+                field.type == MediaParameterType.image &&
+                field.key == ref.parameterKey,
+          )) {
+        platformImages[(selected.key, ref.parameterKey!)] = ref.path;
+      }
+    }
+    _drafts[topicId] = const CreationDraft().copyWith(
+      prompt: request.prompt,
+      references: references,
+      platformImages: platformImages,
+    );
+    final caps = selected?.capabilities;
+    final resolution =
+        caps != null && caps.resolutions.contains(request.resolution)
+        ? request.resolution
+        : resolutionFor(topicId);
+    final ratios = caps?.ratiosFor(resolution);
+    final ratio = ratios == null || ratios.contains(request.aspectRatio)
+        ? request.aspectRatio
+        : ratios.firstOrNull ?? 'auto';
+    _updateOptions(
+      ratio: ratio,
+      resolution: resolution,
+      count: request.count.clamp(1, MediaGenerationRunner.maxCount),
+      parameters: {
+        ..._currentOptions.parameters,
+        if (selected != null)
+          selected.key: _reusedImageParameters(
+            request,
+            selected,
+            ratio,
+            editing: references.isNotEmpty,
+            sameModel:
+                selected.provider.id == source.providerId &&
+                selected.spec.id == source.modelId,
+          ),
+      },
+    );
+    return request.references.length -
+        references.length -
+        platformImages.length;
+  }
+
+  static Map<String, dynamic> _reusedImageParameters(
+    MediaRequest request,
+    MediaModelChoice choice,
+    String ratio, {
+    required bool editing,
+    required bool sameModel,
+  }) {
+    final previous = request.parameters;
+    final caps = choice.capabilities;
+    final extra = sameModel && previous['extra'] is Map<String, dynamic>
+        ? previous['extra'] as Map<String, dynamic>
+        : null;
+    final formats = _resolveFormats(
+      choice,
+      previous,
+      hasReferences: editing,
+      extra: extra,
+    );
+    final size = previous['size'];
+    final sizes = caps.sizesForRatio(ratio);
+    final customSize = sizes.contains('custom') && !sizes.contains(size)
+        ? OpenAiImagesAdapter.customDimensions(
+            size,
+            gif: formats.output == 'gif',
+          )
+        : null;
+    final options = <String, dynamic>{
+      if (customSize != null) ...{
+        'size': 'custom',
+        'customSize': customSize,
+      } else if (size != 'custom' && sizes.contains(size))
+        'size': size,
+      if (caps.qualities.contains(previous['quality']))
+        'quality': previous['quality'],
+      if (formats.selected case final format?) 'format': format,
+      if (caps.supportsTransparent && previous['background'] is String)
+        'background': previous['background'],
+      if (caps.supportsSeed && previous['seed'] is int)
+        'seed': previous['seed'],
+      if (caps.supportsNegativePrompt && request.negativePrompt != null)
+        'negativePrompt': request.negativePrompt,
+      if (extra != null && extra.isNotEmpty) 'extra': jsonEncode(extra),
+    };
+    for (final field in caps.platformOptions) {
+      final value = previous[field.storageKey];
+      if (value == null ||
+          field.type == MediaParameterType.image ||
+          field.readOnly ||
+          field.constant ||
+          field.outputFormats.isNotEmpty &&
+              !field.outputFormats.contains(formats.output)) {
+        continue;
+      }
+      final draft = switch (field.type) {
+        MediaParameterType.array ||
+        MediaParameterType.object ||
+        MediaParameterType.json => jsonEncode(value),
+        _ => value,
+      };
+      if (field.acceptsDraft(draft)) options[field.storageKey] = draft;
+    }
+    return options;
+  }
+
   List<String> enhancementReferencePaths(String? topicId) {
     final caps = model?.capabilities;
     if (caps == null) return const [];
@@ -850,6 +1099,8 @@ class MediaCreationController extends ChangeNotifier {
     if (text.isEmpty && caps.requiresPrompt) return null;
     final prompt = text.isEmpty ? choice.spec.displayName : text;
     final options = parameters;
+    final ratio = ratioFor(topicId);
+    final sizes = imageSizesFor(choice, ratio);
     final request = MediaRequest(
       modelId: choice.spec.id,
       mode: mode,
@@ -861,16 +1112,18 @@ class MediaCreationController extends ChangeNotifier {
           ? (options['negativePrompt'] as String).trim()
           : null,
       count: count,
-      aspectRatio: ratioFor(topicId),
+      aspectRatio: ratio,
       durationSec: durationFor(topicId),
       resolution: resolutionFor(topicId),
       references: _effectiveReferences(topicId, caps),
       parameters: {
-        if (caps.sizes.contains(options['size'])) 'size': options['size'],
+        if (sizes.contains(options['size']))
+          'size': options['size'] == 'custom'
+              ? customImageSizeFor(topicId)
+              : options['size'],
         if (caps.qualities.contains(options['quality']))
           'quality': options['quality'],
-        if (caps.formats.contains(options['format']))
-          'format': options['format'],
+        if (_formatsFor(topicId).selected case final format?) 'format': format,
         if (caps.supportsTransparent && options['background'] is String)
           'background': options['background'],
         if (caps.supportsSeed && options['seed'] != null)
@@ -910,7 +1163,19 @@ class MediaCreationController extends ChangeNotifier {
               )
             : null,
       );
-      if (identical(_drafts[topicId], draft)) _drafts.remove(topicId);
+      if (identical(_drafts[topicId], draft)) {
+        _drafts.remove(topicId);
+        final sent = request.references.toSet();
+        final retained = draft.references
+            .where((ref) => !sent.contains(ref))
+            .toList();
+        if (retained.isNotEmpty) {
+          _drafts[id] = CreationDraft(
+            references: retained,
+            videoFrames: draft.videoFrames,
+          );
+        }
+      }
       _submitted(id, ticket);
       if (topicId == null && titleSource != null) {
         unawaited(_nameTopic(id, prompt, promptTitle, titleSource));
@@ -1168,13 +1433,35 @@ class MediaCreationController extends ChangeNotifier {
     String? resolution,
     Map<String, Map<String, dynamic>>? parameters,
   }) {
+    final previous = _currentOptions;
+    final choice = model;
+    final key = modelKey ?? choice?.key;
+    // Exact dimensions also take precedence when restoring settings from history.
+    final nextRatio = parameters?[key]?['size'] == 'custom'
+        ? 'auto'
+        : ratio ?? previous.ratio;
+    var nextParameters = parameters ?? previous.parameters;
+    // The ratio is shared across models, but each model remembers its own size.
+    if (choice != null &&
+        (key != previous.model || nextRatio != previous.ratio)) {
+      final options = nextParameters[choice.key];
+      final preset = choice.capabilities.imageSizePresets[options?['size']];
+      if (options != null &&
+          (preset != null && !preset.containsKey(ratio ?? ratioFor(null)) ||
+              options['size'] == 'custom' && nextRatio != 'auto')) {
+        nextParameters = {
+          ...nextParameters,
+          choice.key: {...options}..remove('size'),
+        };
+      }
+    }
     _options[_mode] = (
-      model: modelKey ?? model?.key,
-      ratio: ratio ?? _currentOptions.ratio,
-      count: count ?? _currentOptions.count,
-      duration: duration ?? _currentOptions.duration,
-      resolution: resolution ?? _currentOptions.resolution,
-      parameters: parameters ?? _currentOptions.parameters,
+      model: key,
+      ratio: nextRatio,
+      count: count ?? previous.count,
+      duration: duration ?? previous.duration,
+      resolution: resolution ?? previous.resolution,
+      parameters: nextParameters,
     );
     notifyListeners();
     unawaited(

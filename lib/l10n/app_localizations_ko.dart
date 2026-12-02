@@ -5749,6 +5749,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linuxHideTitleBarTitle => '시스템 제목 표시줄 숨기기';
 
   @override
+  String get macosDockIconFollowsAppearance => 'Dock 아이콘을 시스템 외관에 맞추기';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'Kelivo가 실행되는 동안 Dock 아이콘이 macOS에 따라 라이트와 다크 사이에서 전환됩니다.';
+
+  @override
   String get desktopShowWindowPinButton => '창 고정 버튼 표시';
 
   @override
@@ -17098,7 +17105,36 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storageAttachmentImagesCleanupHint =>
-      '이미지의 채팅 이름을 탭하면 원본 메시지를 보거나 로컬 이미지를 삭제할 수 있습니다. 사용하지 않는 항목 정리는 더 이상 사용되지 않는 이미지를 삭제합니다.';
+      '삭제할 사진을 선택하세요. 사진 아래의 대화 이름을 탭하면 원본 메시지를 볼 수 있습니다.';
+
+  @override
+  String get storageImagesShowUsage => '사용 내역';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other: '$chats개의 대화에서 사진 대신 “이미지 삭제됨”이 표시됩니다.',
+      zero: '이 이미지를 사용하는 대화가 없습니다.',
+    );
+    return '로컬 이미지 $_temp0를 삭제하시겠습니까? $_temp1';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개',
+    );
+    return '선택한 이미지 $_temp0는 유지됩니다.';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending =>
@@ -17520,6 +17556,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 기기에 비밀번호를 저장하지 못했습니다. 이번 백업은 계속 진행됩니다.';
 
   @override
+  String get backupEncryptionAlgorithm => '암호화 알고리즘';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      'AES-256-GCM이 기본값입니다. ChaCha20-Poly1305를 선택하면 대용량 백업 속도를 높일 수 있으며, 복원 시 해당 알고리즘을 지원하는 Kelivo 버전이 필요합니다.';
+
+  @override
   String get backupEncryptionChangePassword => '백업 비밀번호 변경';
 
   @override
@@ -17790,6 +17833,47 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creationReferenceTooLarge => '참조 이미지의 총 크기는 20 MB 이하여야 합니다.';
 
   @override
+  String get creationImageUse => '이미지 용도';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return '자동 · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol(첫 프레임만)';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint => '이름이 Seedance 모델처럼 보입니다';
+
+  @override
+  String get creationSwitchToArk => 'Ark / Seedance 사용';
+
+  @override
+  String get creationArkRelayHint =>
+      'Ark / Seedance를 사용 중입니다. 게이트웨이가 Ark API를 지원해야 합니다.';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      'Seedance 2.5와 같은 모델 이름을 입력하여 이 엔드포인트를 식별하세요.';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return '이름에서 $model(으)로 인식됨';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp =>
+      '0으로 설정하면 이 비디오 모델의 참조 이미지 모드가 숨겨집니다.';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return '이미지 $count장 유지됨';
+  }
+
+  @override
   String get creationApiProtocol => '생성 API 프로토콜';
 
   @override
@@ -17903,6 +17987,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creationCopyPrompt => '프롬프트 복사';
 
   @override
+  String get creationReuseSettings => '입력 재사용';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개의 참조 이미지를 초안에 추가하지 못했습니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get creationSaveImage => '이미지 저장';
 
   @override
@@ -17987,6 +18084,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creationImageSize => '이미지 크기';
+
+  @override
+  String get creationCustomImageSize => '사용자 지정 크기';
+
+  @override
+  String get creationCustomImageSizeHint => '너비 × 높이, 예: 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      '각 변은 16의 배수여야 하며 최대 3840px, 총 픽셀 수는 최대 8,294,400픽셀입니다. 가로세로 비율은 1:3에서 3:1 사이여야 합니다. 정지 이미지는 최소 655,360픽셀이 필요합니다.';
+
+  @override
+  String get creationExtraHighQuality => '매우 높음';
+
+  @override
+  String get creationMaxQuality => '최대';
+
+  @override
+  String get creationOutputCompression => '출력 압축률';
+
+  @override
+  String get creationGifFrameCount => 'GIF 프레임 수';
+
+  @override
+  String get creationGifFrameDuration => '프레임 길이(ms)';
+
+  @override
+  String get creationImageModeration => '검열 수준';
+
+  @override
+  String get creationGoogleSearch => 'Google 검색';
+
+  @override
+  String get creationImageResponse => '응답 내용';
+
+  @override
+  String get creationImagesOnly => '이미지만';
+
+  @override
+  String get creationImagesAndText => '이미지와 텍스트';
 
   @override
   String get creationQuality => '품질';
@@ -18256,6 +18393,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creationReferenceDrop => '놓아서 참조 이미지 추가';
+
+  @override
+  String get creationLastFrameDrop => '마지막 프레임으로 설정하려면 놓으세요';
 
   @override
   String get creationFirstFrameDrop => '놓아서 첫 프레임 설정';

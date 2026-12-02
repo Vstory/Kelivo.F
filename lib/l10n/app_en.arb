@@ -2927,6 +2927,14 @@
   "displaySettingsPageThemeColorTitle": "Theme Color",
   "desktopSettingsFontsTitle": "Fonts",
   "linuxHideTitleBarTitle": "Hide system title bar",
+  "macosDockIconFollowsAppearance": "Match Dock icon to system appearance",
+  "@macosDockIconFollowsAppearance": {
+    "description": "Label for an opt-in switch in macOS display settings that changes the Kelivo app icon in the Dock with the system's light or dark appearance."
+  },
+  "macosDockIconFollowsAppearanceDescription": "While Kelivo is running, its Dock icon switches between light and dark with macOS.",
+  "@macosDockIconFollowsAppearanceDescription": {
+    "description": "Tooltip for the macOS Dock icon switch in display settings. It explains that the icon follows the operating system appearance while the app is running."
+  },
   "desktopShowWindowPinButton": "Show window pin button",
   "@desktopShowWindowPinButton": {
     "description": "Switch in Windows and macOS display settings controlling the visibility of the button that keeps the Kelivo window above other windows."
@@ -22897,9 +22905,26 @@
   "@storageAttachmentImageDeleted": {
     "description": "Placeholder shown in a chat at the position of a local image the user explicitly deleted in Storage Space."
   },
-  "storageAttachmentImagesCleanupHint": "Tap an image’s chat names to view the original message or delete the local image. Clean unused removes images no longer in use.",
+  "storageAttachmentImagesCleanupHint": "Select photos to delete. Tap a chat name below a photo to view its original message.",
   "@storageAttachmentImagesCleanupHint": {
-    "description": "Hint on the Storage Space Images page explaining how to open an image’s chat sources or delete the local photo, and what bulk cleanup removes."
+    "description": "Hint when usage details are enabled in the Storage Space image gallery. Describes manual selection and the per-photo chat source action."
+  },
+  "storageImagesShowUsage": "Usage details",
+  "@storageImagesShowUsage": {
+    "description": "Compact toggle button beside the selection actions in the Storage Space image gallery. Shows or hides chat reference details and cleanup of unused images. The image type filters are always available."
+  },
+  "storageImagesConfirmRemoval": "Delete {count, plural, one{{count} local image} other{{count} local images}}? {chats, plural, =0{No chats use these images.} one{{chats} chat will show “Image deleted” in place of its pictures.} other{{chats} chats will show “Image deleted” in place of their pictures.}}",
+  "@storageImagesConfirmRemoval": {
+    "description": "Confirmation before deleting selected images from this device. count is the number eligible for removal and chats is the number of distinct affected conversations, including forks. Chat text is retained. Keep count and chats numeric in each plural form, including one for values like 21 in Russian.",
+    "placeholders": {
+      "count": {"type": "int"},
+      "chats": {"type": "int"}
+    }
+  },
+  "storageImagesKeptCount": "{count, plural, one{{count} selected image will be kept.} other{{count} selected images will be kept.}}",
+  "@storageImagesKeptCount": {
+    "description": "Additional line in the image deletion confirmation when some selected images are protected or no longer match the selected files. count is the number skipped. Keep its numeric placeholder even in the one form.",
+    "placeholders": {"count": {"type": "int"}}
   },
   "storageAttachmentImageCopiesPending": "Image deleted. Kelivo will retry cleaning up its conversation copies.",
   "@storageAttachmentImageCopiesPending": {
@@ -23439,6 +23464,14 @@
   "@backupManualPasswordNotSaved": {
     "description": "Notice when the user chose to remember the password during a manual backup but secure storage failed. The current backup still uses the password they entered."
   },
+  "backupEncryptionAlgorithm": "Encryption algorithm",
+  "@backupEncryptionAlgorithm": {
+    "description": "Label of the algorithm picker in backup settings. It selects the cipher for future encrypted backups and is also the picker title."
+  },
+  "backupEncryptionAlgorithmHint": "AES-256-GCM is the default. ChaCha20-Poly1305 can speed up large backups. To restore them, use a version of Kelivo that supports ChaCha20-Poly1305.",
+  "@backupEncryptionAlgorithmHint": {
+    "description": "Footer in the backup encryption algorithm picker. Explains the default and why someone might choose the faster option. Keep both algorithm names unchanged. The restore requirement applies to backups created with ChaCha20-Poly1305."
+  },
   "backupEncryptionChangePassword": "Change backup password",
   "@backupEncryptionChangePassword": {
     "description": "Action in backup encryption settings to choose a new password for future external backups while keeping encryption enabled."
@@ -23789,6 +23822,66 @@
   "@creationAddReference": {
     "description": "Accessible label for the creation composer action that selects an image file as a reference."
   },
+  "creationImageUse": "Image use",
+  "@creationImageUse": {
+    "description": "Label above the reference images and video frames selector in the Create video composer."
+  },
+  "creationAutoProtocol": "Auto · {protocol}",
+  "@creationAutoProtocol": {
+    "description": "Model editor label for automatic routing. The protocol placeholder is the name of the creation API actually selected.",
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      }
+    }
+  },
+  "creationProtocolFirstFrameOnly": "{protocol} (first frame only)",
+  "@creationProtocolFirstFrameOnly": {
+    "description": "Model editor name for a video API that accepts only a first frame. The protocol placeholder is the API name.",
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      }
+    }
+  },
+  "creationSeedanceProtocolHint": "The name suggests a Seedance model",
+  "@creationSeedanceProtocolHint": {
+    "description": "Hint below the creation API selector for a Seedance model using a generic video gateway."
+  },
+  "creationSwitchToArk": "Use Ark / Seedance",
+  "@creationSwitchToArk": {
+    "description": "Action in the model editor to explicitly select the Ark / Seedance video API for a custom gateway."
+  },
+  "creationArkRelayHint": "Using Ark / Seedance. Your gateway must support the Ark API.",
+  "@creationArkRelayHint": {
+    "description": "Hint beside the Undo action after selecting the Ark video API on a custom gateway."
+  },
+  "creationArkEndpointNameHint": "Enter the model name, such as Seedance 2.5, to identify this endpoint.",
+  "@creationArkEndpointNameHint": {
+    "description": "Hint under the display name of an Ark endpoint whose model family is unknown."
+  },
+  "creationArkEndpointRecognized": "Recognized from the name as {model}",
+  "@creationArkEndpointRecognized": {
+    "description": "Confirmation below the display name of an Ark endpoint. The model placeholder is the recognized model family.",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "creationVideoReferenceLimitHelp": "Set to zero to hide reference image mode for this video model.",
+  "@creationVideoReferenceLimitHelp": {
+    "description": "Help for the maximum number of ordinary reference images a video model can use independently of first and last frames."
+  },
+  "creationKeptImageCount": "{count} images kept",
+  "@creationKeptImageCount": {
+    "description": "Tooltip for the number of images kept in the inactive video image mode. The count placeholder is the number of retained images.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "creationApiProtocol": "Creation API protocol",
   "@creationApiProtocol": {
     "description": "Provider model settings field that selects the wire protocol used for this model in the image or video creation workbench."
@@ -23934,6 +24027,19 @@
   "@creationCopyPrompt": {
     "description": "Copies the prompt of a media generation to the clipboard."
   },
+  "creationReuseSettings": "Reuse inputs",
+  "@creationReuseSettings": {
+    "description": "Short menu label on an image or generation batch in Creation. Inputs are the original prompt, reference images and compatible settings placed in the current draft for editing before generating again."
+  },
+  "creationReuseSkippedReferences": "{count, plural, one{One reference image could not be added to the draft.} other{{count} reference images could not be added to the draft.}}",
+  "@creationReuseSkippedReferences": {
+    "description": "Message after reusing an image generation when some original references are missing or have no matching input field on the selected model. The other inputs have already been placed in the draft. {count} is the number of skipped images.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "creationSaveImage": "Save image",
   "@creationSaveImage": {
     "description": "Save a creation to a local file or the photo library."
@@ -24038,6 +24144,58 @@
   "creationImageSize": "Image size",
   "@creationImageSize": {
     "description": "Image size control in the creation generation options."
+  },
+  "creationCustomImageSize": "Custom size",
+  "@creationCustomImageSize": {
+    "description": "Image size option in Creation for entering exact output dimensions in pixels."
+  },
+  "creationCustomImageSizeHint": "Width × height, e.g. 1536×864",
+  "@creationCustomImageSizeHint": {
+    "description": "Placeholder in the Creation custom image size field. Both numbers are pixel dimensions."
+  },
+  "creationInvalidImageSize": "Use multiples of 16, up to 3840 px per side and 8,294,400 pixels total. The ratio must be between 1:3 and 3:1. Still images need at least 655,360 pixels.",
+  "@creationInvalidImageSize": {
+    "description": "Validation message under a custom GPT Image size in Creation when its shape or pixel budget is unsupported."
+  },
+  "creationExtraHighQuality": "Extra high",
+  "@creationExtraHighQuality": {
+    "description": "Rendering quality option for GPT Image in Creation, above High and below Max."
+  },
+  "creationMaxQuality": "Max",
+  "@creationMaxQuality": {
+    "description": "Highest rendering quality option for GPT Image in Creation."
+  },
+  "creationOutputCompression": "Output compression",
+  "@creationOutputCompression": {
+    "description": "Percentage slider for JPEG or WebP compression in Creation."
+  },
+  "creationGifFrameCount": "GIF frames",
+  "@creationGifFrameCount": {
+    "description": "Number of animation frames to generate for GIF output in Creation."
+  },
+  "creationGifFrameDuration": "Frame duration (ms)",
+  "@creationGifFrameDuration": {
+    "description": "Delay in milliseconds between frames of an animated GIF in Creation."
+  },
+  "creationImageModeration": "Moderation level",
+  "@creationImageModeration": {
+    "description": "Controls the upstream GPT Image moderation level for generation or editing in Creation."
+  },
+  "creationGoogleSearch": "Google Search",
+  "@creationGoogleSearch": {
+    "description": "Switch in Creation allowing supported Gemini image models to look up current information with Google Search."
+  },
+  "creationImageResponse": "Response content",
+  "@creationImageResponse": {
+    "description": "Label for selecting the response modalities of a Gemini image model in Creation."
+  },
+  "creationImagesOnly": "Images only",
+  "@creationImagesOnly": {
+    "description": "Gemini response option in Creation requesting images alone."
+  },
+  "creationImagesAndText": "Images and text",
+  "@creationImagesAndText": {
+    "description": "Gemini response option in Creation requesting images and accompanying text."
   },
   "creationQuality": "Quality",
   "@creationQuality": {
@@ -24400,6 +24558,10 @@
   "creationReferenceDrop": "Drop to add reference images",
   "@creationReferenceDrop": {
     "description": "Drag overlay when dropping images into the Create workbench."
+  },
+  "creationLastFrameDrop": "Drop to set the last frame",
+  "@creationLastFrameDrop": {
+    "description": "Drop target on the desktop Create page when adding an image will fill the empty last frame of a video."
   },
   "creationFirstFrameDrop": "Drop to set the first frame",
   "@creationFirstFrameDrop": {

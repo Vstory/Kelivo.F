@@ -5645,6 +5645,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linuxHideTitleBarTitle => '隐藏系统标题栏';
 
   @override
+  String get macosDockIconFollowsAppearance => 'Dock 图标跟随系统外观';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'Kelivo 运行时，Dock 图标会随 macOS 在浅色和深色之间切换。';
+
+  @override
   String get desktopShowWindowPinButton => '显示窗口置顶按钮';
 
   @override
@@ -16683,8 +16690,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storageAttachmentImageDeleted => '图片已删除';
 
   @override
-  String get storageAttachmentImagesCleanupHint =>
-      '点图片下方的对话名，可以查看原消息或删除本地图片。「清理未使用」会删除闲置图片。';
+  String get storageAttachmentImagesCleanupHint => '勾选图片可批量删除。点图片下方的对话名可查看原消息。';
+
+  @override
+  String get storageImagesShowUsage => '使用情况';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other: '涉及 $chats 个对话，原图位置将显示“图片已删除”，聊天文字会保留。',
+      zero: '这些图片未被对话使用。',
+    );
+    return '删除 $count 张本地图片？$_temp0';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    return '选中的图片中有 $count 张会保留。';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending => '图片已删除，Kelivo 稍后会重试清理会话副本。';
@@ -17065,6 +17090,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupManualPasswordNotSaved => '未能在本机记住密码，本次备份会继续。';
 
   @override
+  String get backupEncryptionAlgorithm => '加密算法';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      '默认使用 AES-256-GCM。选择 ChaCha20-Poly1305 可以加快大文件备份，恢复时需要使用支持该算法的 Kelivo 版本。';
+
+  @override
   String get backupEncryptionChangePassword => '更改备份密码';
 
   @override
@@ -17327,6 +17359,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creationReferenceTooLarge => '参考图总大小不能超过 20 MB。';
 
   @override
+  String get creationImageUse => '图片用途';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return '自动 · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol（仅首帧）';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint => '名称像 Seedance 模型';
+
+  @override
+  String get creationSwitchToArk => '改用 Ark / Seedance';
+
+  @override
+  String get creationArkRelayHint => '已改用 Ark / Seedance，中转需支持方舟接口';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      '接入点 ID 看不出是哪个模型，在这里写上名称，如 Seedance 2.5';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return '已按名称识别为 $model';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp => '设为 0 时，创作页将隐藏参考图模式。';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return '已保留 $count 张图片';
+  }
+
+  @override
   String get creationApiProtocol => '创作接口协议';
 
   @override
@@ -17434,6 +17505,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creationCopyPrompt => '复制提示词';
 
   @override
+  String get creationReuseSettings => '复用输入';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    return '有 $count 张参考图未能添加到草稿。';
+  }
+
+  @override
   String get creationSaveImage => '保存图片';
 
   @override
@@ -17502,6 +17581,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creationImageSize => '尺寸';
+
+  @override
+  String get creationCustomImageSize => '自定义尺寸';
+
+  @override
+  String get creationCustomImageSizeHint => '宽 × 高，例如 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      '每边须为 16 的倍数且不超过 3840 像素，总像素最多 8,294,400。宽高比须介于 1:3 和 3:1 之间，静态图片至少需要 655,360 像素。';
+
+  @override
+  String get creationExtraHighQuality => '超高';
+
+  @override
+  String get creationMaxQuality => '最高';
+
+  @override
+  String get creationOutputCompression => '输出压缩率';
+
+  @override
+  String get creationGifFrameCount => 'GIF 帧数';
+
+  @override
+  String get creationGifFrameDuration => '每帧时长（毫秒）';
+
+  @override
+  String get creationImageModeration => '审核严格度';
+
+  @override
+  String get creationGoogleSearch => 'Google 搜索';
+
+  @override
+  String get creationImageResponse => '输出内容';
+
+  @override
+  String get creationImagesOnly => '仅图片';
+
+  @override
+  String get creationImagesAndText => '图文混合';
 
   @override
   String get creationQuality => '质量';
@@ -17763,6 +17882,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creationReferenceDrop => '松开以添加为参考图';
+
+  @override
+  String get creationLastFrameDrop => '松开以设为尾帧';
 
   @override
   String get creationFirstFrameDrop => '松开以设为首帧';
@@ -24304,6 +24426,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get linuxHideTitleBarTitle => '隐藏系统标题栏';
 
   @override
+  String get macosDockIconFollowsAppearance => 'Dock 图标跟随系统外观';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'Kelivo 运行时，Dock 图标会随 macOS 在浅色和深色之间切换。';
+
+  @override
   String get desktopShowWindowPinButton => '显示窗口置顶按钮';
 
   @override
@@ -35342,8 +35471,26 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get storageAttachmentImageDeleted => '图片已删除';
 
   @override
-  String get storageAttachmentImagesCleanupHint =>
-      '点图片下方的对话名，可以查看原消息或删除本地图片。「清理未使用」会删除闲置图片。';
+  String get storageAttachmentImagesCleanupHint => '勾选图片可批量删除。点图片下方的对话名可查看原消息。';
+
+  @override
+  String get storageImagesShowUsage => '使用情况';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other: '涉及 $chats 个对话，原图位置将显示“图片已删除”，聊天文字会保留。',
+      zero: '这些图片未被对话使用。',
+    );
+    return '删除 $count 张本地图片？$_temp0';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    return '选中的图片中有 $count 张会保留。';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending => '图片已删除，Kelivo 稍后会重试清理会话副本。';
@@ -35724,6 +35871,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get backupManualPasswordNotSaved => '未能在本机记住密码，本次备份会继续。';
 
   @override
+  String get backupEncryptionAlgorithm => '加密算法';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      '默认使用 AES-256-GCM。选择 ChaCha20-Poly1305 可以加快大文件备份，恢复时需要使用支持该算法的 Kelivo 版本。';
+
+  @override
   String get backupEncryptionChangePassword => '更改备份密码';
 
   @override
@@ -35986,6 +36140,45 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get creationReferenceTooLarge => '参考图总大小不能超过 20 MB。';
 
   @override
+  String get creationImageUse => '图片用途';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return '自动 · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol（仅首帧）';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint => '名称像 Seedance 模型';
+
+  @override
+  String get creationSwitchToArk => '改用 Ark / Seedance';
+
+  @override
+  String get creationArkRelayHint => '已改用 Ark / Seedance，中转需支持方舟接口';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      '接入点 ID 看不出是哪个模型，在这里写上名称，如 Seedance 2.5';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return '已按名称识别为 $model';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp => '设为 0 时，创作页将隐藏参考图模式。';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return '已保留 $count 张图片';
+  }
+
+  @override
   String get creationApiProtocol => '创作接口协议';
 
   @override
@@ -36093,6 +36286,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get creationCopyPrompt => '复制提示词';
 
   @override
+  String get creationReuseSettings => '复用输入';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    return '有 $count 张参考图未能添加到草稿。';
+  }
+
+  @override
   String get creationSaveImage => '保存图片';
 
   @override
@@ -36161,6 +36362,46 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get creationImageSize => '尺寸';
+
+  @override
+  String get creationCustomImageSize => '自定义尺寸';
+
+  @override
+  String get creationCustomImageSizeHint => '宽 × 高，例如 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      '每边须为 16 的倍数且不超过 3840 像素，总像素最多 8,294,400。宽高比须介于 1:3 和 3:1 之间，静态图片至少需要 655,360 像素。';
+
+  @override
+  String get creationExtraHighQuality => '超高';
+
+  @override
+  String get creationMaxQuality => '最高';
+
+  @override
+  String get creationOutputCompression => '输出压缩率';
+
+  @override
+  String get creationGifFrameCount => 'GIF 帧数';
+
+  @override
+  String get creationGifFrameDuration => '每帧时长（毫秒）';
+
+  @override
+  String get creationImageModeration => '审核严格度';
+
+  @override
+  String get creationGoogleSearch => 'Google 搜索';
+
+  @override
+  String get creationImageResponse => '输出内容';
+
+  @override
+  String get creationImagesOnly => '仅图片';
+
+  @override
+  String get creationImagesAndText => '图文混合';
 
   @override
   String get creationQuality => '质量';
@@ -36422,6 +36663,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get creationReferenceDrop => '松开以添加为参考图';
+
+  @override
+  String get creationLastFrameDrop => '松开以设为尾帧';
 
   @override
   String get creationFirstFrameDrop => '松开以设为首帧';
@@ -42975,6 +43219,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linuxHideTitleBarTitle => '隱藏系統標題列';
+
+  @override
+  String get macosDockIconFollowsAppearance => 'Dock 圖示跟隨系統外觀';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'Kelivo 執行時，Dock 圖示會隨 macOS 在淺色和深色之間切換。';
 
   @override
   String get desktopShowWindowPinButton => '顯示視窗置頂按鈕';
@@ -54031,7 +54282,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get storageAttachmentImagesCleanupHint =>
-      '點擊圖片下方的對話名稱，即可查看原訊息或刪除本機圖片。「清理未使用」會刪除閒置圖片。';
+      '選取照片以刪除。點選照片下方的對話名稱可查看原始訊息。';
+
+  @override
+  String get storageImagesShowUsage => '使用詳情';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 張本機圖片',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other: '$chats 個對話的圖片位置將顯示「圖片已刪除」。',
+      zero: '沒有對話使用這些圖片。',
+    );
+    return '刪除 $_temp0？$_temp1';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已選取的圖片中有 $count 張會保留。',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending => '圖片已刪除，Kelivo 稍後會重試清理會話副本。';
@@ -54435,6 +54715,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupManualPasswordNotSaved => '未能在本機記住密碼，本次備份會繼續。';
 
   @override
+  String get backupEncryptionAlgorithm => '加密演算法';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      '預設使用 AES-256-GCM。選擇 ChaCha20-Poly1305 可加快大型備份，還原時需要使用支援該演算法的 Kelivo 版本。';
+
+  @override
   String get backupEncryptionChangePassword => '變更備份密碼';
 
   @override
@@ -54703,6 +54990,45 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get creationReferenceTooLarge => '參考圖片總大小必須為 20 MB 或以下。';
 
   @override
+  String get creationImageUse => '圖片用途';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return '自動 · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol（僅首幀）';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint => '名稱像 Seedance 模型';
+
+  @override
+  String get creationSwitchToArk => '改用 Ark / Seedance';
+
+  @override
+  String get creationArkRelayHint => '已改用 Ark / Seedance，中轉需支援方舟介面';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      '接入點 ID 看不出是哪個模型，在這裡寫上名稱，如 Seedance 2.5';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return '已按名稱識別為 $model';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp => '設為 0 時，創作頁將隱藏參考圖模式。';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return '已保留 $count 張圖片';
+  }
+
+  @override
   String get creationApiProtocol => '創作 API 協定';
 
   @override
@@ -54810,6 +55136,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get creationCopyPrompt => '複製提示詞';
 
   @override
+  String get creationReuseSettings => '重用輸入';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 張參考圖未能加入草稿。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get creationSaveImage => '儲存圖片';
 
   @override
@@ -54878,6 +55217,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get creationImageSize => '圖片尺寸';
+
+  @override
+  String get creationCustomImageSize => '自訂尺寸';
+
+  @override
+  String get creationCustomImageSizeHint => '寬 × 高，例如 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      '每邊須為 16 的倍數且不超過 3840 像素，總像素最多 8,294,400。寬高比須介於 1:3 和 3:1 之間，靜態圖片至少需要 655,360 像素。';
+
+  @override
+  String get creationExtraHighQuality => '超高';
+
+  @override
+  String get creationMaxQuality => '最高';
+
+  @override
+  String get creationOutputCompression => '輸出壓縮率';
+
+  @override
+  String get creationGifFrameCount => 'GIF 影格數';
+
+  @override
+  String get creationGifFrameDuration => '每幀時長（毫秒）';
+
+  @override
+  String get creationImageModeration => '審核嚴格度';
+
+  @override
+  String get creationGoogleSearch => 'Google 搜尋';
+
+  @override
+  String get creationImageResponse => '輸出內容';
+
+  @override
+  String get creationImagesOnly => '僅圖片';
+
+  @override
+  String get creationImagesAndText => '圖文混合';
 
   @override
   String get creationQuality => '品質';
@@ -55139,6 +55518,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get creationReferenceDrop => '放開以新增為參考圖';
+
+  @override
+  String get creationLastFrameDrop => '放開以設為尾幀';
 
   @override
   String get creationFirstFrameDrop => '放開以設為首幀';

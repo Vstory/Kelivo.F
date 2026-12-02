@@ -37,6 +37,7 @@ import '../services/learning_mode_store.dart';
 import '../models/api_keys.dart';
 import '../models/avatar_config.dart';
 import '../models/backup.dart';
+import '../models/backup_encryption_algorithm.dart';
 import '../models/compress_context_options.dart';
 import '../models/auto_retry_options.dart';
 import '../models/provider_group.dart';
@@ -1414,6 +1415,11 @@ class SettingsProvider extends ChangeNotifier {
             );
     _desktopAutoSwitchTopics =
         prefs.getBool(_displayDesktopAutoSwitchTopicsKey) ?? false;
+    _macosDockIconFollowsAppearance =
+        localPreferences.getBool(
+          BusinessKeyRegistry.macosDockIconFollowsAppearanceKey,
+        ) ??
+        false;
     _linuxHideTitleBar =
         LinuxWindowService.isSupported &&
         (localPreferences.getBool(LinuxWindowService.hideTitleBarKey) ?? false);
@@ -2478,6 +2484,21 @@ class SettingsProvider extends ChangeNotifier {
   bool _backupEncryptionEnabled = false;
   String? _backupEncryptionPassword;
   bool get backupEncryptionEnabled => _backupEncryptionEnabled;
+
+  BackupEncryptionAlgorithm get backupEncryptionAlgorithm =>
+      BackupEncryptionAlgorithm.fromPreference(
+        _preferences.get(BackupEncryptionAlgorithm.preferenceKey),
+      );
+
+  Future<void> setBackupEncryptionAlgorithm(
+    BackupEncryptionAlgorithm algorithm,
+  ) async {
+    await _preferences.setString(
+      BackupEncryptionAlgorithm.preferenceKey,
+      algorithm.standardName,
+    );
+    notifyListeners();
+  }
 
   final BackupSecurePasswordStore backupPasswordStore;
   static const autoBackupEnabledKey = 'backup_auto_enabled_v1';
@@ -6481,6 +6502,19 @@ Requirements:
     );
   }
 
+  bool _macosDockIconFollowsAppearance = false;
+  bool get macosDockIconFollowsAppearance => _macosDockIconFollowsAppearance;
+  Future<void> setMacosDockIconFollowsAppearance(bool value) async {
+    if (_macosDockIconFollowsAppearance == value) return;
+    _macosDockIconFollowsAppearance = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(
+      BusinessKeyRegistry.macosDockIconFollowsAppearanceKey,
+      value,
+    );
+  }
+
   bool _linuxHideTitleBar = false;
   bool get linuxHideTitleBar => _linuxHideTitleBar;
   Future<void> setLinuxHideTitleBar(bool value) async {
@@ -7221,6 +7255,7 @@ Requirements:
     copy._collapseLongUserMessageChars = _collapseLongUserMessageChars;
     copy._desktopAutoSwitchTopics = _desktopAutoSwitchTopics;
     copy._linuxHideTitleBar = _linuxHideTitleBar;
+    copy._macosDockIconFollowsAppearance = _macosDockIconFollowsAppearance;
     copy._desktopShowWindowPinButton = _desktopShowWindowPinButton;
     copy._desktopAutostartEnabled = _desktopAutostartEnabled;
     copy._desktopAutostartSupported = _desktopAutostartSupported;

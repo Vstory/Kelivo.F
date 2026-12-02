@@ -5995,6 +5995,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linuxHideTitleBarTitle => 'Скрыть системный заголовок окна';
 
   @override
+  String get macosDockIconFollowsAppearance =>
+      'Синхронизировать значок в Dock с оформлением системы';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'Пока Kelivo запущен, его значок в Dock переключается между светлым и тёмным оформлением вместе с macOS.';
+
+  @override
   String get desktopShowWindowPinButton => 'Показывать кнопку закрепления окна';
 
   @override
@@ -17926,7 +17934,49 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storageAttachmentImagesCleanupHint =>
-      'Нажмите на название чата под изображением, чтобы открыть исходное сообщение или удалить локальное изображение. «Очистить неиспользуемые» удаляет изображения, которые больше не используются.';
+      'Выберите фото для удаления. Нажмите на название чата под фото, чтобы открыть исходное сообщение.';
+
+  @override
+  String get storageImagesShowUsage => 'Сведения об использовании';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count локального изображения',
+      many: '$count локальных изображений',
+      few: '$count локальных изображения',
+      one: '$count локальное изображение',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other:
+          'В $chats чата на месте изображений будет показано «Изображение удалено».',
+      many:
+          'В $chats чатах на месте изображений будет показано «Изображение удалено».',
+      few:
+          'В $chats чатах на месте изображений будет показано «Изображение удалено».',
+      one:
+          'В $chats чате на месте изображений будет показано «Изображение удалено».',
+      zero: 'Эти изображения не используются ни в одном чате.',
+    );
+    return 'Удалить $_temp0? $_temp1';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count выбранного изображения будут сохранены.',
+      many: '$count выбранных изображений будут сохранены.',
+      few: '$count выбранных изображения будут сохранены.',
+      one: '$count выбранное изображение будет сохранено.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending =>
@@ -18380,6 +18430,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось сохранить пароль на этом устройстве. Резервное копирование продолжится.';
 
   @override
+  String get backupEncryptionAlgorithm => 'Алгоритм шифрования';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      'По умолчанию используется AES-256-GCM. ChaCha20-Poly1305 может ускорить создание больших резервных копий. Для их восстановления нужна версия Kelivo, поддерживающая ChaCha20-Poly1305.';
+
+  @override
   String get backupEncryptionChangePassword =>
       'Изменить пароль резервной копии';
 
@@ -18662,6 +18719,48 @@ class AppLocalizationsRu extends AppLocalizations {
       'Общий размер референсных изображений не должен превышать 20 МБ.';
 
   @override
+  String get creationImageUse => 'Использование изображений';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return 'Авто · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol (только первый кадр)';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint =>
+      'Название похоже на модель Seedance';
+
+  @override
+  String get creationSwitchToArk => 'Использовать Ark / Seedance';
+
+  @override
+  String get creationArkRelayHint =>
+      'Используется Ark / Seedance. Ваш шлюз должен поддерживать API Ark.';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      'Введите название модели, например Seedance 2.5, чтобы обозначить эту конечную точку.';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return 'По названию распознано как $model';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp =>
+      'Установите 0, чтобы скрыть режим референсных изображений для этой видеомодели.';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return 'Сохранено изображений: $count';
+  }
+
+  @override
   String get creationApiProtocol => 'Протокол API создания';
 
   @override
@@ -18781,6 +18880,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get creationCopyPrompt => 'Копировать запрос';
 
   @override
+  String get creationReuseSettings => 'Повторно использовать входные данные';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count референсного изображения не удалось добавить в черновик.',
+      many: '$count референсных изображений не удалось добавить в черновик.',
+      few: '$count референсных изображения не удалось добавить в черновик.',
+      one: '$count референсное изображение не удалось добавить в черновик.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get creationSaveImage => 'Сохранить изображение';
 
   @override
@@ -18875,6 +18990,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get creationImageSize => 'Размер изображения';
+
+  @override
+  String get creationCustomImageSize => 'Свой размер';
+
+  @override
+  String get creationCustomImageSizeHint =>
+      'Ширина × высота, например 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      'Используйте значения, кратные 16, до 3840 px на сторону и до 8 294 400 пикселей всего. Соотношение сторон должно быть от 1:3 до 3:1. Для статичных изображений требуется не менее 655 360 пикселей.';
+
+  @override
+  String get creationExtraHighQuality => 'Очень высокое';
+
+  @override
+  String get creationMaxQuality => 'Максимальное';
+
+  @override
+  String get creationOutputCompression => 'Сжатие вывода';
+
+  @override
+  String get creationGifFrameCount => 'Кадры GIF';
+
+  @override
+  String get creationGifFrameDuration => 'Длительность кадра (мс)';
+
+  @override
+  String get creationImageModeration => 'Уровень модерации';
+
+  @override
+  String get creationGoogleSearch => 'Google Поиск';
+
+  @override
+  String get creationImageResponse => 'Содержимое ответа';
+
+  @override
+  String get creationImagesOnly => 'Только изображения';
+
+  @override
+  String get creationImagesAndText => 'Изображения и текст';
 
   @override
   String get creationQuality => 'Качество';
@@ -19156,6 +19312,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get creationReferenceDrop =>
       'Отпустите, чтобы добавить референсные изображения';
+
+  @override
+  String get creationLastFrameDrop => 'Отпустите, чтобы задать последний кадр';
 
   @override
   String get creationFirstFrameDrop => 'Отпустите, чтобы задать первый кадр';

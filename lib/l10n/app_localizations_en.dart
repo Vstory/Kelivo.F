@@ -5906,6 +5906,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linuxHideTitleBarTitle => 'Hide system title bar';
 
   @override
+  String get macosDockIconFollowsAppearance =>
+      'Match Dock icon to system appearance';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'While Kelivo is running, its Dock icon switches between light and dark with macOS.';
+
+  @override
   String get desktopShowWindowPinButton => 'Show window pin button';
 
   @override
@@ -17629,7 +17637,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageAttachmentImagesCleanupHint =>
-      'Tap an image’s chat names to view the original message or delete the local image. Clean unused removes images no longer in use.';
+      'Select photos to delete. Tap a chat name below a photo to view its original message.';
+
+  @override
+  String get storageImagesShowUsage => 'Usage details';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count local images',
+      one: '$count local image',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other:
+          '$chats chats will show “Image deleted” in place of their pictures.',
+      one: '$chats chat will show “Image deleted” in place of its pictures.',
+      zero: 'No chats use these images.',
+    );
+    return 'Delete $_temp0? $_temp1';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected images will be kept.',
+      one: '$count selected image will be kept.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending =>
@@ -18069,6 +18110,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The password couldn’t be saved on this device. This backup will continue.';
 
   @override
+  String get backupEncryptionAlgorithm => 'Encryption algorithm';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      'AES-256-GCM is the default. ChaCha20-Poly1305 can speed up large backups. To restore them, use a version of Kelivo that supports ChaCha20-Poly1305.';
+
+  @override
   String get backupEncryptionChangePassword => 'Change backup password';
 
   @override
@@ -18346,6 +18394,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reference images must total 20 MB or less.';
 
   @override
+  String get creationImageUse => 'Image use';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return 'Auto · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol (first frame only)';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint =>
+      'The name suggests a Seedance model';
+
+  @override
+  String get creationSwitchToArk => 'Use Ark / Seedance';
+
+  @override
+  String get creationArkRelayHint =>
+      'Using Ark / Seedance. Your gateway must support the Ark API.';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      'Enter the model name, such as Seedance 2.5, to identify this endpoint.';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return 'Recognized from the name as $model';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp =>
+      'Set to zero to hide reference image mode for this video model.';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return '$count images kept';
+  }
+
+  @override
   String get creationApiProtocol => 'Creation API protocol';
 
   @override
@@ -18463,6 +18553,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationCopyPrompt => 'Copy prompt';
 
   @override
+  String get creationReuseSettings => 'Reuse inputs';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reference images could not be added to the draft.',
+      one: 'One reference image could not be added to the draft.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get creationSaveImage => 'Save image';
 
   @override
@@ -18550,6 +18654,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationImageSize => 'Image size';
+
+  @override
+  String get creationCustomImageSize => 'Custom size';
+
+  @override
+  String get creationCustomImageSizeHint => 'Width × height, e.g. 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      'Use multiples of 16, up to 3840 px per side and 8,294,400 pixels total. The ratio must be between 1:3 and 3:1. Still images need at least 655,360 pixels.';
+
+  @override
+  String get creationExtraHighQuality => 'Extra high';
+
+  @override
+  String get creationMaxQuality => 'Max';
+
+  @override
+  String get creationOutputCompression => 'Output compression';
+
+  @override
+  String get creationGifFrameCount => 'GIF frames';
+
+  @override
+  String get creationGifFrameDuration => 'Frame duration (ms)';
+
+  @override
+  String get creationImageModeration => 'Moderation level';
+
+  @override
+  String get creationGoogleSearch => 'Google Search';
+
+  @override
+  String get creationImageResponse => 'Response content';
+
+  @override
+  String get creationImagesOnly => 'Images only';
+
+  @override
+  String get creationImagesAndText => 'Images and text';
 
   @override
   String get creationQuality => 'Quality';
@@ -18827,6 +18971,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationReferenceDrop => 'Drop to add reference images';
+
+  @override
+  String get creationLastFrameDrop => 'Drop to set the last frame';
 
   @override
   String get creationFirstFrameDrop => 'Drop to set the first frame';

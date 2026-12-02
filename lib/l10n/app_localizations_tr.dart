@@ -5963,6 +5963,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linuxHideTitleBarTitle => 'Sistem başlık çubuğunu gizle';
 
   @override
+  String get macosDockIconFollowsAppearance =>
+      'Dock simgesini sistem görünümüyle eşleştir';
+
+  @override
+  String get macosDockIconFollowsAppearanceDescription =>
+      'Kelivo çalışırken Dock simgesi macOS ile birlikte açık ve koyu arasında geçiş yapar.';
+
+  @override
   String get desktopShowWindowPinButton => 'Pencere sabitleme düğmesini göster';
 
   @override
@@ -17736,7 +17744,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storageAttachmentImagesCleanupHint =>
-      'Orijinal mesajı görüntülemek veya yerel görseli silmek için bir görselin sohbet adlarına dokunun. Kullanılmayanları temizle, artık kullanılmayan görselleri kaldırır.';
+      'Silmek için fotoğrafları seçin. Orijinal mesajı görüntülemek için fotoğrafın altındaki sohbet adına dokunun.';
+
+  @override
+  String get storageImagesShowUsage => 'Kullanım ayrıntıları';
+
+  @override
+  String storageImagesConfirmRemoval(int count, int chats) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yerel görsel',
+      one: '$count yerel görsel',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      chats,
+      locale: localeName,
+      other: '$chats sohbette resimlerin yerine “Görsel silindi” gösterilecek.',
+      one: '$chats sohbette resimlerin yerine “Görsel silindi” gösterilecek.',
+      zero: 'Bu görselleri kullanan sohbet yok.',
+    );
+    return '$_temp0 silinsin mi? $_temp1';
+  }
+
+  @override
+  String storageImagesKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seçili $count görsel korunacak.',
+      one: 'Seçili $count görsel korunacak.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get storageAttachmentImageCopiesPending =>
@@ -18174,6 +18214,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Parola bu cihazda kaydedilemedi. Bu yedekleme devam edecek.';
 
   @override
+  String get backupEncryptionAlgorithm => 'Şifreleme algoritması';
+
+  @override
+  String get backupEncryptionAlgorithmHint =>
+      'Varsayılan olarak AES-256-GCM kullanılır. ChaCha20-Poly1305 büyük yedeklemeleri hızlandırabilir. Bu yedekleri geri yüklemek için ChaCha20-Poly1305 destekleyen bir Kelivo sürümü kullanın.';
+
+  @override
   String get backupEncryptionChangePassword => 'Yedek parolasını değiştir';
 
   @override
@@ -18454,6 +18501,48 @@ class AppLocalizationsTr extends AppLocalizations {
       'Referans görsellerin toplam boyutu 20 MB veya daha az olmalıdır.';
 
   @override
+  String get creationImageUse => 'Görsel kullanımı';
+
+  @override
+  String creationAutoProtocol(String protocol) {
+    return 'Otomatik · $protocol';
+  }
+
+  @override
+  String creationProtocolFirstFrameOnly(String protocol) {
+    return '$protocol (yalnızca ilk kare)';
+  }
+
+  @override
+  String get creationSeedanceProtocolHint =>
+      'Adı bir Seedance modeline işaret ediyor';
+
+  @override
+  String get creationSwitchToArk => 'Ark / Seedance kullan';
+
+  @override
+  String get creationArkRelayHint =>
+      'Ark / Seedance kullanılıyor. Ağ geçidiniz Ark API\'sini desteklemelidir.';
+
+  @override
+  String get creationArkEndpointNameHint =>
+      'Bu uç noktayı tanımlamak için model adını girin, örneğin Seedance 2.5.';
+
+  @override
+  String creationArkEndpointRecognized(String model) {
+    return 'Adından $model olarak tanındı';
+  }
+
+  @override
+  String get creationVideoReferenceLimitHelp =>
+      'Bu video modeli için referans görsel modunu gizlemek üzere sıfıra ayarlayın.';
+
+  @override
+  String creationKeptImageCount(int count) {
+    return '$count görsel korundu';
+  }
+
+  @override
   String get creationApiProtocol => 'Oluşturma API protokolü';
 
   @override
@@ -18569,6 +18658,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get creationCopyPrompt => 'İstemi kopyala';
 
   @override
+  String get creationReuseSettings => 'Girdileri yeniden kullan';
+
+  @override
+  String creationReuseSkippedReferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count referans görseli taslağa eklenemedi.',
+      one: 'Bir referans görseli taslağa eklenemedi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get creationSaveImage => 'Görseli kaydet';
 
   @override
@@ -18656,6 +18759,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get creationImageSize => 'Görsel boyutu';
+
+  @override
+  String get creationCustomImageSize => 'Özel boyut';
+
+  @override
+  String get creationCustomImageSizeHint =>
+      'Genişlik × yükseklik, ör. 1536×864';
+
+  @override
+  String get creationInvalidImageSize =>
+      'Her kenar için 16\'nın katlarını kullanın, kenar başına en fazla 3840 px ve toplamda 8.294.400 piksel. Oran 1:3 ile 3:1 arasında olmalıdır. Sabit görseller en az 655.360 piksele ihtiyaç duyar.';
+
+  @override
+  String get creationExtraHighQuality => 'Ekstra yüksek';
+
+  @override
+  String get creationMaxQuality => 'Maksimum';
+
+  @override
+  String get creationOutputCompression => 'Çıktı sıkıştırma';
+
+  @override
+  String get creationGifFrameCount => 'GIF kare sayısı';
+
+  @override
+  String get creationGifFrameDuration => 'Kare süresi (ms)';
+
+  @override
+  String get creationImageModeration => 'Denetim düzeyi';
+
+  @override
+  String get creationGoogleSearch => 'Google Arama';
+
+  @override
+  String get creationImageResponse => 'Yanıt içeriği';
+
+  @override
+  String get creationImagesOnly => 'Yalnızca görseller';
+
+  @override
+  String get creationImagesAndText => 'Görseller ve metin';
 
   @override
   String get creationQuality => 'Kalite';
@@ -18934,6 +19078,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get creationReferenceDrop =>
       'Referans görselleri eklemek için bırakın';
+
+  @override
+  String get creationLastFrameDrop => 'Son kareyi ayarlamak için bırakın';
 
   @override
   String get creationFirstFrameDrop => 'İlk kare olarak ayarlamak için bırakın';
