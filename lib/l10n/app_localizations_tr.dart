@@ -1878,6 +1878,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String get startupRecoveryRepairButton => 'Onar ve yeniden başlat';
 
   @override
+  String get safeLaunchTitle => 'Güvenli Başlatma';
+
+  @override
+  String get safeLaunchHint =>
+      'Önceki sohbetleri açmadan yeni bir sohbet başlatın veya verilerinizi yönetin.';
+
+  @override
+  String get safeLaunchNewChat => 'Yeni sohbet başlat';
+
+  @override
+  String get safeLaunchChooseAssistant => 'Başka bir asistanla başlat';
+
+  @override
+  String get safeLaunchDeleteChat => 'Bir sohbeti sil';
+
+  @override
+  String get safeLaunchExport => 'Tam yedek dışa aktar';
+
+  @override
+  String get safeLaunchNoAssistants =>
+      'Henüz asistan yok. Güvenli Başlatma\'dan yeni bir sohbet başlatabilirsiniz.';
+
+  @override
+  String get safeLaunchMore => 'Daha fazla yükle';
+
+  @override
   String get startupRecoveryExportButton =>
       'Verilerimin bir kopyasını dışa aktar';
 
@@ -18661,6 +18687,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get creationReuseSettings => 'Girdileri yeniden kullan';
 
   @override
+  String get creationReuseDraftReplaced => 'Taslak girdileri değiştirildi';
+
+  @override
+  String get creationReuseUndo => 'Geri al';
+
+  @override
+  String get creationReuseUndoUnavailable =>
+      'Taslak değişti. Geri alma artık kullanılamıyor.';
+
+  @override
   String creationReuseSkippedReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -20063,4 +20099,64 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tokenUsagePreviewDesktop =>
       'Döngünün dışına taşıyın; böylece üç yeniden deneme de aynı anahtarı paylaşır ve sunucu yinelenenleri algılayabilir.';
+
+  @override
+  String get mediaPricingTitle => 'Üretim fiyatlandırması';
+
+  @override
+  String get mediaPricingCatalog => 'Katalog referans fiyatı';
+
+  @override
+  String get mediaPricingUnit => 'Faturalama birimi';
+
+  @override
+  String get mediaPricingRate => 'Birim fiyat';
+
+  @override
+  String get mediaPricingRequest => 'İstek başına';
+
+  @override
+  String get mediaPricingImage => 'Görsel başına';
+
+  @override
+  String get mediaPricingVideo => 'Video başına';
+
+  @override
+  String get mediaPricingSecond => 'Video saniyesi başına';
+
+  @override
+  String get mediaPricingMegapixel => 'Megapiksel başına';
+
+  @override
+  String get mediaPricingTokens => '1M token başına';
+
+  @override
+  String get mediaPricingRefresh => 'Referans fiyatını yenile';
+
+  @override
+  String statsMediaVideoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count video',
+      one: '1 video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMediaSeconds(String seconds) {
+    return '$seconds sn video';
+  }
+
+  @override
+  String statsMediaUnpriced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modelin fiyatlandırılmamış isteği var',
+      one: '1 modelin fiyatlandırılmamış isteği var',
+    );
+    return '$_temp0';
+  }
 }

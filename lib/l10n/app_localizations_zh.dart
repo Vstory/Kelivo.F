@@ -1785,6 +1785,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get startupRecoveryRepairButton => '修复并重启';
 
   @override
+  String get safeLaunchTitle => '安全启动';
+
+  @override
+  String get safeLaunchHint => '在这里可以新建对话或管理数据，无需打开旧对话。';
+
+  @override
+  String get safeLaunchNewChat => '直接新建对话';
+
+  @override
+  String get safeLaunchChooseAssistant => '选择助手并新建对话';
+
+  @override
+  String get safeLaunchDeleteChat => '删除对话';
+
+  @override
+  String get safeLaunchExport => '导出完整备份';
+
+  @override
+  String get safeLaunchNoAssistants => '暂无助手，可以返回安全启动页直接新建对话。';
+
+  @override
+  String get safeLaunchMore => '加载更多';
+
+  @override
   String get startupRecoveryExportButton => '导出我的数据副本';
 
   @override
@@ -17508,6 +17532,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creationReuseSettings => '复用输入';
 
   @override
+  String get creationReuseDraftReplaced => '已替换草稿内容';
+
+  @override
+  String get creationReuseUndo => '撤销';
+
+  @override
+  String get creationReuseUndoUnavailable => '草稿已更改，无法撤销这次复用。';
+
+  @override
   String creationReuseSkippedReferences(int count) {
     return '有 $count 张参考图未能添加到草稿。';
   }
@@ -18783,6 +18816,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tokenUsagePreviewDesktop => '把它提到循环外，三次重试共用同一个键，服务端就能识别并去重。';
+
+  @override
+  String get mediaPricingTitle => '生成定价';
+
+  @override
+  String get mediaPricingCatalog => '目录参考价';
+
+  @override
+  String get mediaPricingUnit => '计价单位';
+
+  @override
+  String get mediaPricingRate => '单价';
+
+  @override
+  String get mediaPricingRequest => '每次请求';
+
+  @override
+  String get mediaPricingImage => '每张图片';
+
+  @override
+  String get mediaPricingVideo => '每条视频';
+
+  @override
+  String get mediaPricingSecond => '每秒视频';
+
+  @override
+  String get mediaPricingMegapixel => '每百万像素';
+
+  @override
+  String get mediaPricingTokens => '每百万 token';
+
+  @override
+  String get mediaPricingRefresh => '刷新参考价';
+
+  @override
+  String statsMediaVideoCount(int count) {
+    return '$count 条视频';
+  }
+
+  @override
+  String statsMediaSeconds(String seconds) {
+    return '$seconds 秒视频';
+  }
+
+  @override
+  String statsMediaUnpriced(int count) {
+    return '$count 个模型有未定价的请求';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -20566,6 +20647,30 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get startupRecoveryRepairButton => '修复并重启';
 
   @override
+  String get safeLaunchTitle => '安全启动';
+
+  @override
+  String get safeLaunchHint => '在这里可以新建对话或管理数据，无需打开旧对话。';
+
+  @override
+  String get safeLaunchNewChat => '直接新建对话';
+
+  @override
+  String get safeLaunchChooseAssistant => '选择助手并新建对话';
+
+  @override
+  String get safeLaunchDeleteChat => '删除对话';
+
+  @override
+  String get safeLaunchExport => '导出完整备份';
+
+  @override
+  String get safeLaunchNoAssistants => '暂无助手，可以返回安全启动页直接新建对话。';
+
+  @override
+  String get safeLaunchMore => '加载更多';
+
+  @override
   String get startupRecoveryExportButton => '导出我的数据副本';
 
   @override
@@ -36289,6 +36394,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get creationReuseSettings => '复用输入';
 
   @override
+  String get creationReuseDraftReplaced => '已替换草稿内容';
+
+  @override
+  String get creationReuseUndo => '撤销';
+
+  @override
+  String get creationReuseUndoUnavailable => '草稿已更改，无法撤销这次复用。';
+
+  @override
   String creationReuseSkippedReferences(int count) {
     return '有 $count 张参考图未能添加到草稿。';
   }
@@ -37564,6 +37678,54 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get tokenUsagePreviewDesktop => '把它提到循环外，三次重试共用同一个键，服务端就能识别并去重。';
+
+  @override
+  String get mediaPricingTitle => '生成定价';
+
+  @override
+  String get mediaPricingCatalog => '目录参考价';
+
+  @override
+  String get mediaPricingUnit => '计价单位';
+
+  @override
+  String get mediaPricingRate => '单价';
+
+  @override
+  String get mediaPricingRequest => '每次请求';
+
+  @override
+  String get mediaPricingImage => '每张图片';
+
+  @override
+  String get mediaPricingVideo => '每条视频';
+
+  @override
+  String get mediaPricingSecond => '每秒视频';
+
+  @override
+  String get mediaPricingMegapixel => '每百万像素';
+
+  @override
+  String get mediaPricingTokens => '每百万 token';
+
+  @override
+  String get mediaPricingRefresh => '刷新参考价';
+
+  @override
+  String statsMediaVideoCount(int count) {
+    return '$count 条视频';
+  }
+
+  @override
+  String statsMediaSeconds(String seconds) {
+    return '$seconds 秒视频';
+  }
+
+  @override
+  String statsMediaUnpriced(int count) {
+    return '$count 个模型有未定价的请求';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -39351,6 +39513,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get startupRecoveryRepairButton => '修復並重新啟動';
+
+  @override
+  String get safeLaunchTitle => '安全啟動';
+
+  @override
+  String get safeLaunchHint => '在此可新建對話或管理資料，無需開啟舊對話。';
+
+  @override
+  String get safeLaunchNewChat => '直接新建對話';
+
+  @override
+  String get safeLaunchChooseAssistant => '選擇助手並新建對話';
+
+  @override
+  String get safeLaunchDeleteChat => '刪除對話';
+
+  @override
+  String get safeLaunchExport => '匯出完整備份';
+
+  @override
+  String get safeLaunchNoAssistants => '尚無助手，可返回安全啟動頁直接新建對話。';
+
+  @override
+  String get safeLaunchMore => '載入更多';
 
   @override
   String get startupRecoveryExportButton => '匯出我的資料副本';
@@ -55139,6 +55325,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get creationReuseSettings => '重用輸入';
 
   @override
+  String get creationReuseDraftReplaced => '已替換草稿內容';
+
+  @override
+  String get creationReuseUndo => '復原';
+
+  @override
+  String get creationReuseUndoUnavailable => '草稿已變更，無法復原這次重用。';
+
+  @override
   String creationReuseSkippedReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -56430,4 +56625,52 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tokenUsagePreviewDesktop => '把它提到迴圈外，三次重試共用同一個鍵，伺服器就能識別並去重。';
+
+  @override
+  String get mediaPricingTitle => '生成定價';
+
+  @override
+  String get mediaPricingCatalog => '目錄參考價';
+
+  @override
+  String get mediaPricingUnit => '計價單位';
+
+  @override
+  String get mediaPricingRate => '單價';
+
+  @override
+  String get mediaPricingRequest => '每次請求';
+
+  @override
+  String get mediaPricingImage => '每張圖片';
+
+  @override
+  String get mediaPricingVideo => '每條影片';
+
+  @override
+  String get mediaPricingSecond => '每秒影片';
+
+  @override
+  String get mediaPricingMegapixel => '每百萬像素';
+
+  @override
+  String get mediaPricingTokens => '每百萬 token';
+
+  @override
+  String get mediaPricingRefresh => '重新整理參考價';
+
+  @override
+  String statsMediaVideoCount(int count) {
+    return '$count 條影片';
+  }
+
+  @override
+  String statsMediaSeconds(String seconds) {
+    return '$seconds 秒影片';
+  }
+
+  @override
+  String statsMediaUnpriced(int count) {
+    return '$count 個模型有未定價的請求';
+  }
 }

@@ -12,6 +12,7 @@ import '../../../core/database/business_preferences.dart';
 import '../../../core/database/business_settings_router.dart';
 import '../../../core/models/media_creation.dart';
 import '../../../core/models/model_spec.dart';
+import '../../../utils/kelivo_file_uri.dart';
 import '../../../utils/sandbox_path_resolver.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/api/chat_api_service.dart';
@@ -54,6 +55,11 @@ class CreationDraft {
   final List<MediaReference> references;
   final bool videoFrames;
   final Map<(String, String), String> platformImages;
+
+  bool get hasInputs =>
+      prompt.trim().isNotEmpty ||
+      references.isNotEmpty ||
+      platformImages.isNotEmpty;
 
   CreationDraft relinkImages(Map<String, String?> changedPaths) {
     if (!references.any((ref) => changedPaths.containsKey(ref.path)) &&
@@ -120,9 +126,13 @@ class MediaCreationController extends ChangeNotifier {
       notifyListeners();
     }, onError: _storageError);
     _batchesSubscription = runner.repository.watchBatches().listen((batches) {
-      _batchesById
-        ..clear()
-        ..addEntries(batches.map((batch) => MapEntry(batch.id, batch)));
+      final previous = _batchesById;
+      _batchesById = {for (final batch in batches) batch.id: batch};
+      // Reused reference snapshots live in the source batch's directory.
+      if (_drafts.isNotEmpty &&
+          previous.keys.any((id) => !_batchesById.containsKey(id))) {
+        _drafts.updateAll((_, draft) => _relinkDraftImages(draft));
+      }
       _batchesByTopic.clear();
       _batchesByMessage.clear();
       for (final batch in batches) {
@@ -181,7 +191,7 @@ class MediaCreationController extends ChangeNotifier {
   bool _itemsLoaded = false;
   bool get itemsLoaded => _itemsLoaded;
   List<GenerationItemRow> _readyItems = const [];
-  final _batchesById = <String, GenerationBatchRow>{};
+  var _batchesById = <String, GenerationBatchRow>{};
   var _itemsById = <String, GenerationItemRow>{};
   final _batchesByTopic = <String, List<GenerationBatchRow>>{};
   final _batchesByMessage = <String, List<GenerationBatchRow>>{};
@@ -196,6 +206,7 @@ class MediaCreationController extends ChangeNotifier {
   final _namingTopics = <String>{};
   final _lastSubmissionByTopic = <String, String>{};
   MediaMode _mode = MediaMode.image;
+  Object? _modeReuseToken;
   bool _disposed = false;
 
   MediaMode get mode => _mode;
@@ -609,6 +620,7 @@ class MediaCreationController extends ChangeNotifier {
 
   void setMode(MediaMode mode) {
     if (_mode == mode) return;
+    _modeReuseToken = null;
     _mode = mode;
     notifyListeners();
   }
@@ -939,14 +951,22 @@ class MediaCreationController extends ChangeNotifier {
     _drafts[topicId] = draftFor(topicId).copyWith(prompt: value);
   }
 
-  /// Replaces the visible draft with a past image request and returns the
-  /// number of reference images that could not be restored.
-  int reuseImageSettings(String? topicId, String batchId) {
+  /// An undo is available when reuse displaced inputs in the target draft.
+  ({int skippedReferences, bool Function()? undo}) reuseImageSettings(
+    String? topicId,
+    String batchId,
+  ) {
     final source = batch(batchId);
     if (source == null || source.mode != MediaMode.image) {
       throw StateError('Image generation is unavailable');
     }
     final request = MediaRequest.fromBatch(source);
+    final previousDraft = draftFor(topicId);
+    final previousMode = _mode;
+    final previousModeToken = _modeReuseToken;
+    final previousImageOptions = _options[MediaMode.image];
+    final modeToken = Object();
+    _modeReuseToken = modeToken;
     _mode = MediaMode.image;
     final selected = model;
     final references = <MediaReference>[];
@@ -967,11 +987,12 @@ class MediaCreationController extends ChangeNotifier {
         platformImages[(selected.key, ref.parameterKey!)] = ref.path;
       }
     }
-    _drafts[topicId] = const CreationDraft().copyWith(
+    final reusedDraft = const CreationDraft().copyWith(
       prompt: request.prompt,
       references: references,
       platformImages: platformImages,
     );
+    _drafts[topicId] = reusedDraft;
     final caps = selected?.capabilities;
     final resolution =
         caps != null && caps.resolutions.contains(request.resolution)
@@ -999,9 +1020,58 @@ class MediaCreationController extends ChangeNotifier {
           ),
       },
     );
-    return request.references.length -
-        references.length -
-        platformImages.length;
+    final reusedOptions = _options[MediaMode.image];
+    final historyVersion = runner.repository.replacementVersion;
+    bool undo() {
+      if (_disposed ||
+          submitting(topicId) ||
+          _deletingTopics.contains(topicId) ||
+          runner.repository.replacementVersion != historyVersion ||
+          !identical(_drafts[topicId], reusedDraft)) {
+        return false;
+      }
+      _drafts[topicId] = _relinkDraftImages(previousDraft);
+      // A manual mode switch or a newer reuse owns the current mode.
+      if (identical(_modeReuseToken, modeToken)) {
+        _mode = previousMode;
+        _modeReuseToken = previousModeToken;
+      }
+      // Other topics share these options and may have changed them since reuse.
+      if (_options[MediaMode.image] == reusedOptions) {
+        if (previousImageOptions == null) {
+          _options.remove(MediaMode.image);
+        } else {
+          _options[MediaMode.image] = previousImageOptions;
+        }
+        _persistOptions();
+      }
+      notifyListeners();
+      return true;
+    }
+
+    return (
+      skippedReferences:
+          request.references.length - references.length - platformImages.length,
+      undo: previousDraft.hasInputs ? undo : null,
+    );
+  }
+
+  CreationDraft _relinkDraftImages(CreationDraft draft) {
+    final changedPaths = <String, String?>{};
+    for (final path in {
+      for (final ref in draft.references) ref.path,
+      ...draft.platformImages.values,
+    }) {
+      final itemId = KelivoFileUri.generationImageItemId(path);
+      if (itemId != null && _itemsLoaded) {
+        final currentPath = item(itemId)?.path;
+        if (currentPath != path) changedPaths[path] = currentPath;
+      } else if (KelivoFileUri.isGenerationReferenceSnapshot(path) &&
+          !SandboxPathResolver.localFileExists(path)) {
+        changedPaths[path] = null;
+      }
+    }
+    return draft.relinkImages(changedPaths);
   }
 
   static Map<String, dynamic> _reusedImageParameters(
@@ -1464,6 +1534,10 @@ class MediaCreationController extends ChangeNotifier {
       parameters: nextParameters,
     );
     notifyListeners();
+    _persistOptions();
+  }
+
+  void _persistOptions() {
     unawaited(
       preferences
           .setString(

@@ -847,6 +847,38 @@
   },
   "startupRecoveryMoreOptions": "More recovery options",
   "startupRecoveryRepairButton": "Repair and restart",
+  "safeLaunchTitle": "Safe Launch",
+  "@safeLaunchTitle": {
+    "description": "Short title of the Android and iOS home screen shortcut and the recovery menu that opens without restoring a chat."
+  },
+  "safeLaunchHint": "Start a new chat or manage your data without opening previous conversations.",
+  "@safeLaunchHint": {
+    "description": "Introductory text on the Safe Launch menu explaining that chat messages are not opened automatically."
+  },
+  "safeLaunchNewChat": "Start a new chat",
+  "@safeLaunchNewChat": {
+    "description": "Safe Launch action that starts a fresh chat with the current assistant."
+  },
+  "safeLaunchChooseAssistant": "Start with another assistant",
+  "@safeLaunchChooseAssistant": {
+    "description": "Safe Launch action and picker title for selecting an assistant by name and starting a fresh chat."
+  },
+  "safeLaunchDeleteChat": "Delete a conversation",
+  "@safeLaunchDeleteChat": {
+    "description": "Safe Launch action and list title for finding a conversation by title and deleting it after confirmation."
+  },
+  "safeLaunchExport": "Export a full backup",
+  "@safeLaunchExport": {
+    "description": "Safe Launch action that saves a restorable local backup including conversations, settings and files, using the existing encryption preference."
+  },
+  "safeLaunchNoAssistants": "No assistants yet. You can start a new chat from Safe Launch.",
+  "@safeLaunchNoAssistants": {
+    "description": "Empty assistant picker in Safe Launch on a new installation."
+  },
+  "safeLaunchMore": "Load more",
+  "@safeLaunchMore": {
+    "description": "Button to load another page of conversation titles or assistant names in Safe Launch."
+  },
   "startupRecoveryExportButton": "Export a copy of my data",
   "startupRecoveryResetButton": "Start with an empty chat list",
   "startupRecoveryBusy": "Working…",
@@ -24031,6 +24063,18 @@
   "@creationReuseSettings": {
     "description": "Short menu label on an image or generation batch in Creation. Inputs are the original prompt, reference images and compatible settings placed in the current draft for editing before generating again."
   },
+  "creationReuseDraftReplaced": "Draft inputs replaced",
+  "@creationReuseDraftReplaced": {
+    "description": "Creation notification after Reuse inputs replaces an unsent prompt or attached images in the target draft. Appears alongside the Undo button."
+  },
+  "creationReuseUndo": "Undo",
+  "@creationReuseUndo": {
+    "description": "Button on the Creation notification after Reuse inputs replaces a nonempty draft. Restores the previous inputs in that same draft."
+  },
+  "creationReuseUndoUnavailable": "The draft has changed. Undo is no longer available.",
+  "@creationReuseUndoUnavailable": {
+    "description": "Creation notification when the user taps Undo after the reused draft was edited, sent, or replaced again. The more recent draft is kept."
+  },
   "creationReuseSkippedReferences": "{count, plural, one{One reference image could not be added to the draft.} other{{count} reference images could not be added to the draft.}}",
   "@creationReuseSkippedReferences": {
     "description": "Message after reusing an image generation when some original references are missing or have no matching input field on the selected model. The other inputs have already been placed in the draft. {count} is the number of skipped images.",
@@ -25866,5 +25910,76 @@
   "tokenUsagePreviewDesktop": "Move it outside the loop so all three retries share the same key and the server can detect duplicates.",
   "@tokenUsagePreviewDesktop": {
     "description": "Example assistant response above the desktop token footer settings preview."
+  },
+  "mediaPricingTitle": "Generation pricing",
+  "@mediaPricingTitle": {
+    "description": "Section title in the image and video model editor for the cost of generating media."
+  },
+  "mediaPricingCatalog": "Catalog reference price",
+  "@mediaPricingCatalog": {
+    "description": "Automatic option in the media pricing unit menu. Uses the current models.dev reference price for this provider and model."
+  },
+  "mediaPricingUnit": "Billing unit",
+  "@mediaPricingUnit": {
+    "description": "Label for the billing unit selector in the media model editor."
+  },
+  "mediaPricingRate": "Unit price",
+  "@mediaPricingRate": {
+    "description": "Amount paid per selected billing unit in the image or video model editor."
+  },
+  "mediaPricingRequest": "Per request",
+  "@mediaPricingRequest": {
+    "description": "Media billing unit. One successful upstream generation request, including one that returns multiple outputs."
+  },
+  "mediaPricingImage": "Per image",
+  "@mediaPricingImage": {
+    "description": "Image model billing unit, charged for each generated image."
+  },
+  "mediaPricingVideo": "Per video",
+  "@mediaPricingVideo": {
+    "description": "Video model billing unit, charged for each generated video."
+  },
+  "mediaPricingSecond": "Per second of video",
+  "@mediaPricingSecond": {
+    "description": "Video pricing unit for a second of generated video duration."
+  },
+  "mediaPricingMegapixel": "Per megapixel",
+  "@mediaPricingMegapixel": {
+    "description": "Image pricing unit for one million generated output pixels."
+  },
+  "mediaPricingTokens": "Per 1M tokens",
+  "@mediaPricingTokens": {
+    "description": "Media pricing unit for one million tokens. The image or video editor accepts separate input and output token rates."
+  },
+  "mediaPricingRefresh": "Refresh reference price",
+  "@mediaPricingRefresh": {
+    "description": "Button in the media model pricing form that updates the models.dev catalog online."
+  },
+  "statsMediaVideoCount": "{count, plural, one{1 video} other{{count} videos}}",
+  "@statsMediaVideoCount": {
+    "description": "Number of generated videos in usage statistics. The count is the actual number of outputs.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsMediaSeconds": "{seconds} s of video",
+  "@statsMediaSeconds": {
+    "description": "Generated video playback duration in usage statistics. The seconds placeholder is a formatted number.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "statsMediaUnpriced": "{count, plural, one{1 model has unpriced requests} other{{count} models have unpriced requests}}",
+  "@statsMediaUnpriced": {
+    "description": "Usage statistics notice when requests from count models have no known price, including media requests with no tokens.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

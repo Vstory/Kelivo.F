@@ -80,6 +80,17 @@ part 'chat_context_repository.dart';
 part 'chat_image_context_repository.dart';
 part 'chat_compression_repository.dart';
 
+/// Attachment inventory queries use alias p. An inline URI cannot name a
+/// managed file. Keep other fields intact, including the malformed-row signal.
+const attachmentReferencePayloadSql = r'''
+  CASE WHEN p.kind IN ('image','file') THEN CASE
+    WHEN NOT json_valid(p.payload) THEN '{'
+    WHEN substr(ltrim(json_extract(p.payload, '$.uri')), 1, 5) = 'data:'
+      THEN json_replace(p.payload, '$.uri', 'data:,')
+    ELSE p.payload END
+  ELSE p.payload END
+''';
+
 typedef ChatDatabaseSnapshotInfo = ({
   int schemaVersion,
   int conversationCount,
@@ -208,6 +219,8 @@ class SandboxPathMigrationResult {
   final int skippedParts;
 }
 
+typedef SafeLaunchEntry = ({String id, String title, DateTime? updatedAt});
+
 class ChatDatabaseRepository {
   ChatDatabaseRepository(
     this._db, {
@@ -277,6 +290,37 @@ class ChatDatabaseRepository {
       });
 
   final File? _databaseFile;
+
+  /// Recovery lists must never materialize message bodies, previews or avatars.
+  Future<List<SafeLaunchEntry>> safeLaunchEntries({
+    required bool assistants,
+    required int offset,
+    required int limit,
+  }) async {
+    final sql = assistants
+        ? '''SELECT id, CASE WHEN json_valid(payload) THEN
+               substr(json_extract(payload, '\$.name'), 1, 160) END AS title,
+               NULL AS updated_at FROM assistant_rows ORDER BY sort_order, id'''
+        : '''SELECT id, substr(title, 1, 160) AS title, updated_at
+             FROM conversation_rows ORDER BY updated_at DESC, id''';
+    final rows = await _db
+        .customSelect(
+          '$sql LIMIT ? OFFSET ?',
+          variables: [Variable.withInt(limit), Variable.withInt(offset)],
+        )
+        .get();
+    return [
+      for (final row in rows)
+        (
+          id: row.read<String>('id'),
+          title: row.readNullable<String>('title') ?? '',
+          updatedAt: assistants
+              ? null
+              : _dateTimeFromSqlite(row.data['updated_at']),
+        ),
+    ];
+  }
+
   File? get databaseFile => _databaseFile;
   final ChatDatabaseObserver _observer;
 
@@ -1388,6 +1432,8 @@ class ChatDatabaseRepository {
       'cost_micros',
       'currency',
       'source',
+      'media_request_id',
+      'media_usage_json',
     ],
     'usage_day_rows': [
       'local_day',
@@ -1406,6 +1452,9 @@ class ChatDatabaseRepository {
       'cost_micros',
       'speed_tokens',
       'speed_ms',
+      'image_count',
+      'video_count',
+      'video_seconds',
     ],
   };
 
@@ -2126,16 +2175,17 @@ class ChatDatabaseRepository {
         );
   }
 
-  Future<List<ChatMessage>> getMessagesForAssetReferenceBackfill({
+  Future<List<({String id, String conversationId, List<MessagePart> parts})>>
+  getMessagesForAssetReferenceBackfill({
     required String afterMessageId,
     required bool includeLegacyCandidates,
     int limit = 360,
   }) async {
-    if (limit <= 0) return const <ChatMessage>[];
+    if (limit <= 0) return const [];
     final rows = await _db
         .customSelect(
           '''
-          SELECT m.* FROM message_rows m
+          WITH candidates AS (SELECT m.id, m.conversation_id FROM message_rows m
           WHERE m.id > ? AND (
             EXISTS (
               SELECT 1 FROM asset_reference_dirty_rows d
@@ -2153,19 +2203,57 @@ class ChatDatabaseRepository {
               )
             ))
           )
-          ORDER BY m.id LIMIT ?;
+          ORDER BY m.id LIMIT ?)
+          SELECT c.id, c.conversation_id, p.ordinal, p.kind,
+            $attachmentReferencePayloadSql AS payload
+          FROM candidates c LEFT JOIN message_part_rows p ON p.revision_id = c.id
+            AND (p.kind IN ('image','file') OR (p.kind = 'tool_call' AND
+              (instr(p.payload, '"previewImage"') OR instr(p.payload, '"chatImage"'))))
+          ORDER BY c.id, p.ordinal;
         ''',
           variables: [
             Variable<String>(afterMessageId),
             Variable<bool>(includeLegacyCandidates),
             Variable<int>(limit),
           ],
-          readsFrom: {_db.messageRows, _db.messagePartRows},
+          readsFrom: {
+            _db.messageRows,
+            _db.messagePartRows,
+            _db.assetReferenceDirtyRows,
+            _db.messageAssetRows,
+          },
         )
         .get();
-    return _messagesFromRowsWithParts(
-      rows.map((row) => _db.messageRows.map(row.data)).toList(growable: false),
-    );
+    // Empty sets still need to clear obsolete links. Keep only attachment
+    // parts and never transfer a historical base64 body to the UI isolate.
+    final revisions =
+        <
+          String,
+          ({String id, String conversationId, List<MessagePart> parts})
+        >{};
+    for (final row in rows) {
+      final id = row.read<String>('id');
+      final revision = revisions.putIfAbsent(
+        id,
+        () => (
+          id: id,
+          conversationId: row.read<String>('conversation_id'),
+          parts: <MessagePart>[],
+        ),
+      );
+      final kind = row.readNullable<String>('kind');
+      if (kind != null) {
+        revision.parts.add(
+          _hydratePart(
+            revisionId: id,
+            ordinal: row.read<int>('ordinal'),
+            kind: kind,
+            payload: row.read<String>('payload'),
+          ),
+        );
+      }
+    }
+    return revisions.values.toList(growable: false);
   }
 
   Future<bool> hasPendingAssetReferenceSync() async {

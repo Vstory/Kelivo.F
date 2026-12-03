@@ -1866,6 +1866,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startupRecoveryRepairButton => 'Repair and restart';
 
   @override
+  String get safeLaunchTitle => 'Safe Launch';
+
+  @override
+  String get safeLaunchHint =>
+      'Start a new chat or manage your data without opening previous conversations.';
+
+  @override
+  String get safeLaunchNewChat => 'Start a new chat';
+
+  @override
+  String get safeLaunchChooseAssistant => 'Start with another assistant';
+
+  @override
+  String get safeLaunchDeleteChat => 'Delete a conversation';
+
+  @override
+  String get safeLaunchExport => 'Export a full backup';
+
+  @override
+  String get safeLaunchNoAssistants =>
+      'No assistants yet. You can start a new chat from Safe Launch.';
+
+  @override
+  String get safeLaunchMore => 'Load more';
+
+  @override
   String get startupRecoveryExportButton => 'Export a copy of my data';
 
   @override
@@ -18556,6 +18582,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationReuseSettings => 'Reuse inputs';
 
   @override
+  String get creationReuseDraftReplaced => 'Draft inputs replaced';
+
+  @override
+  String get creationReuseUndo => 'Undo';
+
+  @override
+  String get creationReuseUndoUnavailable =>
+      'The draft has changed. Undo is no longer available.';
+
+  @override
   String creationReuseSkippedReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -19951,4 +19987,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tokenUsagePreviewDesktop =>
       'Move it outside the loop so all three retries share the same key and the server can detect duplicates.';
+
+  @override
+  String get mediaPricingTitle => 'Generation pricing';
+
+  @override
+  String get mediaPricingCatalog => 'Catalog reference price';
+
+  @override
+  String get mediaPricingUnit => 'Billing unit';
+
+  @override
+  String get mediaPricingRate => 'Unit price';
+
+  @override
+  String get mediaPricingRequest => 'Per request';
+
+  @override
+  String get mediaPricingImage => 'Per image';
+
+  @override
+  String get mediaPricingVideo => 'Per video';
+
+  @override
+  String get mediaPricingSecond => 'Per second of video';
+
+  @override
+  String get mediaPricingMegapixel => 'Per megapixel';
+
+  @override
+  String get mediaPricingTokens => 'Per 1M tokens';
+
+  @override
+  String get mediaPricingRefresh => 'Refresh reference price';
+
+  @override
+  String statsMediaVideoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos',
+      one: '1 video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMediaSeconds(String seconds) {
+    return '$seconds s of video';
+  }
+
+  @override
+  String statsMediaUnpriced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count models have unpriced requests',
+      one: '1 model has unpriced requests',
+    );
+    return '$_temp0';
+  }
 }

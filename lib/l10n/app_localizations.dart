@@ -3502,6 +3502,54 @@ abstract class AppLocalizations {
   /// **'Repair and restart'**
   String get startupRecoveryRepairButton;
 
+  /// Short title of the Android and iOS home screen shortcut and the recovery menu that opens without restoring a chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe Launch'**
+  String get safeLaunchTitle;
+
+  /// Introductory text on the Safe Launch menu explaining that chat messages are not opened automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new chat or manage your data without opening previous conversations.'**
+  String get safeLaunchHint;
+
+  /// Safe Launch action that starts a fresh chat with the current assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new chat'**
+  String get safeLaunchNewChat;
+
+  /// Safe Launch action and picker title for selecting an assistant by name and starting a fresh chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with another assistant'**
+  String get safeLaunchChooseAssistant;
+
+  /// Safe Launch action and list title for finding a conversation by title and deleting it after confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete a conversation'**
+  String get safeLaunchDeleteChat;
+
+  /// Safe Launch action that saves a restorable local backup including conversations, settings and files, using the existing encryption preference.
+  ///
+  /// In en, this message translates to:
+  /// **'Export a full backup'**
+  String get safeLaunchExport;
+
+  /// Empty assistant picker in Safe Launch on a new installation.
+  ///
+  /// In en, this message translates to:
+  /// **'No assistants yet. You can start a new chat from Safe Launch.'**
+  String get safeLaunchNoAssistants;
+
+  /// Button to load another page of conversation titles or assistant names in Safe Launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get safeLaunchMore;
+
   /// Action tile that exports a copy of the user's data to a safe location during startup recovery.
   ///
   /// In en, this message translates to:
@@ -32424,6 +32472,24 @@ abstract class AppLocalizations {
   /// **'Reuse inputs'**
   String get creationReuseSettings;
 
+  /// Creation notification after Reuse inputs replaces an unsent prompt or attached images in the target draft. Appears alongside the Undo button.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft inputs replaced'**
+  String get creationReuseDraftReplaced;
+
+  /// Button on the Creation notification after Reuse inputs replaces a nonempty draft. Restores the previous inputs in that same draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get creationReuseUndo;
+
+  /// Creation notification when the user taps Undo after the reused draft was edited, sent, or replaced again. The more recent draft is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft has changed. Undo is no longer available.'**
+  String get creationReuseUndoUnavailable;
+
   /// Message after reusing an image generation when some original references are missing or have no matching input field on the selected model. The other inputs have already been placed in the draft. {count} is the number of skipped images.
   ///
   /// In en, this message translates to:
@@ -34685,6 +34751,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move it outside the loop so all three retries share the same key and the server can detect duplicates.'**
   String get tokenUsagePreviewDesktop;
+
+  /// Section title in the image and video model editor for the cost of generating media.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation pricing'**
+  String get mediaPricingTitle;
+
+  /// Automatic option in the media pricing unit menu. Uses the current models.dev reference price for this provider and model.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog reference price'**
+  String get mediaPricingCatalog;
+
+  /// Label for the billing unit selector in the media model editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing unit'**
+  String get mediaPricingUnit;
+
+  /// Amount paid per selected billing unit in the image or video model editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get mediaPricingRate;
+
+  /// Media billing unit. One successful upstream generation request, including one that returns multiple outputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Per request'**
+  String get mediaPricingRequest;
+
+  /// Image model billing unit, charged for each generated image.
+  ///
+  /// In en, this message translates to:
+  /// **'Per image'**
+  String get mediaPricingImage;
+
+  /// Video model billing unit, charged for each generated video.
+  ///
+  /// In en, this message translates to:
+  /// **'Per video'**
+  String get mediaPricingVideo;
+
+  /// Video pricing unit for a second of generated video duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Per second of video'**
+  String get mediaPricingSecond;
+
+  /// Image pricing unit for one million generated output pixels.
+  ///
+  /// In en, this message translates to:
+  /// **'Per megapixel'**
+  String get mediaPricingMegapixel;
+
+  /// Media pricing unit for one million tokens. The image or video editor accepts separate input and output token rates.
+  ///
+  /// In en, this message translates to:
+  /// **'Per 1M tokens'**
+  String get mediaPricingTokens;
+
+  /// Button in the media model pricing form that updates the models.dev catalog online.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh reference price'**
+  String get mediaPricingRefresh;
+
+  /// Number of generated videos in usage statistics. The count is the actual number of outputs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 video} other{{count} videos}}'**
+  String statsMediaVideoCount(int count);
+
+  /// Generated video playback duration in usage statistics. The seconds placeholder is a formatted number.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s of video'**
+  String statsMediaSeconds(String seconds);
+
+  /// Usage statistics notice when requests from count models have no known price, including media requests with no tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 model has unpriced requests} other{{count} models have unpriced requests}}'**
+  String statsMediaUnpriced(int count);
 }
 
 class _AppLocalizationsDelegate

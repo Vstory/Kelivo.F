@@ -782,6 +782,26 @@ class SettingsProvider extends ChangeNotifier {
       onProviderModelsRetired = null,
       _loaded = Future<void>.value();
 
+  /// Resolve the saved export encryption policy without initializing chat
+  /// providers, seeding models or running unrelated settings migrations.
+  static Future<SettingsProvider> forBackupExport(
+    BusinessPreferences preferences, {
+    SettingsProvider? current,
+  }) async {
+    if (current != null) {
+      try {
+        await current.loaded;
+        return current;
+      } catch (_) {
+        // A broken unrelated setting must not prevent a recovery export.
+      }
+    }
+    await preferences.load();
+    return SettingsProvider._withoutLoad(preferences)
+      .._backupEncryptionEnabled =
+          preferences.getBool(_backupEncryptionEnabledKey) ?? false;
+  }
+
   final BusinessPreferences _preferences;
   final Future<void> Function(String providerKey)? onProviderModelsRetired;
   late final Future<void> _loaded;

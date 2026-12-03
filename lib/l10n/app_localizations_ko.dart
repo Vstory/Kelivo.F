@@ -1825,6 +1825,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get startupRecoveryRepairButton => '복구 후 재시작';
 
   @override
+  String get safeLaunchTitle => '안전 실행';
+
+  @override
+  String get safeLaunchHint => '이전 대화를 열지 않고 새 대화를 시작하거나 데이터를 관리할 수 있습니다.';
+
+  @override
+  String get safeLaunchNewChat => '새 대화 시작';
+
+  @override
+  String get safeLaunchChooseAssistant => '다른 어시스턴트로 시작';
+
+  @override
+  String get safeLaunchDeleteChat => '대화 삭제';
+
+  @override
+  String get safeLaunchExport => '전체 백업 내보내기';
+
+  @override
+  String get safeLaunchNoAssistants =>
+      '아직 어시스턴트가 없습니다. 안전 실행에서 새 대화를 시작할 수 있습니다.';
+
+  @override
+  String get safeLaunchMore => '더 보기';
+
+  @override
   String get startupRecoveryExportButton => '내 데이터 사본 내보내기';
 
   @override
@@ -17990,6 +18015,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creationReuseSettings => '입력 재사용';
 
   @override
+  String get creationReuseDraftReplaced => '초안 입력이 교체되었습니다';
+
+  @override
+  String get creationReuseUndo => '실행 취소';
+
+  @override
+  String get creationReuseUndoUnavailable => '초안이 변경되어 실행 취소를 사용할 수 없습니다.';
+
+  @override
   String creationReuseSkippedReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -19344,4 +19378,62 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get tokenUsagePreviewDesktop =>
       '반복문 밖으로 옮겨 세 번의 재시도가 같은 키를 공유하게 하면 서버에서 중복을 식별하고 제거할 수 있습니다.';
+
+  @override
+  String get mediaPricingTitle => '생성 가격';
+
+  @override
+  String get mediaPricingCatalog => '카탈로그 참조 가격';
+
+  @override
+  String get mediaPricingUnit => '과금 단위';
+
+  @override
+  String get mediaPricingRate => '단가';
+
+  @override
+  String get mediaPricingRequest => '요청당';
+
+  @override
+  String get mediaPricingImage => '이미지당';
+
+  @override
+  String get mediaPricingVideo => '동영상당';
+
+  @override
+  String get mediaPricingSecond => '동영상 초당';
+
+  @override
+  String get mediaPricingMegapixel => '메가픽셀당';
+
+  @override
+  String get mediaPricingTokens => '1M 토큰당';
+
+  @override
+  String get mediaPricingRefresh => '참조 가격 새로고침';
+
+  @override
+  String statsMediaVideoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '동영상 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMediaSeconds(String seconds) {
+    return '동영상 $seconds초';
+  }
+
+  @override
+  String statsMediaUnpriced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '가격이 책정되지 않은 요청이 있는 모델 $count개',
+    );
+    return '$_temp0';
+  }
 }

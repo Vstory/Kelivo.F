@@ -1469,7 +1469,10 @@ List<ActionSheetItem> _artworkActions(
   final image = item.mode == MediaMode.image;
   final batch = media.batch(item.batchId);
   return [
-    if (image && canReuseSettings && batch != null)
+    if (image &&
+        canReuseSettings &&
+        batch != null &&
+        batch.mode == MediaMode.image)
       creationReuseSettingsAction(
         context,
         media,
@@ -1558,12 +1561,32 @@ ActionSheetItem creationReuseSettingsAction(
     icon: Lucide.SlidersHorizontal,
     label: l10n.creationReuseSettings,
     onTap: () => _runArtworkAction(context, () async {
-      final skipped = media.reuseImageSettings(topicId, batch.id);
-      if (skipped > 0) {
+      final (:skippedReferences, :undo) = media.reuseImageSettings(
+        topicId,
+        batch.id,
+      );
+      if (undo != null || skippedReferences > 0) {
+        final navigator = Navigator.of(context, rootNavigator: true);
         showAppSnackBar(
           context,
-          type: NotificationType.warning,
-          message: l10n.creationReuseSkippedReferences(skipped),
+          type: skippedReferences > 0
+              ? NotificationType.warning
+              : NotificationType.info,
+          message: skippedReferences > 0
+              ? l10n.creationReuseSkippedReferences(skippedReferences)
+              : l10n.creationReuseDraftReplaced,
+          duration: Duration(seconds: undo == null ? 3 : 6),
+          actionLabel: undo == null ? null : l10n.creationReuseUndo,
+          onAction: undo == null
+              ? null
+              : () {
+                  if (!undo() && navigator.mounted) {
+                    showAppSnackBar(
+                      navigator.context,
+                      message: l10n.creationReuseUndoUnavailable,
+                    );
+                  }
+                },
         );
       }
       onApplied?.call();
