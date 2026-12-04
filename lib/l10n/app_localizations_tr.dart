@@ -4020,6 +4020,50 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modelDetailSheetCustomBodyTitle => 'Özel Body';
 
   @override
+  String get modelFetchTitle => 'Modelleri getir';
+
+  @override
+  String get modelFetchSearchHint =>
+      'Model adlarında veya API kimliklerinde ara';
+
+  @override
+  String get modelFetchAdded => 'Eklendi';
+
+  @override
+  String get modelTypeDecision => 'Karar';
+
+  @override
+  String get modelFetchNotAdded => 'Eklenmedi';
+
+  @override
+  String get modelFetchRefresh => 'Yeniden getir';
+
+  @override
+  String get modelFetchFailed => 'Modeller getirilemedi';
+
+  @override
+  String get modelFetchFailureHint =>
+      'API anahtarını, sağlayıcı URL\'sini ve bağlantınızı kontrol edin.';
+
+  @override
+  String modelFetchSummary(int added, int total) {
+    return 'Eklendi $added / $total';
+  }
+
+  @override
+  String modelFetchDesktopSummary(int added, int total) {
+    return 'Eklendi $added / $total model · Değişiklikler hemen kaydedilir';
+  }
+
+  @override
+  String modelFetchFilteredSummary(int added, int total) {
+    return '$total eşleşme · $added eklendi';
+  }
+
+  @override
+  String get modelFetchRemoveAll => 'Tümünü kaldır';
+
+  @override
   String get modelFetchInvertTooltip => 'Seçimi ters çevir';
 
   @override
@@ -4439,13 +4483,57 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modelSpecFormAdvancedSection => 'İstek';
 
   @override
+  String get modelSelectSheetDesktopSearchHint =>
+      'Model adı, ID veya sağlayıcı ara…';
+
+  @override
+  String get modelSelectSheetCollapseAll => 'Tüm grupları daralt';
+
+  @override
+  String get modelSelectSheetExpandAll => 'Tüm grupları genişlet';
+
+  @override
+  String get modelSelectSheetSort => 'Sırala';
+
+  @override
+  String get modelSelectSheetDragToReorder => 'Sıralamak için sürükleyin';
+
+  @override
+  String get modelSelectSheetNoMatches => 'Eşleşen model yok';
+
+  @override
+  String get modelSelectSheetNoMatchesHint =>
+      'Aramanızı temizlemeyi veya yetenek filtresini değiştirmeyi deneyin.';
+
+  @override
+  String get modelSelectSheetResetFilters => 'Filtreleri temizle';
+
+  @override
+  String get modelSelectSheetKeyMove => 'Taşı';
+
+  @override
+  String get modelSelectSheetKeyFold => 'Grubu daralt';
+
+  @override
+  String get modelSelectSheetRightClick => 'Sağ tık';
+
+  @override
+  String get modelSelectSheetEditParameters => 'Parametreleri düzenle';
+
+  @override
+  String modelSelectSheetAssistantModel(String model) {
+    return 'Asistan: $model';
+  }
+
+  @override
   String get modelSelectSheetSearchHint => 'Model veya sağlayıcı ara';
 
   @override
   String get modelSelectSheetFavoritesSection => 'Favoriler';
 
   @override
-  String get modelSelectSheetFollowAssistant => 'Asistanı takip et';
+  String get modelSelectSheetFollowAssistant =>
+      'Asistanın varsayılan modelini takip et';
 
   @override
   String get modelSelectSheetFavoriteTooltip => 'Favori';
@@ -4780,7 +4868,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get providerDetailPageRemoveGroupTooltip => 'Grubu kaldır';
 
   @override
-  String get providerDetailPageAddGroupTooltip => 'Grubu ekle';
+  String get providerDetailPageAddGroupTooltip => 'Grup ekle';
 
   @override
   String get providerDetailPageFilterHint => 'Filtrelemek için model adı yazın';

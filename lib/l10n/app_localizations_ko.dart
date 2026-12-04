@@ -3894,6 +3894,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modelDetailSheetCustomBodyTitle => '사용자 지정 본문';
 
   @override
+  String get modelFetchTitle => '모델 가져오기';
+
+  @override
+  String get modelFetchSearchHint => '모델 이름 또는 API ID 검색';
+
+  @override
+  String get modelFetchAdded => '추가됨';
+
+  @override
+  String get modelTypeDecision => '의사 결정';
+
+  @override
+  String get modelFetchNotAdded => '추가 안 됨';
+
+  @override
+  String get modelFetchRefresh => '다시 가져오기';
+
+  @override
+  String get modelFetchFailed => '모델을 가져오지 못했습니다';
+
+  @override
+  String get modelFetchFailureHint => 'API 키, 공급자 URL, 네트워크 연결을 확인하세요.';
+
+  @override
+  String modelFetchSummary(int added, int total) {
+    return '추가됨 $added / $total';
+  }
+
+  @override
+  String modelFetchDesktopSummary(int added, int total) {
+    return '추가됨 $added / $total개 모델 · 변경 사항 즉시 저장됨';
+  }
+
+  @override
+  String modelFetchFilteredSummary(int added, int total) {
+    return '$total개 일치 · $added개 추가됨';
+  }
+
+  @override
+  String get modelFetchRemoveAll => '모두 제거';
+
+  @override
   String get modelFetchInvertTooltip => '반전';
 
   @override
@@ -4302,13 +4344,54 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modelSpecFormAdvancedSection => '요청';
 
   @override
+  String get modelSelectSheetDesktopSearchHint => '모델 이름, ID 또는 공급자 검색…';
+
+  @override
+  String get modelSelectSheetCollapseAll => '모든 그룹 접기';
+
+  @override
+  String get modelSelectSheetExpandAll => '모든 그룹 펼치기';
+
+  @override
+  String get modelSelectSheetSort => '정렬';
+
+  @override
+  String get modelSelectSheetDragToReorder => '드래그하여 순서 변경';
+
+  @override
+  String get modelSelectSheetNoMatches => '일치하는 모델 없음';
+
+  @override
+  String get modelSelectSheetNoMatchesHint => '검색어를 지우거나 기능 필터를 변경해 보세요.';
+
+  @override
+  String get modelSelectSheetResetFilters => '필터 지우기';
+
+  @override
+  String get modelSelectSheetKeyMove => '이동';
+
+  @override
+  String get modelSelectSheetKeyFold => '그룹 접기';
+
+  @override
+  String get modelSelectSheetRightClick => '오른쪽 클릭';
+
+  @override
+  String get modelSelectSheetEditParameters => '매개변수 편집';
+
+  @override
+  String modelSelectSheetAssistantModel(String model) {
+    return '어시스턴트: $model';
+  }
+
+  @override
   String get modelSelectSheetSearchHint => '모델 또는 공급자 검색';
 
   @override
   String get modelSelectSheetFavoritesSection => '즐겨찾기';
 
   @override
-  String get modelSelectSheetFollowAssistant => '어시스턴트 따르기';
+  String get modelSelectSheetFollowAssistant => '어시스턴트 기본 모델 따르기';
 
   @override
   String get modelSelectSheetFavoriteTooltip => '즐겨찾기';

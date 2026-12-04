@@ -3824,6 +3824,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modelDetailSheetCustomBodyTitle => '自定义 Body';
 
   @override
+  String get modelFetchTitle => '获取模型';
+
+  @override
+  String get modelFetchSearchHint => '搜索模型名称或 API ID';
+
+  @override
+  String get modelFetchAdded => '已添加';
+
+  @override
+  String get modelTypeDecision => '决策';
+
+  @override
+  String get modelFetchNotAdded => '未添加';
+
+  @override
+  String get modelFetchRefresh => '重新获取';
+
+  @override
+  String get modelFetchFailed => '无法获取模型列表';
+
+  @override
+  String get modelFetchFailureHint => '请检查 API 密钥、供应商地址和网络连接。';
+
+  @override
+  String modelFetchSummary(int added, int total) {
+    return '已添加 $added / $total';
+  }
+
+  @override
+  String modelFetchDesktopSummary(int added, int total) {
+    return '已添加 $added / $total 个模型 · 点选即生效';
+  }
+
+  @override
+  String modelFetchFilteredSummary(int added, int total) {
+    return '筛选 $total 项 · 已添 $added';
+  }
+
+  @override
+  String get modelFetchRemoveAll => '全部移除';
+
+  @override
   String get modelFetchInvertTooltip => '反选';
 
   @override
@@ -4228,13 +4270,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modelSpecFormAdvancedSection => '请求';
 
   @override
-  String get modelSelectSheetSearchHint => '搜索模型或服务商';
+  String get modelSelectSheetDesktopSearchHint => '搜索模型名称、ID 或供应商…';
+
+  @override
+  String get modelSelectSheetCollapseAll => '折叠全部分组';
+
+  @override
+  String get modelSelectSheetExpandAll => '展开全部分组';
+
+  @override
+  String get modelSelectSheetSort => '排序';
+
+  @override
+  String get modelSelectSheetDragToReorder => '拖动排序';
+
+  @override
+  String get modelSelectSheetNoMatches => '没有找到匹配的模型';
+
+  @override
+  String get modelSelectSheetNoMatchesHint => '试试清除搜索关键词或切换能力筛选';
+
+  @override
+  String get modelSelectSheetResetFilters => '清除筛选条件';
+
+  @override
+  String get modelSelectSheetKeyMove => '移动';
+
+  @override
+  String get modelSelectSheetKeyFold => '折叠分组';
+
+  @override
+  String get modelSelectSheetRightClick => '右键';
+
+  @override
+  String get modelSelectSheetEditParameters => '编辑参数';
+
+  @override
+  String modelSelectSheetAssistantModel(String model) {
+    return '当前助手：$model';
+  }
+
+  @override
+  String get modelSelectSheetSearchHint => '搜索模型或供应商';
 
   @override
   String get modelSelectSheetFavoritesSection => '收藏';
 
   @override
-  String get modelSelectSheetFollowAssistant => '跟随助手';
+  String get modelSelectSheetFollowAssistant => '跟随助手默认模型';
 
   @override
   String get modelSelectSheetFavoriteTooltip => '收藏';
@@ -4548,10 +4631,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerDetailPageOtherModelsGroupTitle => '其他模型';
 
   @override
-  String get providerDetailPageRemoveGroupTooltip => '移除本组';
+  String get providerDetailPageRemoveGroupTooltip => '移除整组';
 
   @override
-  String get providerDetailPageAddGroupTooltip => '添加本组';
+  String get providerDetailPageAddGroupTooltip => '添加整组';
 
   @override
   String get providerDetailPageFilterHint => '输入模型名称筛选';
@@ -22686,6 +22769,48 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get modelDetailSheetCustomBodyTitle => '自定义 Body';
 
   @override
+  String get modelFetchTitle => '获取模型';
+
+  @override
+  String get modelFetchSearchHint => '搜索模型名称或 API ID';
+
+  @override
+  String get modelFetchAdded => '已添加';
+
+  @override
+  String get modelTypeDecision => '决策';
+
+  @override
+  String get modelFetchNotAdded => '未添加';
+
+  @override
+  String get modelFetchRefresh => '重新获取';
+
+  @override
+  String get modelFetchFailed => '无法获取模型列表';
+
+  @override
+  String get modelFetchFailureHint => '请检查 API 密钥、供应商地址和网络连接。';
+
+  @override
+  String modelFetchSummary(int added, int total) {
+    return '已添加 $added / $total';
+  }
+
+  @override
+  String modelFetchDesktopSummary(int added, int total) {
+    return '已添加 $added / $total 个模型 · 点选即生效';
+  }
+
+  @override
+  String modelFetchFilteredSummary(int added, int total) {
+    return '筛选 $total 项 · 已添 $added';
+  }
+
+  @override
+  String get modelFetchRemoveAll => '全部移除';
+
+  @override
   String get modelFetchInvertTooltip => '反选';
 
   @override
@@ -23090,13 +23215,54 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get modelSpecFormAdvancedSection => '请求';
 
   @override
-  String get modelSelectSheetSearchHint => '搜索模型或服务商';
+  String get modelSelectSheetDesktopSearchHint => '搜索模型名称、ID 或供应商…';
+
+  @override
+  String get modelSelectSheetCollapseAll => '折叠全部分组';
+
+  @override
+  String get modelSelectSheetExpandAll => '展开全部分组';
+
+  @override
+  String get modelSelectSheetSort => '排序';
+
+  @override
+  String get modelSelectSheetDragToReorder => '拖动排序';
+
+  @override
+  String get modelSelectSheetNoMatches => '没有找到匹配的模型';
+
+  @override
+  String get modelSelectSheetNoMatchesHint => '试试清除搜索关键词或切换能力筛选';
+
+  @override
+  String get modelSelectSheetResetFilters => '清除筛选条件';
+
+  @override
+  String get modelSelectSheetKeyMove => '移动';
+
+  @override
+  String get modelSelectSheetKeyFold => '折叠分组';
+
+  @override
+  String get modelSelectSheetRightClick => '右键';
+
+  @override
+  String get modelSelectSheetEditParameters => '编辑参数';
+
+  @override
+  String modelSelectSheetAssistantModel(String model) {
+    return '当前助手：$model';
+  }
+
+  @override
+  String get modelSelectSheetSearchHint => '搜索模型或供应商';
 
   @override
   String get modelSelectSheetFavoritesSection => '收藏';
 
   @override
-  String get modelSelectSheetFollowAssistant => '跟随助手';
+  String get modelSelectSheetFollowAssistant => '跟随助手默认模型';
 
   @override
   String get modelSelectSheetFavoriteTooltip => '收藏';
@@ -23410,10 +23576,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get providerDetailPageOtherModelsGroupTitle => '其他模型';
 
   @override
-  String get providerDetailPageRemoveGroupTooltip => '移除本组';
+  String get providerDetailPageRemoveGroupTooltip => '移除整组';
 
   @override
-  String get providerDetailPageAddGroupTooltip => '添加本组';
+  String get providerDetailPageAddGroupTooltip => '添加整组';
 
   @override
   String get providerDetailPageFilterHint => '输入模型名称筛选';
@@ -41558,6 +41724,48 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get modelDetailSheetCustomBodyTitle => '自訂 Body';
 
   @override
+  String get modelFetchTitle => '取得模型';
+
+  @override
+  String get modelFetchSearchHint => '搜尋模型名稱或 API ID';
+
+  @override
+  String get modelFetchAdded => '已新增';
+
+  @override
+  String get modelTypeDecision => '決策';
+
+  @override
+  String get modelFetchNotAdded => '未新增';
+
+  @override
+  String get modelFetchRefresh => '重新取得';
+
+  @override
+  String get modelFetchFailed => '無法取得模型';
+
+  @override
+  String get modelFetchFailureHint => '請檢查 API 金鑰、供應商網址和網路連線。';
+
+  @override
+  String modelFetchSummary(int added, int total) {
+    return '已新增 $added / $total';
+  }
+
+  @override
+  String modelFetchDesktopSummary(int added, int total) {
+    return '已新增 $added / $total 個模型 · 變更立即儲存';
+  }
+
+  @override
+  String modelFetchFilteredSummary(int added, int total) {
+    return '$total 筆符合 · 已新增 $added';
+  }
+
+  @override
+  String get modelFetchRemoveAll => '全部移除';
+
+  @override
   String get modelFetchInvertTooltip => '反選';
 
   @override
@@ -41962,13 +42170,54 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get modelSpecFormAdvancedSection => '請求';
 
   @override
+  String get modelSelectSheetDesktopSearchHint => '搜尋模型名稱、ID 或供應商…';
+
+  @override
+  String get modelSelectSheetCollapseAll => '摺疊全部分組';
+
+  @override
+  String get modelSelectSheetExpandAll => '展開全部分組';
+
+  @override
+  String get modelSelectSheetSort => '排序';
+
+  @override
+  String get modelSelectSheetDragToReorder => '拖曳排序';
+
+  @override
+  String get modelSelectSheetNoMatches => '沒有找到符合的模型';
+
+  @override
+  String get modelSelectSheetNoMatchesHint => '試試清除搜尋關鍵字或切換能力篩選';
+
+  @override
+  String get modelSelectSheetResetFilters => '清除篩選條件';
+
+  @override
+  String get modelSelectSheetKeyMove => '移動';
+
+  @override
+  String get modelSelectSheetKeyFold => '摺疊分組';
+
+  @override
+  String get modelSelectSheetRightClick => '右鍵';
+
+  @override
+  String get modelSelectSheetEditParameters => '編輯參數';
+
+  @override
+  String modelSelectSheetAssistantModel(String model) {
+    return '目前助手：$model';
+  }
+
+  @override
   String get modelSelectSheetSearchHint => '搜尋模型或供應商';
 
   @override
   String get modelSelectSheetFavoritesSection => '收藏';
 
   @override
-  String get modelSelectSheetFollowAssistant => '跟隨助手';
+  String get modelSelectSheetFollowAssistant => '跟隨助手預設模型';
 
   @override
   String get modelSelectSheetFavoriteTooltip => '收藏';
@@ -42282,10 +42531,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get providerDetailPageOtherModelsGroupTitle => '其他模型';
 
   @override
-  String get providerDetailPageRemoveGroupTooltip => '移除本組';
+  String get providerDetailPageRemoveGroupTooltip => '移除整組';
 
   @override
-  String get providerDetailPageAddGroupTooltip => '新增本組';
+  String get providerDetailPageAddGroupTooltip => '新增整組';
 
   @override
   String get providerDetailPageFilterHint => '輸入模型名稱篩選';

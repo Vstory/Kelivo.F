@@ -3989,6 +3989,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelDetailSheetCustomBodyTitle => 'Custom Body';
 
   @override
+  String get modelFetchTitle => 'Fetch models';
+
+  @override
+  String get modelFetchSearchHint => 'Search model names or API IDs';
+
+  @override
+  String get modelFetchAdded => 'Added';
+
+  @override
+  String get modelTypeDecision => 'Decision';
+
+  @override
+  String get modelFetchNotAdded => 'Not added';
+
+  @override
+  String get modelFetchRefresh => 'Fetch again';
+
+  @override
+  String get modelFetchFailed => 'Couldn’t fetch models';
+
+  @override
+  String get modelFetchFailureHint =>
+      'Check the API key, the provider URL, and your connection.';
+
+  @override
+  String modelFetchSummary(int added, int total) {
+    return 'Added $added / $total';
+  }
+
+  @override
+  String modelFetchDesktopSummary(int added, int total) {
+    return 'Added $added / $total models · Changes saved immediately';
+  }
+
+  @override
+  String modelFetchFilteredSummary(int added, int total) {
+    return '$total matches · $added added';
+  }
+
+  @override
+  String get modelFetchRemoveAll => 'Remove all';
+
+  @override
   String get modelFetchInvertTooltip => 'Invert';
 
   @override
@@ -4407,13 +4450,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelSpecFormAdvancedSection => 'Request';
 
   @override
+  String get modelSelectSheetDesktopSearchHint =>
+      'Search model name, ID or provider…';
+
+  @override
+  String get modelSelectSheetCollapseAll => 'Collapse all groups';
+
+  @override
+  String get modelSelectSheetExpandAll => 'Expand all groups';
+
+  @override
+  String get modelSelectSheetSort => 'Sort';
+
+  @override
+  String get modelSelectSheetDragToReorder => 'Drag to reorder';
+
+  @override
+  String get modelSelectSheetNoMatches => 'No matching models';
+
+  @override
+  String get modelSelectSheetNoMatchesHint =>
+      'Try clearing your search or changing the capability filter.';
+
+  @override
+  String get modelSelectSheetResetFilters => 'Clear filters';
+
+  @override
+  String get modelSelectSheetKeyMove => 'Move';
+
+  @override
+  String get modelSelectSheetKeyFold => 'Fold group';
+
+  @override
+  String get modelSelectSheetRightClick => 'Right-click';
+
+  @override
+  String get modelSelectSheetEditParameters => 'Edit parameters';
+
+  @override
+  String modelSelectSheetAssistantModel(String model) {
+    return 'Assistant: $model';
+  }
+
+  @override
   String get modelSelectSheetSearchHint => 'Search models or providers';
 
   @override
   String get modelSelectSheetFavoritesSection => 'Favorites';
 
   @override
-  String get modelSelectSheetFollowAssistant => 'Follow assistant';
+  String get modelSelectSheetFollowAssistant =>
+      'Follow assistant default model';
 
   @override
   String get modelSelectSheetFavoriteTooltip => 'Favorite';

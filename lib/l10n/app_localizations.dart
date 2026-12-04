@@ -7261,6 +7261,78 @@ abstract class AppLocalizations {
   /// **'Custom Body'**
   String get modelDetailSheetCustomBodyTitle;
 
+  /// Title of the provider model discovery dialog and mobile sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch models'**
+  String get modelFetchTitle;
+
+  /// Placeholder in the search field of the provider model discovery picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Search model names or API IDs'**
+  String get modelFetchSearchHint;
+
+  /// Filter chip for fetched models already in this provider’s configured model list.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get modelFetchAdded;
+
+  /// Short model type label for structured decision models such as Jev, used in provider model discovery filters and model details.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get modelTypeDecision;
+
+  /// Filter chip for fetched models not yet in this provider’s configured model list.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get modelFetchNotAdded;
+
+  /// Refresh action and retry button in the provider model discovery picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch again'**
+  String get modelFetchRefresh;
+
+  /// Heading shown when the provider’s model list request fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t fetch models'**
+  String get modelFetchFailed;
+
+  /// Recovery hint below a failed request for a provider’s model list.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the API key, the provider URL, and your connection.'**
+  String get modelFetchFailureHint;
+
+  /// Compact mobile footer showing how many models from the fetched catalog are added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {added} / {total}'**
+  String modelFetchSummary(int added, int total);
+
+  /// Desktop footer showing the count of added models in the fetched catalog and that changes take effect immediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {added} / {total} models · Changes saved immediately'**
+  String modelFetchDesktopSummary(int added, int total);
+
+  /// Footer when searching or filtering fetched models. Both counts refer to the matching models.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} matches · {added} added'**
+  String modelFetchFilteredSummary(int added, int total);
+
+  /// Footer action in the Added filter to remove all matching fetched models from the provider list.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all'**
+  String get modelFetchRemoveAll;
+
   /// Tooltip/button text to invert the current selection in the model fetch dialog and chat selection bar.
   ///
   /// In en, this message translates to:
@@ -8005,7 +8077,85 @@ abstract class AppLocalizations {
   /// **'Request'**
   String get modelSpecFormAdvancedSection;
 
-  /// Search field hint text in the model selection sheet, prompting to search models or providers.
+  /// Placeholder in the desktop model selector search field. ID means the model identifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Search model name, ID or provider…'**
+  String get modelSelectSheetDesktopSearchHint;
+
+  /// Tooltip on the model selector button that collapses the favorites and provider sections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all groups'**
+  String get modelSelectSheetCollapseAll;
+
+  /// Tooltip on the model selector button that expands the favorites and provider sections.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all groups'**
+  String get modelSelectSheetExpandAll;
+
+  /// Mobile model selector action beside Favorites that reveals drag handles to change favorite model order.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get modelSelectSheetSort;
+
+  /// Desktop model selector action beside Favorites and accessible label for the favorite reorder handles on both platforms.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get modelSelectSheetDragToReorder;
+
+  /// Title of the empty model list when no model matches the search or capability filter.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching models'**
+  String get modelSelectSheetNoMatches;
+
+  /// Help beneath the empty search result in the model selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Try clearing your search or changing the capability filter.'**
+  String get modelSelectSheetNoMatchesHint;
+
+  /// Action in the empty model selector that clears the query and shows all capabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get modelSelectSheetResetFilters;
+
+  /// Desktop model selector keyboard hint for moving the highlighted result with the up and down arrows.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get modelSelectSheetKeyMove;
+
+  /// Desktop model selector keyboard hint for collapsing or expanding a provider or favorites group with the left and right arrows.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold group'**
+  String get modelSelectSheetKeyFold;
+
+  /// Mouse gesture shown as a keycap in the desktop model selector footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-click'**
+  String get modelSelectSheetRightClick;
+
+  /// Desktop model selector footer hint for opening the selected model parameter editor with a secondary click.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit parameters'**
+  String get modelSelectSheetEditParameters;
+
+  /// Secondary text on the desktop model selector follow-assistant action. {model} is the display name of the model the chat would inherit.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant: {model}'**
+  String modelSelectSheetAssistantModel(String model);
+
+  /// Placeholder in the mobile model selector for searching models or providers.
   ///
   /// In en, this message translates to:
   /// **'Search models or providers'**
@@ -8017,10 +8167,10 @@ abstract class AppLocalizations {
   /// **'Favorites'**
   String get modelSelectSheetFavoritesSection;
 
-  /// Row label in the model selection sheet for inheriting the assistant's model choice.
+  /// Button in the conversation model selector that removes the model pinned to this conversation and follows the assistant default model.
   ///
   /// In en, this message translates to:
-  /// **'Follow assistant'**
+  /// **'Follow assistant default model'**
   String get modelSelectSheetFollowAssistant;
 
   /// Tooltip on the favorite/pin icon button for a model in the model selection sheet.
@@ -8593,13 +8743,13 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get providerDetailPageOtherModelsGroupTitle;
 
-  /// Tooltip on the group toggle when all models in the group are already added; clicking removes them.
+  /// Text action in a model discovery group header when all matching models are added. Removes only those matches.
   ///
   /// In en, this message translates to:
   /// **'Remove group'**
   String get providerDetailPageRemoveGroupTooltip;
 
-  /// Tooltip on the group toggle when not all models are added; clicking adds the whole group.
+  /// Text action in a model discovery group header. Adds all matching models in the group to this provider.
   ///
   /// In en, this message translates to:
   /// **'Add group'**
