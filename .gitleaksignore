@@ -18,3 +18,5 @@ f4836a7c0fb2770c7d8fd5f3388827a87c405441:lib/core/providers/settings_provider.da
 f55e048b04b8b8f2a55e36b24cfefe1837c1bb56:test/core/services/storage/storage_chat_image_removal_test.dart:generic-api-key:206
 # ChaCha20-Poly1305 多块流测试的固定密钥向量（32 字节 hex，与 OpenSSL 输出对照），非真实密钥
 984fcc4f51d40457480677045117ec9e2dde5731:test/core/services/backup/backup_encryption_test.dart:generic-api-key:206
+# 上游 vendored val_latex 的字体 cff/glyf 坐标表（base64 长串）被 square-access-token 误判，非令牌
+0668d30ba001e61e6c2e3694ff6ea9c0d32ddd96:dependencies/val_latex/lib/src/font/data/latin_modern_math_data.dart:square-access-token:183
