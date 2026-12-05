@@ -143,6 +143,7 @@
   "statsPageTabOverview": "概览",
   "statsPageTabRequests": "请求明细",
   "statsPageHeatMessages": "消息",
+  "statsPageHeatmapDayDetails": "{date}\n消息数：{messages}\nToken 数：{tokens}\n费用：{cost}",
   "statsPageMetricTokens": "Token",
   "statsPageMetricCost": "费用",
   "statsPageMetricRequests": "请求数",
@@ -3006,7 +3007,7 @@
   "memorySettingsEntriesSubtitle": "浏览、编辑、归档与删除记忆",
   "memorySettingsProfileTitle": "用户画像",
   "memorySettingsProfileSubtitle": "供模型使用的结构化身份字段",
-  "memorySettingsLegacyTitle": "旧版记忆（只读）",
+  "memorySettingsLegacyTitle": "旧版记忆",
   "memorySettingsLegacySubtitle": "来自旧版本的记忆",
   "memoryEntryTypeIdentity": "身份",
   "memoryEntryTypeWorkflow": "工作流",
@@ -3200,7 +3201,7 @@
   "userProfileSave": "保存",
   "userProfileEmptyValue": "未设置",
   "legacyMemoryPageTitle": "旧版记忆",
-  "legacyMemoryBanner": "这些记忆来自旧版本，不会参与对话；你可以将它们迁移到当前记忆系统。",
+  "legacyMemoryBanner": "你可以导出旧版记忆，或将它们迁移到当前记忆系统。如果助手已删除，也可以在这里清理它的记忆。",
   "legacyMemoryEmpty": "没有旧版记忆",
   "legacyMemoryCopy": "复制",
   "legacyMemoryCopied": "已复制",
@@ -3215,6 +3216,23 @@
     }
   },
   "legacyMemorySearchHint": "搜索旧版记忆",
+  "legacyMemoryDeletedAssistantHeader": "已删除的助手（{id}）",
+  "@legacyMemoryDeletedAssistantHeader": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "legacyMemoryGroupCleanupConfirm": "将永久删除这组中的全部 {count} 条旧版记忆。",
+  "@legacyMemoryGroupCleanupConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyMemoryGroupCleanupFailed": "未能删除这组旧版记忆。",
   "legacyMemoryMigrate": "迁移",
   "legacyMemoryMigrationTitle": "迁移旧版记忆",
   "legacyMemoryMigrationSubtitle": "使用模型整理并分类 {count} 条旧版记忆，原数据不会改变。",
@@ -3309,6 +3327,8 @@
   "memoryUiAssistantLegacySubtitle": "该助手来自旧版本的记忆",
   "assistantEditMemorySwitchTitle": "使用长期记忆",
   "assistantEditMemorySwitchSubtitle": "把已保存的记忆注入对话，并允许此助手写入新记忆",
+  "assistantEditUseUserProfileTitle": "使用用户画像",
+  "assistantEditUseUserProfileSubtitle": "允许此助手在对话和整理记忆时读取、更新你的全局用户画像。",
   "assistantEditAutoOrganizeTitle": "自动整理记忆",
   "assistantEditAutoOrganizeSubtitle": "对话后自动运行记忆管线",
   "assistantEditAllowPastRecallTitle": "允许回忆过去对话",

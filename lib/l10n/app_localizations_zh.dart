@@ -7943,7 +7943,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memorySettingsProfileSubtitle => '供模型使用的结构化身份字段';
 
   @override
-  String get memorySettingsLegacyTitle => '旧版记忆（只读）';
+  String get memorySettingsLegacyTitle => '旧版记忆';
 
   @override
   String get memorySettingsLegacySubtitle => '来自旧版本的记忆';
@@ -8297,7 +8297,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get legacyMemoryPageTitle => '旧版记忆';
 
   @override
-  String get legacyMemoryBanner => '这些记忆来自旧版本，不会参与对话；你可以将它们迁移到当前记忆系统。';
+  String get legacyMemoryBanner =>
+      '你可以导出旧版记忆，或将它们迁移到当前记忆系统。如果助手已删除，也可以在这里清理它的记忆。';
 
   @override
   String get legacyMemoryEmpty => '没有旧版记忆';
@@ -8318,6 +8319,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String legacyMemoryAssistantHeader(String name) {
     return '助手：$name';
   }
+
+  @override
+  String legacyMemoryDeletedAssistantHeader(String id) {
+    return '已删除的助手（$id）';
+  }
+
+  @override
+  String legacyMemoryGroupCleanupConfirm(int count) {
+    return '将永久删除这组中的全部 $count 条旧版记忆。';
+  }
+
+  @override
+  String get legacyMemoryGroupCleanupFailed => '未能删除这组旧版记忆。';
 
   @override
   String get legacyMemorySearchHint => '搜索旧版记忆';
@@ -8476,6 +8490,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get assistantEditMemorySwitchSubtitle => '把已保存的记忆注入对话，并允许此助手写入新记忆';
+
+  @override
+  String get assistantEditUseUserProfileTitle => '使用用户画像';
+
+  @override
+  String get assistantEditUseUserProfileSubtitle =>
+      '允许此助手在对话和整理记忆时读取、更新你的全局用户画像。';
 
   @override
   String get assistantEditAutoOrganizeTitle => '自动整理记忆';
@@ -16330,6 +16351,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statsPageHeatMessages => '消息';
+
+  @override
+  String statsPageHeatmapDayDetails(
+    String date,
+    String messages,
+    String tokens,
+    String cost,
+  ) {
+    return '$date\n消息数：$messages\nToken 数：$tokens\n费用：$cost';
+  }
 
   @override
   String get statsPageMetricTokens => 'Token';
@@ -26894,7 +26925,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get memorySettingsProfileSubtitle => '供模型使用的结构化身份字段';
 
   @override
-  String get memorySettingsLegacyTitle => '旧版记忆（只读）';
+  String get memorySettingsLegacyTitle => '旧版记忆';
 
   @override
   String get memorySettingsLegacySubtitle => '来自旧版本的记忆';
@@ -27248,7 +27279,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get legacyMemoryPageTitle => '旧版记忆';
 
   @override
-  String get legacyMemoryBanner => '这些记忆来自旧版本，不会参与对话；你可以将它们迁移到当前记忆系统。';
+  String get legacyMemoryBanner =>
+      '你可以导出旧版记忆，或将它们迁移到当前记忆系统。如果助手已删除，也可以在这里清理它的记忆。';
 
   @override
   String get legacyMemoryEmpty => '没有旧版记忆';
@@ -27269,6 +27301,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String legacyMemoryAssistantHeader(String name) {
     return '助手：$name';
   }
+
+  @override
+  String legacyMemoryDeletedAssistantHeader(String id) {
+    return '已删除的助手（$id）';
+  }
+
+  @override
+  String legacyMemoryGroupCleanupConfirm(int count) {
+    return '将永久删除这组中的全部 $count 条旧版记忆。';
+  }
+
+  @override
+  String get legacyMemoryGroupCleanupFailed => '未能删除这组旧版记忆。';
 
   @override
   String get legacyMemorySearchHint => '搜索旧版记忆';
@@ -27427,6 +27472,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get assistantEditMemorySwitchSubtitle => '把已保存的记忆注入对话，并允许此助手写入新记忆';
+
+  @override
+  String get assistantEditUseUserProfileTitle => '使用用户画像';
+
+  @override
+  String get assistantEditUseUserProfileSubtitle =>
+      '允许此助手在对话和整理记忆时读取、更新你的全局用户画像。';
 
   @override
   String get assistantEditAutoOrganizeTitle => '自动整理记忆';
@@ -35281,6 +35333,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get statsPageHeatMessages => '消息';
+
+  @override
+  String statsPageHeatmapDayDetails(
+    String date,
+    String messages,
+    String tokens,
+    String cost,
+  ) {
+    return '$date\n消息数：$messages\nToken 数：$tokens\n费用：$cost';
+  }
 
   @override
   String get statsPageMetricTokens => 'Token';
@@ -45861,7 +45923,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get memorySettingsProfileSubtitle => '供模型使用的結構化身分欄位';
 
   @override
-  String get memorySettingsLegacyTitle => '舊版記憶（唯讀）';
+  String get memorySettingsLegacyTitle => '舊版記憶';
 
   @override
   String get memorySettingsLegacySubtitle => '來自舊版本的記憶';
@@ -46215,7 +46277,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get legacyMemoryPageTitle => '舊版記憶';
 
   @override
-  String get legacyMemoryBanner => '這些記憶來自舊版本，不會參與對話；你可以將它們遷移到目前的記憶系統。';
+  String get legacyMemoryBanner =>
+      '你可以從舊版本匯出記憶，或將它們遷移到目前的記憶系統。如果助手已刪除，也可以在這裡清理它的記憶。';
 
   @override
   String get legacyMemoryEmpty => '沒有舊版記憶';
@@ -46236,6 +46299,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String legacyMemoryAssistantHeader(String name) {
     return '助手：$name';
   }
+
+  @override
+  String legacyMemoryDeletedAssistantHeader(String id) {
+    return '已刪除的助手（$id）';
+  }
+
+  @override
+  String legacyMemoryGroupCleanupConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '將永久刪除這組中的全部 $count 則舊版記憶。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get legacyMemoryGroupCleanupFailed => '無法刪除這組舊版記憶。';
 
   @override
   String get legacyMemorySearchHint => '搜尋舊版記憶';
@@ -46394,6 +46475,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get assistantEditMemorySwitchSubtitle => '把已儲存的記憶注入對話，並允許此助手寫入新記憶';
+
+  @override
+  String get assistantEditUseUserProfileTitle => '啟用使用者畫像';
+
+  @override
+  String get assistantEditUseUserProfileSubtitle =>
+      '允許此助理在對話和整理記憶時讀取及更新你的全域使用者畫像。';
 
   @override
   String get assistantEditAutoOrganizeTitle => '自動整理記憶';
@@ -54254,6 +54342,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get statsPageHeatMessages => '訊息';
+
+  @override
+  String statsPageHeatmapDayDetails(
+    String date,
+    String messages,
+    String tokens,
+    String cost,
+  ) {
+    return '$date\n訊息數：$messages\nToken 數：$tokens\n費用：$cost';
+  }
 
   @override
   String get statsPageMetricTokens => 'Token';

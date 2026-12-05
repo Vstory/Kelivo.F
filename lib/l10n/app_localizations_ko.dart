@@ -8078,7 +8078,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get memorySettingsProfileSubtitle => '모델이 사용하는 구조화된 정체성 필드';
 
   @override
-  String get memorySettingsLegacyTitle => '레거시 기억 (읽기 전용)';
+  String get memorySettingsLegacyTitle => '레거시 메모리';
 
   @override
   String get memorySettingsLegacySubtitle => '이전 버전의 기억';
@@ -8438,7 +8438,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get legacyMemoryBanner =>
-      '이 메모리는 이전 버전에서 가져온 것으로 대화에 사용되지 않습니다. 현재 메모리 시스템으로 마이그레이션할 수 있습니다.';
+      '이전 버전에서 메모리를 내보내거나 현재 메모리 시스템으로 마이그레이션할 수 있습니다. 어시스턴트가 삭제된 경우 여기에서 해당 메모리를 정리할 수도 있습니다.';
 
   @override
   String get legacyMemoryEmpty => '레거시 메모리가 없습니다';
@@ -8459,6 +8459,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String legacyMemoryAssistantHeader(String name) {
     return '어시스턴트: $name';
   }
+
+  @override
+  String legacyMemoryDeletedAssistantHeader(String id) {
+    return '삭제된 어시스턴트 ($id)';
+  }
+
+  @override
+  String legacyMemoryGroupCleanupConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 그룹의 레거시 메모리 $count개를 모두 영구적으로 삭제합니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get legacyMemoryGroupCleanupFailed => '이 레거시 메모리 그룹을 삭제하지 못했습니다.';
 
   @override
   String get legacyMemorySearchHint => '레거시 메모리 검색';
@@ -8622,6 +8640,13 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get assistantEditMemorySwitchSubtitle =>
       '저장된 기억을 대화에 주입하고 이 어시스턴트가 새 기억을 작성하도록 허용';
+
+  @override
+  String get assistantEditUseUserProfileTitle => '사용자 프로필 사용';
+
+  @override
+  String get assistantEditUseUserProfileSubtitle =>
+      '이 어시스턴트가 대화 및 메모리 정리 시 공유 사용자 프로필을 읽고 업데이트할 수 있도록 허용합니다.';
 
   @override
   String get assistantEditAutoOrganizeTitle => '기억 자동 정리';
@@ -16722,6 +16747,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get statsPageHeatMessages => '메시지';
+
+  @override
+  String statsPageHeatmapDayDetails(
+    String date,
+    String messages,
+    String tokens,
+    String cost,
+  ) {
+    return '$date\n메시지: $messages\n토큰: $tokens\n비용: $cost';
+  }
 
   @override
   String get statsPageMetricTokens => '토큰';
