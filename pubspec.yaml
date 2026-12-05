@@ -61,6 +61,7 @@ dependencies:
   cupertino_http: ^3.0.2
   crypto: ^3.0.3
   pointycastle: ^4.0.0
+  sodium: ^4.0.4
   hashlib: ^2.4.2
   ffi: ^2.2.0
   code_assets: ^1.2.1
@@ -155,6 +156,7 @@ dependencies:
     path: ./dependencies/terminal_view
   flutter_secure_storage: ^10.3.4
   super_drag_and_drop: ^0.9.1
+  json_events: ^1.2.2
   json_schema: ^5.2.2
 
 dev_dependencies:
