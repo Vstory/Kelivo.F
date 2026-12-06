@@ -28998,11 +28998,23 @@ abstract class AppLocalizations {
   /// **'Review and manage images for this turn'**
   String get imageContextEntryDescription;
 
-  /// Description under the automatic management setting; explains keeping user attachments longer and setting aside older tool images.
+  /// Subtitle for automatic history image management in the Image context panel. Older images are set aside under count or image budget pressure, with priority for user uploads.
   ///
   /// In en, this message translates to:
-  /// **'Keep your attachments longer and set aside older tool images.'**
+  /// **'Set aside older images when the count or image budget is exceeded. Your uploads have priority.'**
   String get imageContextAutomaticDescription;
+
+  /// Row and numeric editor title in the Image context panel when automatic management is enabled. Sets the number of images that can be retained before older images are set aside in batches.
+  ///
+  /// In en, this message translates to:
+  /// **'History image limit'**
+  String get imageContextHistoryLimit;
+
+  /// Action in the history image limit editor and selected value in the Image context panel. Removes the optional history count limit and applies only the sending budget for images.
+  ///
+  /// In en, this message translates to:
+  /// **'Use image budget only'**
+  String get imageContextBudgetOnly;
 
   /// Hint above the image rows in the Image context panel summarizing the row actions: exclude an image from model requests, pin it to prioritize retention, or add it to the composer again.
   ///
@@ -29082,22 +29094,22 @@ abstract class AppLocalizations {
   /// **'Review compressions and clears, and undo them if needed.'**
   String get contextOperationsDescription;
 
-  /// Empty-state text in the context operations panel when no operations have been recorded.
+  /// Empty state in the compression and clear history when there is no current task or past operation.
   ///
   /// In en, this message translates to:
-  /// **'No compressions or clears yet.'**
+  /// **'No records yet'**
   String get contextOperationsEmpty;
 
-  /// Overview line showing the saved history size; {count} is the number of stored messages.
+  /// Secondary total in compression history when stored and effective message counts differ. {count} is the stored message count.
   ///
   /// In en, this message translates to:
-  /// **'Saved chat: {count} messages'**
+  /// **'{count} saved'**
   String contextOperationsStored(int count);
 
-  /// Overview line describing the history sent in the next request: {summaries} summaries plus {messages} original messages.
+  /// Compact compression history overview. The next request includes {messages} original messages plus {summaries} summaries. Omit the summary count when zero.
   ///
   /// In en, this message translates to:
-  /// **'The next send will include {summaries} summaries and {messages} original messages.'**
+  /// **'Next send · {summaries, plural, =0{} one{1 summary + } other{{summaries} summaries + }}{messages, plural, one{1 original message} other{{messages} original messages}}'**
   String contextOperationsEffective(int summaries, int messages);
 
   /// Explanatory note in the context operations panel: the history limit applies, other context parts add on, and records can be opened to view or undo.
@@ -29280,16 +29292,16 @@ abstract class AppLocalizations {
   /// **'More settings'**
   String get compressionMore;
 
-  /// Field label for optional focus instructions to emphasize in this compression run.
+  /// Placeholder in the manual compression form for an optional instruction about what the summary should preserve.
   ///
   /// In en, this message translates to:
-  /// **'What to keep in focus this time'**
+  /// **'Summary focus (optional)'**
   String get compressionFocus;
 
   /// Placeholder hint for the focus field, suggesting key decisions, progress or character details.
   ///
   /// In en, this message translates to:
-  /// **'Optional: key decisions, progress or character details'**
+  /// **'For example, decisions and open tasks'**
   String get compressionFocusHint;
 
   /// Label indicating compression settings apply only to the current conversation.
@@ -29328,10 +29340,10 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get compressionAutoOff;
 
-  /// Segmented tab label meaning the app only warns about context limits without compressing automatically.
+  /// Global mode that shows a nonblocking chat notice near the context limit and lets the user decide.
   ///
   /// In en, this message translates to:
-  /// **'Notify only'**
+  /// **'Ask'**
   String get compressionAutoNotify;
 
   /// Segmented tab label meaning compression runs automatically when the trigger is reached.
@@ -29382,10 +29394,10 @@ abstract class AppLocalizations {
   /// **'Auto compression planning window'**
   String get compressionWindow;
 
-  /// Main switch in the text compression details for including background information in the summary request. It also controls the availability of the instruction injection option. No placeholders.
+  /// Switch in the manual and global compression settings. Opts in to referencing the system prompt, matching world book entries and saved memory for the summarized history.
   ///
   /// In en, this message translates to:
-  /// **'Use background references'**
+  /// **'Use system prompt, world book and memory'**
   String get compressionReference;
 
   /// Help below the background references switch in text compression settings. The assistant’s system prompt, world book entries matched to the selected history, and memory snapshots saved in that range help explain context. The chat history establishes events and character knowledge. No placeholders.
@@ -29394,10 +29406,10 @@ abstract class AppLocalizations {
   /// **'The summary can draw on the assistant’s system prompt, world book entries matched to this part of the chat, and memories saved at the time. The chat history establishes what happened and what each character knows.'**
   String get compressionReferenceHint;
 
-  /// Switch under background references in text compression settings. Enables sending the instruction cards selected for the chat as reference material to the model generating a summary. No placeholders.
+  /// Nested switch that adds this chat’s enabled instruction cards to a text summary when background references are enabled. Off by default.
   ///
   /// In en, this message translates to:
-  /// **'Use instruction injections as references'**
+  /// **'Include instruction injections'**
   String get compressionInstructionInjections;
 
   /// Help below the instruction injection switch in text compression settings. Describes the selected chat instruction cards being sent as background material for the summary. No placeholders.
@@ -29406,10 +29418,10 @@ abstract class AppLocalizations {
   /// **'Send the instruction cards enabled for this chat to the summary model as background references.'**
   String get compressionInstructionInjectionsHint;
 
-  /// Switch label for replacing already-consumed tool results with references.
+  /// Optional compression setting that replaces already-read tool results with references when tools are available.
   ///
   /// In en, this message translates to:
-  /// **'Keep only references to tool results already read'**
+  /// **'Use references for read tool results'**
   String get compressionToolReferences;
 
   /// Hint noting this only applies with tool access, keeps latest unread results, and allows read-only recall.
@@ -29418,10 +29430,10 @@ abstract class AppLocalizations {
   /// **'Only applies when tools are available. The latest unread results are kept in full. Results already read are kept as references — you can look them up, but not edit them.'**
   String get compressionToolReferencesHint;
 
-  /// Switch label for including summaries in world book keyword matching.
+  /// Optional compression setting that includes summary text when matching world book keywords in this conversation.
   ///
   /// In en, this message translates to:
-  /// **'Also match world-book keywords against the summary'**
+  /// **'Match world book keywords in summaries'**
   String get compressionSummaryScan;
 
   /// Label/button meaning the compression model follows the current chat model; also shown as a subtitle.
@@ -29430,10 +29442,10 @@ abstract class AppLocalizations {
   /// **'Follow the current chat model'**
   String get compressionChatModel;
 
-  /// Button label for opening the template and recipe management screen.
+  /// Opens the compression template library to manage saved and built-in templates.
   ///
   /// In en, this message translates to:
-  /// **'Manage templates & recipes'**
+  /// **'Manage templates'**
   String get compressionManageTemplates;
 
   /// Panel title/button for previewing the request locally without calling a model.
@@ -29442,7 +29454,7 @@ abstract class AppLocalizations {
   /// **'Preview request · no model call'**
   String get compressionLocalPreview;
 
-  /// Button label for generating a trial summary, noting it consumes model tokens.
+  /// Button in the local prompt preview to generate a trial summary using model tokens.
   ///
   /// In en, this message translates to:
   /// **'Try a summary · uses model tokens'**
@@ -29460,10 +29472,10 @@ abstract class AppLocalizations {
   /// **'The new template applies to future summaries only. Existing summaries stay as they are. To fill in details, regenerate from the originals.'**
   String get compressionTemplateChanged;
 
-  /// Summary line showing how many messages will be compressed and how many user turns kept verbatim; {count} and {turns} are integers.
+  /// Short range preview in manual compression. The selected message count is {count}. Only show the retained user-turn count {turns} when positive.
   ///
   /// In en, this message translates to:
-  /// **'Summarize {count} messages · keep {turns} user turns verbatim'**
+  /// **'Summarize {count} messages{turns, plural, =0{} one{ · keep the last turn} other{ · keep the last {turns} turns}}'**
   String compressionRange(int count, int turns);
 
   /// Detail value showing the number of model calls made; {count} is an integer.
@@ -29904,7 +29916,7 @@ abstract class AppLocalizations {
   /// **'These percentages are based on the input capacity still available.'**
   String get compressionBudgetHint;
 
-  /// Button in the compression options dialog that generates a local preview.
+  /// Footer action in the manual compression form that builds a local preview of the request without contacting the model.
   ///
   /// In en, this message translates to:
   /// **'Local preview'**
@@ -29919,7 +29931,7 @@ abstract class AppLocalizations {
   /// Section title and dropdown label in compression options for choosing the scope of this compression.
   ///
   /// In en, this message translates to:
-  /// **'Scope for this compression'**
+  /// **'History range'**
   String get compressionManualRange;
 
   /// Hint describing the keep-recent scope: recent turns kept verbatim, older history summarized; turn count also used by auto-compression.
@@ -30012,10 +30024,10 @@ abstract class AppLocalizations {
   /// **'Override local sending limits for this model. Empty fields inherit the provider settings shown. Image sizes include Base64 encoding; request size includes the complete JSON body.'**
   String get requestBudgetModelHelp;
 
-  /// Help text warning that raising budgets does not increase automatic history image retention; images must be pinned, and larger budgets use more memory.
+  /// Help in the request budget dialog explaining how these sending limits interact with the optional count in Image context and that higher budgets may use more memory.
   ///
   /// In en, this message translates to:
-  /// **'Raising these limits does not increase automatic history image retention. Pin images to keep them. Larger budgets can increase device memory use.'**
+  /// **'Automatic image management uses these limits and any image count you set in Image context. Larger budgets can increase device memory use.'**
   String get requestBudgetRetentionHelp;
 
   /// Validation error shown when a budget field is not a positive number or the image count is not a positive integer.
@@ -31316,7 +31328,7 @@ abstract class AppLocalizations {
   /// Compression options panel: Also send your earlier messages as written Refers to original user messages additionally sent with a summary; replies are optional text-only copies.
   ///
   /// In en, this message translates to:
-  /// **'Also send your earlier messages as written'**
+  /// **'Keep my messages verbatim'**
   String get compressionCarryTitle;
 
   /// Compression options panel: From the part that becomes a summary, your own messages are sent to the model as you wrote them, not just as the summary retells them. Refers to original user messages additionally sent with a summary; replies are optional text-only copies.
@@ -35212,6 +35224,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy'**
   String get messageFavoritesCopy;
+
+  /// Title of the global context compression settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Context compression'**
+  String get compressionSettingsTitle;
+
+  /// Chat action that immediately summarizes earlier messages using the effective settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress now'**
+  String get compressionQuickAction;
+
+  /// Title of the manual form for choosing a summary template, model, range and destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom compression'**
+  String get compressionCustomAction;
+
+  /// Chat banner action that enables automatic compression by default and returns this conversation to the global mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable auto-compression globally'**
+  String get compressionEnableGlobal;
+
+  /// Chat banner action that turns off automatic compression for this conversation only.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop asking in this chat'**
+  String get compressionDisableChat;
+
+  /// Chat banner action that queues the current draft behind manual compression and sends it once.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress and send'**
+  String get compressionCompressAndSend;
+
+  /// Optional cost confirmation in global compression settings, off by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before using multiple summary requests'**
+  String get compressionConfirmMultiple;
+
+  /// Persistent chat notice before multi-request compression when cost confirmation is enabled. Count is the estimated request count and tokens is the estimated source size.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression may take about {count} requests and read {tokens} tokens.'**
+  String compressionMultipleNotice(int count, String tokens);
+
+  /// Chat cost notice action that disables future confirmations and starts the requested compression.
+  ///
+  /// In en, this message translates to:
+  /// **'Always allow multiple requests'**
+  String get compressionAlwaysAllow;
+
+  /// Persistent chat notice shown after the provider rejects a request for excessive context length.
+  ///
+  /// In en, this message translates to:
+  /// **'This request exceeded the model’s context limit.'**
+  String get compressionOverflowNotice;
+
+  /// Model context-window source label when the service explicitly reported the limit in an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by the service'**
+  String get compressionLearnedWindow;
+
+  /// Provider setting and model specification source for the window used when model metadata is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Default context window for unknown models'**
+  String get compressionProviderWindow;
+
+  /// Placeholder for an optional provider-wide context window for unknown models.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens, optional'**
+  String get compressionProviderWindowHint;
+
+  /// Estimated token threshold in the context usage details and compression settings. Tokens is the formatted input token count.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression starts at about {tokens} input tokens.'**
+  String compressionTriggerPoint(String tokens);
+
+  /// Interrupted compression status. Count is the number of completed checkpointed parts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} parts saved. Resume to continue.'**
+  String compressionProgressAvailable(int count);
+
+  /// Compression error after recovery for an output limit is exhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'The model stopped before finishing the summary.'**
+  String get compressionTruncated;
+
+  /// Compression error shown for refusals or content filtering by the provider.
+  ///
+  /// In en, this message translates to:
+  /// **'The model declined to summarize this content.'**
+  String get compressionModelRefused;
+
+  /// Switch in the context window and desktop chat toolbar. Toggles automatic compression for the selected conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-compress this chat'**
+  String get compressionThisChatAuto;
+
+  /// Secondary action next to Compress now which opens the manual compression form without starting a model request.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize'**
+  String get compressionCustomize;
+
+  /// Expandable row for original messages, attachments and tool results included in this manual compression.
+  ///
+  /// In en, this message translates to:
+  /// **'Source messages and attachments'**
+  String get compressionSources;
+
+  /// Switch on the manual compression form selecting a new conversation as the destination for the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue in a new chat'**
+  String get compressionContinueInNewChat;
+
+  /// Compression method that asks the current chat provider to compact context using its OpenAI Responses endpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI server compaction'**
+  String get compressionViaServer;
+
+  /// Short value for a compression model that follows the active chat model.
+  ///
+  /// In en, this message translates to:
+  /// **'Use chat model'**
+  String get compressionFollowChat;
+
+  /// Section for trigger threshold, retained turns, cost confirmation and timeout in global compression settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic compression rules'**
+  String get compressionAutoRules;
+
+  /// Section in global compression settings for background references, tool results and retained user messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary content'**
+  String get compressionSummaryContent;
+
+  /// Source of a compression error with the HTTP response code returned by the model service. {status} is the status code.
+  ///
+  /// In en, this message translates to:
+  /// **'Model service (HTTP {status})'**
+  String compressionHttpSource(int status);
+
+  /// Source label before the actual error returned by the model service during compression.
+  ///
+  /// In en, this message translates to:
+  /// **'Model service'**
+  String get compressionProviderSource;
+
+  /// Source label for a compression failure in local storage, settings, or conversation state.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get compressionLocalSource;
+
+  /// Source label for a transport failure while connecting to the compression model.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get compressionNetworkSource;
+
+  /// Source label before an unrecognized compression error when Kelivo cannot determine its origin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cause unknown'**
+  String get compressionUnknownSource;
+
+  /// Brief fallback for an HTTP 401 model service compression response without a readable message.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Check the model credentials.'**
+  String get compressionHttpAuthFailed;
+
+  /// Brief fallback for an HTTP 403 compression response without a readable message.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied.'**
+  String get compressionHttpDenied;
+
+  /// Brief fallback for a 5xx compression response without a readable message.
+  ///
+  /// In en, this message translates to:
+  /// **'Service temporarily unavailable.'**
+  String get compressionHttpUnavailable;
+
+  /// Live compression history status when length is not yet known. {count} is the number of completed parts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 part complete} other{{count} parts complete}}'**
+  String compressionPartsDone(int count);
+
+  /// Short selector in manual compression and global compression settings for text summaries or OpenAI server compaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression method'**
+  String get compressionMethod;
+
+  /// Compression method that asks the selected summary model to generate a text summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Text summary'**
+  String get compressionTextSummary;
+
+  /// Expandable section in manual compression for optional reference sources, tool references and world book matching in this conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Background and tools'**
+  String get compressionBackgroundAndTools;
 }
 
 class _AppLocalizationsDelegate

@@ -15651,7 +15651,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageContextEntryDescription => '查看和管理本轮使用的图片';
 
   @override
-  String get imageContextAutomaticDescription => '优先保留你上传的图片，分批收起较早的工具图片。';
+  String get imageContextAutomaticDescription => '超过保留张数或图片预算时收起旧图，优先保留你上传的图片。';
+
+  @override
+  String get imageContextHistoryLimit => '历史图片保留张数';
+
+  @override
+  String get imageContextBudgetOnly => '仅按图片预算';
 
   @override
   String get imageContextActionsHint => '可逐张排除、固定以优先保留，或再次添加到输入框。';
@@ -15697,16 +15703,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contextOperationsDescription => '查看压缩和清空的记录，也可以撤销';
 
   @override
-  String get contextOperationsEmpty => '还没有压缩或清空的记录。';
+  String get contextOperationsEmpty => '暂无记录';
 
   @override
   String contextOperationsStored(int count) {
-    return '聊天记录里有 $count 条消息';
+    return '共 $count 条消息';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return '下次发送会带上：$summaries 条摘要，以及 $messages 条原文';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries 条摘要、',
+      zero: '',
+    );
+    return '下次发送 · $_temp0$messages 条原文';
   }
 
   @override
@@ -15808,10 +15820,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get compressionMore => '更多设置';
 
   @override
-  String get compressionFocus => '这次希望重点留下的内容';
+  String get compressionFocus => '压缩重点（可选）';
 
   @override
-  String get compressionFocusHint => '可选：关键决定、任务进展、人物状态';
+  String get compressionFocusHint => '例如：关键决定、待办事项';
 
   @override
   String get compressionForConversation => '用于此会话';
@@ -15832,7 +15844,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get compressionAutoOff => '关闭';
 
   @override
-  String get compressionAutoNotify => '仅提醒';
+  String get compressionAutoNotify => '询问';
 
   @override
   String get compressionAutoOn => '自动';
@@ -15859,33 +15871,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get compressionWindow => '自动压缩估算窗口';
 
   @override
-  String get compressionReference => '使用背景参考资料';
+  String get compressionReference => '参考系统提示、世界书与记忆';
 
   @override
   String get compressionReferenceHint =>
       '摘要可参考助手的系统提示词、与这段历史匹配的世界书和当时保存的记忆。发生过的事和角色知道的事以聊天记录为准。';
 
   @override
-  String get compressionInstructionInjections => '压缩时参考指令注入';
+  String get compressionInstructionInjections => '包含指令注入';
 
   @override
   String get compressionInstructionInjectionsHint => '将当前对话启用的指令卡作为参考资料发给摘要模型。';
 
   @override
-  String get compressionToolReferences => '已读过的工具结果只保留引用';
+  String get compressionToolReferences => '已读工具结果转为引用';
 
   @override
   String get compressionToolReferencesHint =>
       '只在可以使用工具时生效。最新还没读过的结果会完整保留；已经读过的只留下引用，需要时可以再查看原记录，但不能改。';
 
   @override
-  String get compressionSummaryScan => '压缩后的摘要也用来匹配世界书关键词';
+  String get compressionSummaryScan => '用摘要匹配世界书关键词';
 
   @override
   String get compressionChatModel => '跟随当前对话模型';
 
   @override
-  String get compressionManageTemplates => '管理模板与方案';
+  String get compressionManageTemplates => '管理模板';
 
   @override
   String get compressionLocalPreview => '预览发送内容 · 不调用模型';
@@ -15902,7 +15914,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String compressionRange(int count, int turns) {
-    return '压缩 $count 条历史 · 保留 $turns 轮原文';
+    String _temp0 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: '，保留最近 $turns 轮',
+      zero: '',
+    );
+    return '压缩 $count 条消息$_temp0';
   }
 
   @override
@@ -16153,7 +16171,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get compressionSaveRecipeAction => '保存方案';
 
   @override
-  String get compressionManualRange => '本次压缩范围';
+  String get compressionManualRange => '压缩范围';
 
   @override
   String get compressionScopeKeepHint => '最近这几轮保留原文，更早的收成摘要。自动压缩也用这个轮数。';
@@ -16205,7 +16223,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get requestBudgetRetentionHelp =>
-      '调大限制不会增加自动保留的历史图片，可固定需要保留的图片。较大的预算会增加设备内存占用。';
+      '自动管理图片时，会同时遵循这里的预算和「图片上下文」中设置的保留张数。较大的预算会增加设备内存占用。';
 
   @override
   String get requestBudgetInvalid => '请输入正数大小和正整数图片数量，或留空继承默认值。';
@@ -16944,7 +16962,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storageAttachmentDetailsTitle => '文件信息';
 
   @override
-  String get compressionCarryTitle => '原样带上你之前说的话';
+  String get compressionCarryTitle => '保留我的原话';
 
   @override
   String get compressionCarryHint => '收进摘要的那部分里，你发过的消息会原文一起发给模型，不只留下摘要里的转述。';
@@ -19099,6 +19117,127 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get messageFavoritesCopy => '复制';
+
+  @override
+  String get compressionSettingsTitle => '上下文压缩';
+
+  @override
+  String get compressionQuickAction => '立即压缩';
+
+  @override
+  String get compressionCustomAction => '自定义压缩';
+
+  @override
+  String get compressionEnableGlobal => '全局开启自动压缩';
+
+  @override
+  String get compressionDisableChat => '本对话不再提醒';
+
+  @override
+  String get compressionCompressAndSend => '压缩并发送';
+
+  @override
+  String get compressionConfirmMultiple => '多次摘要请求前询问';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return '这次压缩预计需要 $count 次请求，约读 $tokens tokens。';
+  }
+
+  @override
+  String get compressionAlwaysAllow => '以后允许多次请求';
+
+  @override
+  String get compressionOverflowNotice => '这次请求超过了模型的上下文上限。';
+
+  @override
+  String get compressionLearnedWindow => '服务商报错确认';
+
+  @override
+  String get compressionProviderWindow => '未识别模型的默认上下文窗口';
+
+  @override
+  String get compressionProviderWindowHint => 'Token 数，可留空';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return '预计在输入达到 $tokens tokens 时触发压缩。';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return '已保存 $count 段，可以继续压缩。';
+  }
+
+  @override
+  String get compressionTruncated => '摘要模型的输出在完成前被截断。';
+
+  @override
+  String get compressionModelRefused => '摘要模型拒绝处理这段内容。';
+
+  @override
+  String get compressionThisChatAuto => '本对话自动压缩';
+
+  @override
+  String get compressionCustomize => '自定义';
+
+  @override
+  String get compressionSources => '原文与附件';
+
+  @override
+  String get compressionContinueInNewChat => '在新对话中继续';
+
+  @override
+  String get compressionViaServer => 'OpenAI 原生压缩';
+
+  @override
+  String get compressionFollowChat => '跟随对话';
+
+  @override
+  String get compressionAutoRules => '自动压缩规则';
+
+  @override
+  String get compressionSummaryContent => '摘要内容';
+
+  @override
+  String compressionHttpSource(int status) {
+    return '模型服务（HTTP $status）';
+  }
+
+  @override
+  String get compressionProviderSource => '模型服务';
+
+  @override
+  String get compressionLocalSource => '本地处理';
+
+  @override
+  String get compressionNetworkSource => '网络连接';
+
+  @override
+  String get compressionUnknownSource => '原因未明';
+
+  @override
+  String get compressionHttpAuthFailed => '验证失败，请检查模型凭据。';
+
+  @override
+  String get compressionHttpDenied => '模型服务拒绝访问。';
+
+  @override
+  String get compressionHttpUnavailable => '服务暂时不可用。';
+
+  @override
+  String compressionPartsDone(int count) {
+    return '已完成 $count 段';
+  }
+
+  @override
+  String get compressionMethod => '压缩方式';
+
+  @override
+  String get compressionTextSummary => '文本摘要';
+
+  @override
+  String get compressionBackgroundAndTools => '背景与工具';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -34748,7 +34887,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get imageContextEntryDescription => '查看和管理本轮使用的图片';
 
   @override
-  String get imageContextAutomaticDescription => '优先保留你上传的图片，分批收起较早的工具图片。';
+  String get imageContextAutomaticDescription => '超过保留张数或图片预算时收起旧图，优先保留你上传的图片。';
+
+  @override
+  String get imageContextHistoryLimit => '历史图片保留张数';
+
+  @override
+  String get imageContextBudgetOnly => '仅按图片预算';
 
   @override
   String get imageContextActionsHint => '可逐张排除、固定以优先保留，或再次添加到输入框。';
@@ -34794,16 +34939,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get contextOperationsDescription => '查看压缩和清空的记录，也可以撤销';
 
   @override
-  String get contextOperationsEmpty => '还没有压缩或清空的记录。';
+  String get contextOperationsEmpty => '暂无记录';
 
   @override
   String contextOperationsStored(int count) {
-    return '聊天记录里有 $count 条消息';
+    return '共 $count 条消息';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return '下次发送会带上：$summaries 条摘要，以及 $messages 条原文';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries 条摘要、',
+      zero: '',
+    );
+    return '下次发送 · $_temp0$messages 条原文';
   }
 
   @override
@@ -34905,10 +35056,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get compressionMore => '更多设置';
 
   @override
-  String get compressionFocus => '这次希望重点留下的内容';
+  String get compressionFocus => '压缩重点（可选）';
 
   @override
-  String get compressionFocusHint => '可选：关键决定、任务进展、人物状态';
+  String get compressionFocusHint => '例如：关键决定、待办事项';
 
   @override
   String get compressionForConversation => '用于此会话';
@@ -34929,7 +35080,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get compressionAutoOff => '关闭';
 
   @override
-  String get compressionAutoNotify => '仅提醒';
+  String get compressionAutoNotify => '询问';
 
   @override
   String get compressionAutoOn => '自动';
@@ -34956,33 +35107,33 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get compressionWindow => '自动压缩估算窗口';
 
   @override
-  String get compressionReference => '使用背景参考资料';
+  String get compressionReference => '参考系统提示、世界书与记忆';
 
   @override
   String get compressionReferenceHint =>
       '摘要可参考助手的系统提示词、与这段历史匹配的世界书和当时保存的记忆。发生过的事和角色知道的事以聊天记录为准。';
 
   @override
-  String get compressionInstructionInjections => '压缩时参考指令注入';
+  String get compressionInstructionInjections => '包含指令注入';
 
   @override
   String get compressionInstructionInjectionsHint => '将当前对话启用的指令卡作为参考资料发给摘要模型。';
 
   @override
-  String get compressionToolReferences => '已读过的工具结果只保留引用';
+  String get compressionToolReferences => '已读工具结果转为引用';
 
   @override
   String get compressionToolReferencesHint =>
       '只在可以使用工具时生效。最新还没读过的结果会完整保留；已经读过的只留下引用，需要时可以再查看原记录，但不能改。';
 
   @override
-  String get compressionSummaryScan => '压缩后的摘要也用来匹配世界书关键词';
+  String get compressionSummaryScan => '用摘要匹配世界书关键词';
 
   @override
   String get compressionChatModel => '跟随当前对话模型';
 
   @override
-  String get compressionManageTemplates => '管理模板与方案';
+  String get compressionManageTemplates => '管理模板';
 
   @override
   String get compressionLocalPreview => '预览发送内容 · 不调用模型';
@@ -34999,7 +35150,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String compressionRange(int count, int turns) {
-    return '压缩 $count 条历史 · 保留 $turns 轮原文';
+    String _temp0 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: '，保留最近 $turns 轮',
+      zero: '',
+    );
+    return '压缩 $count 条消息$_temp0';
   }
 
   @override
@@ -35250,7 +35407,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get compressionSaveRecipeAction => '保存方案';
 
   @override
-  String get compressionManualRange => '本次压缩范围';
+  String get compressionManualRange => '压缩范围';
 
   @override
   String get compressionScopeKeepHint => '最近这几轮保留原文，更早的收成摘要。自动压缩也用这个轮数。';
@@ -35302,7 +35459,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get requestBudgetRetentionHelp =>
-      '调大限制不会增加自动保留的历史图片，可固定需要保留的图片。较大的预算会增加设备内存占用。';
+      '自动管理图片时，会同时遵循这里的预算和「图片上下文」中设置的保留张数。较大的预算会增加设备内存占用。';
 
   @override
   String get requestBudgetInvalid => '请输入正数大小和正整数图片数量，或留空继承默认值。';
@@ -36041,7 +36198,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get storageAttachmentDetailsTitle => '文件信息';
 
   @override
-  String get compressionCarryTitle => '原样带上你之前说的话';
+  String get compressionCarryTitle => '保留我的原话';
 
   @override
   String get compressionCarryHint => '收进摘要的那部分里，你发过的消息会原文一起发给模型，不只留下摘要里的转述。';
@@ -38196,6 +38353,127 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get messageFavoritesCopy => '复制';
+
+  @override
+  String get compressionSettingsTitle => '上下文压缩';
+
+  @override
+  String get compressionQuickAction => '立即压缩';
+
+  @override
+  String get compressionCustomAction => '自定义压缩';
+
+  @override
+  String get compressionEnableGlobal => '全局开启自动压缩';
+
+  @override
+  String get compressionDisableChat => '本对话不再提醒';
+
+  @override
+  String get compressionCompressAndSend => '压缩并发送';
+
+  @override
+  String get compressionConfirmMultiple => '多次摘要请求前询问';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return '这次压缩预计需要 $count 次请求，约读 $tokens tokens。';
+  }
+
+  @override
+  String get compressionAlwaysAllow => '以后允许多次请求';
+
+  @override
+  String get compressionOverflowNotice => '这次请求超过了模型的上下文上限。';
+
+  @override
+  String get compressionLearnedWindow => '服务商报错确认';
+
+  @override
+  String get compressionProviderWindow => '未识别模型的默认上下文窗口';
+
+  @override
+  String get compressionProviderWindowHint => 'Token 数，可留空';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return '预计在输入达到 $tokens tokens 时触发压缩。';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return '已保存 $count 段，可以继续压缩。';
+  }
+
+  @override
+  String get compressionTruncated => '摘要模型的输出在完成前被截断。';
+
+  @override
+  String get compressionModelRefused => '摘要模型拒绝处理这段内容。';
+
+  @override
+  String get compressionThisChatAuto => '本对话自动压缩';
+
+  @override
+  String get compressionCustomize => '自定义';
+
+  @override
+  String get compressionSources => '原文与附件';
+
+  @override
+  String get compressionContinueInNewChat => '在新对话中继续';
+
+  @override
+  String get compressionViaServer => 'OpenAI 原生压缩';
+
+  @override
+  String get compressionFollowChat => '跟随对话';
+
+  @override
+  String get compressionAutoRules => '自动压缩规则';
+
+  @override
+  String get compressionSummaryContent => '摘要内容';
+
+  @override
+  String compressionHttpSource(int status) {
+    return '模型服务（HTTP $status）';
+  }
+
+  @override
+  String get compressionProviderSource => '模型服务';
+
+  @override
+  String get compressionLocalSource => '本地处理';
+
+  @override
+  String get compressionNetworkSource => '网络连接';
+
+  @override
+  String get compressionUnknownSource => '原因未明';
+
+  @override
+  String get compressionHttpAuthFailed => '验证失败，请检查模型凭据。';
+
+  @override
+  String get compressionHttpDenied => '模型服务拒绝访问。';
+
+  @override
+  String get compressionHttpUnavailable => '服务暂时不可用。';
+
+  @override
+  String compressionPartsDone(int count) {
+    return '已完成 $count 段';
+  }
+
+  @override
+  String get compressionMethod => '压缩方式';
+
+  @override
+  String get compressionTextSummary => '文本摘要';
+
+  @override
+  String get compressionBackgroundAndTools => '背景与工具';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -53871,7 +54149,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get imageContextEntryDescription => '檢視與管理本輪使用的圖片';
 
   @override
-  String get imageContextAutomaticDescription => '優先保留你上傳的圖片，分批收起較早的工具圖片。';
+  String get imageContextAutomaticDescription => '超過保留張數或圖片預算時收起舊圖，優先保留你上傳的圖片。';
+
+  @override
+  String get imageContextHistoryLimit => '歷史圖片保留張數';
+
+  @override
+  String get imageContextBudgetOnly => '僅按圖片預算';
 
   @override
   String get imageContextActionsHint => '可逐張排除、固定以優先保留，或再次加入輸入框。';
@@ -53917,16 +54201,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get contextOperationsDescription => '查看壓縮和清空的記錄，也可以撤銷';
 
   @override
-  String get contextOperationsEmpty => '還沒有壓縮或清空的記錄。';
+  String get contextOperationsEmpty => '暫無記錄';
 
   @override
   String contextOperationsStored(int count) {
-    return '聊天記錄裡有 $count 則訊息';
+    return '已儲存 $count 則';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return '下次傳送會帶上：$summaries 則摘要，以及 $messages 則原文';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries 則摘要 + ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      messages,
+      locale: localeName,
+      other: '$messages 則原始訊息',
+    );
+    return '下次傳送 · $_temp0$_temp1';
   }
 
   @override
@@ -54028,10 +54323,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get compressionMore => '更多設定';
 
   @override
-  String get compressionFocus => '這次希望重點留下的內容';
+  String get compressionFocus => '摘要重點（選填）';
 
   @override
-  String get compressionFocusHint => '選填：關鍵決定、任務進展、人物狀態';
+  String get compressionFocusHint => '例如：關鍵決定、待辦事項';
 
   @override
   String get compressionForConversation => '用於此對話';
@@ -54052,7 +54347,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get compressionAutoOff => '關閉';
 
   @override
-  String get compressionAutoNotify => '僅提醒';
+  String get compressionAutoNotify => '詢問';
 
   @override
   String get compressionAutoOn => '自動';
@@ -54079,40 +54374,40 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get compressionWindow => '自動壓縮估算視窗';
 
   @override
-  String get compressionReference => '使用背景參考資料';
+  String get compressionReference => '參考系統提示、世界書與記憶';
 
   @override
   String get compressionReferenceHint =>
       '摘要可參考助手的系統提示詞、與這段歷史相符的世界書條目，以及當時儲存的記憶。發生過的事和角色知道的事以聊天記錄為準。';
 
   @override
-  String get compressionInstructionInjections => '使用指令注入作為參考';
+  String get compressionInstructionInjections => '包含指令注入';
 
   @override
   String get compressionInstructionInjectionsHint =>
       '將目前對話啟用的指令卡作為參考資料傳送給摘要模型。';
 
   @override
-  String get compressionToolReferences => '已讀過的工具結果只保留引用';
+  String get compressionToolReferences => '已讀工具結果轉為引用';
 
   @override
   String get compressionToolReferencesHint =>
       '只在可以使用工具時生效。最新還沒讀過的結果會完整保留；已經讀過的只留下引用，需要時可以再查看原記錄，但不能改。';
 
   @override
-  String get compressionSummaryScan => '壓縮後的摘要也用來匹配世界書關鍵詞';
+  String get compressionSummaryScan => '用摘要匹配世界書關鍵詞';
 
   @override
   String get compressionChatModel => '跟隨目前對話模型';
 
   @override
-  String get compressionManageTemplates => '管理範本與方案';
+  String get compressionManageTemplates => '管理範本';
 
   @override
   String get compressionLocalPreview => '預覽傳送內容 · 不呼叫模型';
 
   @override
-  String get compressionTry => '試產生摘要 · 會消耗模型用量';
+  String get compressionTry => '試生成摘要 · 會消耗模型用量';
 
   @override
   String get compressionPreviewOnly => '先產生一份預覽，你看過後再決定要不要用。';
@@ -54123,7 +54418,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String compressionRange(int count, int turns) {
-    return '壓縮 $count 則歷史 · 保留 $turns 輪原文';
+    String _temp0 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: ' · 保留最近 $turns 輪',
+      zero: '',
+    );
+    return '摘要 $count 則訊息$_temp0';
   }
 
   @override
@@ -54374,7 +54675,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get compressionSaveRecipeAction => '儲存方案';
 
   @override
-  String get compressionManualRange => '本次壓縮範圍';
+  String get compressionManualRange => '壓縮範圍';
 
   @override
   String get compressionScopeKeepHint => '最近這幾輪保留原文，更早的收成摘要。自動壓縮也用這個輪數。';
@@ -54426,7 +54727,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get requestBudgetRetentionHelp =>
-      '調高限制不會增加自動保留的歷史圖片，可固定需要保留的圖片。較大的預算會增加裝置記憶體用量。';
+      '自動管理圖片時，會同時遵循這裡的預算和「圖片上下文」中設置的保留張數。較大的預算會增加設備記憶體佔用。';
 
   @override
   String get requestBudgetInvalid => '請輸入正數大小和正整數圖片數量，或留空繼承預設值。';
@@ -55184,7 +55485,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get storageAttachmentDetailsTitle => '檔案資訊';
 
   @override
-  String get compressionCarryTitle => '原樣帶上你之前說的話';
+  String get compressionCarryTitle => '保留我的原話';
 
   @override
   String get compressionCarryHint => '收進摘要的那部分裡，你發過的訊息會原文一起發給模型，不只留下摘要裡的轉述。';
@@ -57393,4 +57694,130 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get messageFavoritesCopy => '複製';
+
+  @override
+  String get compressionSettingsTitle => '上下文壓縮';
+
+  @override
+  String get compressionQuickAction => '立即壓縮';
+
+  @override
+  String get compressionCustomAction => '自訂壓縮';
+
+  @override
+  String get compressionEnableGlobal => '全域開啟自動壓縮';
+
+  @override
+  String get compressionDisableChat => '本對話不再提醒';
+
+  @override
+  String get compressionCompressAndSend => '壓縮並傳送';
+
+  @override
+  String get compressionConfirmMultiple => '多次摘要請求前詢問';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return '這次壓縮預計需要 $count 次請求，約讀取 $tokens tokens。';
+  }
+
+  @override
+  String get compressionAlwaysAllow => '以後允許多個請求';
+
+  @override
+  String get compressionOverflowNotice => '這次請求超過了模型的上下文上限。';
+
+  @override
+  String get compressionLearnedWindow => '服務商報錯確認';
+
+  @override
+  String get compressionProviderWindow => '未識別模型的預設上下文視窗';
+
+  @override
+  String get compressionProviderWindowHint => 'Token 數，可留空';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return '預計在輸入達到 $tokens tokens 時觸發壓縮。';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return '已儲存 $count 段，可以繼續壓縮。';
+  }
+
+  @override
+  String get compressionTruncated => '摘要模型的輸出在完成前被截斷。';
+
+  @override
+  String get compressionModelRefused => '摘要模型拒絕處理這段內容。';
+
+  @override
+  String get compressionThisChatAuto => '自動壓縮此對話';
+
+  @override
+  String get compressionCustomize => '自訂';
+
+  @override
+  String get compressionSources => '原文與附件';
+
+  @override
+  String get compressionContinueInNewChat => '在新對話中繼續';
+
+  @override
+  String get compressionViaServer => 'OpenAI 原生壓縮';
+
+  @override
+  String get compressionFollowChat => '跟隨對話';
+
+  @override
+  String get compressionAutoRules => '自動壓縮規則';
+
+  @override
+  String get compressionSummaryContent => '摘要內容';
+
+  @override
+  String compressionHttpSource(int status) {
+    return '模型服務（HTTP $status）';
+  }
+
+  @override
+  String get compressionProviderSource => '模型服務';
+
+  @override
+  String get compressionLocalSource => '本機處理';
+
+  @override
+  String get compressionNetworkSource => '網路連線';
+
+  @override
+  String get compressionUnknownSource => '原因不明';
+
+  @override
+  String get compressionHttpAuthFailed => '驗證失敗，請檢查模型憑證。';
+
+  @override
+  String get compressionHttpDenied => '模型服務拒絕存取。';
+
+  @override
+  String get compressionHttpUnavailable => '服務暫時無法使用。';
+
+  @override
+  String compressionPartsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已完成 $count 段',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressionMethod => '壓縮方式';
+
+  @override
+  String get compressionTextSummary => '文字摘要';
+
+  @override
+  String get compressionBackgroundAndTools => '背景與工具';
 }

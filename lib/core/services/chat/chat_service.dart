@@ -479,6 +479,7 @@ class ChatService extends ChangeNotifier {
     );
   }
 
+  final compressionSettingsRevision = ValueNotifier<int>(0);
   final _temporaryCompressionSettings = <String, Map<String, dynamic>>{};
   final _temporaryImageSettings = <String, ImageContextSettings>{};
 
@@ -659,6 +660,7 @@ class ChatService extends ChangeNotifier {
 
   @override
   void dispose() {
+    compressionSettingsRevision.dispose();
     _removedImageRevisions.close();
     _contextCompression?.removeListener(notifyListeners);
     _contextCompression?.dispose();
@@ -4890,9 +4892,15 @@ class ChatService extends ChangeNotifier {
           uiCopies,
           cachedTools: cachedTools,
           cachedArtifacts: cachedArtifacts,
-          sourceImageExclusions: {
-            for (final settings in sourceImageSettings) ...settings.excluded,
-          },
+          sourceImageSettings: ImageContextSettings(
+            automatic: sourceImageSettings.singleOrNull?.automatic == true,
+            historyImageLimit:
+                sourceImageSettings.singleOrNull?.historyImageLimit ??
+                ImageContextSettings.defaultHistoryImageLimit,
+            excluded: {
+              for (final settings in sourceImageSettings) ...settings.excluded,
+            },
+          ),
         );
         await beforePublish?.call(getConversation(persisted.id)!);
       } catch (_) {
@@ -4930,7 +4938,7 @@ class ChatService extends ChangeNotifier {
     Map<String, UiRevisionTransfer> uiCopies, {
     required Map<String, List<Map<String, dynamic>>> cachedTools,
     required Map<String, Map<String, String>> cachedArtifacts,
-    required Set<String> sourceImageExclusions,
+    required ImageContextSettings sourceImageSettings,
   }) async {
     final sourceIds = [
       for (final message in sourceMessages)
@@ -5036,10 +5044,14 @@ class ChatService extends ChangeNotifier {
         }
       }
     }
-    final imageSettings = ImageContextSettings(
-      excluded: sourceImageExclusions,
-    ).remap(messageIdMap, retainedOrigins: retainedImageOrigins);
-    if (imageSettings.excluded.isNotEmpty) {
+    final imageSettings = sourceImageSettings.remap(
+      messageIdMap,
+      retainedOrigins: retainedImageOrigins,
+    );
+    if (imageSettings.automatic ||
+        imageSettings.historyImageLimit !=
+            ImageContextSettings.defaultHistoryImageLimit ||
+        imageSettings.excluded.isNotEmpty) {
       await setImageContextSettings(targetConversationId, imageSettings);
     }
     if (isTemporaryConversation(targetConversationId)) {

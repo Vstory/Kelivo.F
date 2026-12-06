@@ -16625,7 +16625,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get imageContextAutomaticDescription =>
-      'Eklerinizi daha uzun süre saklayın ve eski araç görsellerini bir kenara ayırın.';
+      'Görsel sayısı veya görsel bütçesi aşıldığında eski görselleri bir kenara ayırır. Yüklediğiniz görseller önceliklidir.';
+
+  @override
+  String get imageContextHistoryLimit => 'Geçmiş görsel sınırı';
+
+  @override
+  String get imageContextBudgetOnly => 'Yalnızca görsel bütçesini kullan';
 
   @override
   String get imageContextActionsHint =>
@@ -16675,16 +16681,29 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sıkıştırmaları ve temizlemeleri inceleyin, gerekirse geri alın.';
 
   @override
-  String get contextOperationsEmpty => 'Henüz sıkıştırma veya temizleme yok.';
+  String get contextOperationsEmpty => 'Henüz kayıt yok';
 
   @override
   String contextOperationsStored(int count) {
-    return 'Kayıtlı sohbet: $count mesaj';
+    return '$count kaydedildi';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return 'Sonraki gönderim $summaries özet ve $messages orijinal mesaj içerecek.';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries özet + ',
+      one: '1 özet + ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      messages,
+      locale: localeName,
+      other: '$messages orijinal mesaj',
+      one: '1 orijinal mesaj',
+    );
+    return 'Sonraki gönderim · $_temp0$_temp1';
   }
 
   @override
@@ -16794,11 +16813,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressionMore => 'Daha fazla ayar';
 
   @override
-  String get compressionFocus => 'Bu sefer odakta tutulacaklar';
+  String get compressionFocus => 'Özet odağı (isteğe bağlı)';
 
   @override
-  String get compressionFocusHint =>
-      'İsteğe bağlı: temel kararlar, ilerleme veya karakter ayrıntıları';
+  String get compressionFocusHint => 'Örneğin kararlar ve açık görevler';
 
   @override
   String get compressionForConversation => 'Bu sohbet için';
@@ -16820,7 +16838,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressionAutoOff => 'Kapalı';
 
   @override
-  String get compressionAutoNotify => 'Yalnızca bildir';
+  String get compressionAutoNotify => 'Sor';
 
   @override
   String get compressionAutoOn => 'Otomatik';
@@ -16849,7 +16867,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressionWindow => 'Otomatik sıkıştırma planlama penceresi';
 
   @override
-  String get compressionReference => 'Arka plan referanslarını kullan';
+  String get compressionReference =>
+      'Sistem istemini, dünya kitabını ve belleği kullan';
 
   @override
   String get compressionReferenceHint =>
@@ -16857,7 +16876,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compressionInstructionInjections =>
-      'Talimat enjeksiyonlarını referans olarak kullan';
+      'Talimat enjeksiyonlarını dahil et';
 
   @override
   String get compressionInstructionInjectionsHint =>
@@ -16865,7 +16884,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compressionToolReferences =>
-      'Yalnızca zaten okunmuş araç sonuçlarına referansları tut';
+      'Okunan araç sonuçları için referansları kullan';
 
   @override
   String get compressionToolReferencesHint =>
@@ -16873,19 +16892,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compressionSummaryScan =>
-      'Dünya kitabı anahtar sözcüklerini özetle de eşleştir';
+      'Özetlerde dünya kitabı anahtar kelimelerini eşleştir';
 
   @override
   String get compressionChatModel => 'Geçerli sohbet modelini takip et';
 
   @override
-  String get compressionManageTemplates => 'Şablonları ve tarifleri yönet';
+  String get compressionManageTemplates => 'Şablonları yönet';
 
   @override
   String get compressionLocalPreview => 'İsteği önizle · model çağrısı yok';
 
   @override
-  String get compressionTry => 'Özet dene · model tokenı kullanır';
+  String get compressionTry => 'Özet deneyin · model token\'ları kullanır';
 
   @override
   String get compressionPreviewOnly =>
@@ -16897,7 +16916,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String compressionRange(int count, int turns) {
-    return '$count mesajı özetle · $turns kullanıcı turunu olduğu gibi koru';
+    String _temp0 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: ' · son $turns turu koru',
+      one: ' · son turu koru',
+      zero: '',
+    );
+    return '$count mesajı özetle$_temp0';
   }
 
   @override
@@ -17175,7 +17201,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressionSaveRecipeAction => 'Tarifi kaydet';
 
   @override
-  String get compressionManualRange => 'Bu sıkıştırmanın kapsamı';
+  String get compressionManualRange => 'Geçmiş aralığı';
 
   @override
   String get compressionScopeKeepHint =>
@@ -17231,7 +17257,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get requestBudgetRetentionHelp =>
-      'Bu sınırları yükseltmek otomatik geçmiş görsel saklamayı artırmaz. Görselleri korumak için sabitleyin. Daha büyük bütçeler cihaz belleği kullanımını artırabilir.';
+      'Otomatik görsel yönetimi bu sınırları ve Görsel bağlamında belirlediğiniz görsel sayısını kullanır. Daha büyük bütçeler cihaz belleği kullanımını artırabilir.';
 
   @override
   String get requestBudgetInvalid =>
@@ -18029,8 +18055,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get storageAttachmentDetailsTitle => 'Dosya bilgisi';
 
   @override
-  String get compressionCarryTitle =>
-      'Önceki mesajlarınızı da yazdığınız gibi gönder';
+  String get compressionCarryTitle => 'Mesajlarımı olduğu gibi koru';
 
   @override
   String get compressionCarryHint =>
@@ -20419,4 +20444,137 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get messageFavoritesCopy => 'Kopyala';
+
+  @override
+  String get compressionSettingsTitle => 'Bağlam sıkıştırma';
+
+  @override
+  String get compressionQuickAction => 'Şimdi sıkıştır';
+
+  @override
+  String get compressionCustomAction => 'Özel sıkıştırma';
+
+  @override
+  String get compressionEnableGlobal =>
+      'Otomatik sıkıştırmayı genel olarak etkinleştir';
+
+  @override
+  String get compressionDisableChat => 'Bu sohbette sormayı durdur';
+
+  @override
+  String get compressionCompressAndSend => 'Sıkıştır ve gönder';
+
+  @override
+  String get compressionConfirmMultiple =>
+      'Birden fazla özet isteği kullanmadan önce sor';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return 'Bu sıkıştırma yaklaşık $count istek gerektirebilir ve $tokens token okuyabilir.';
+  }
+
+  @override
+  String get compressionAlwaysAllow => 'Birden fazla isteğe her zaman izin ver';
+
+  @override
+  String get compressionOverflowNotice =>
+      'Bu istek modelin bağlam sınırını aştı.';
+
+  @override
+  String get compressionLearnedWindow => 'Hizmet tarafından bildirildi';
+
+  @override
+  String get compressionProviderWindow =>
+      'Bilinmeyen modeller için varsayılan bağlam penceresi';
+
+  @override
+  String get compressionProviderWindowHint => 'Token, isteğe bağlı';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return 'Sıkıştırma yaklaşık $tokens giriş tokenında başlar.';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return '$count parça kaydedildi. Devam etmek için sürdürün.';
+  }
+
+  @override
+  String get compressionTruncated => 'Model özeti tamamlamadan durdu.';
+
+  @override
+  String get compressionModelRefused => 'Model bu içeriği özetlemeyi reddetti.';
+
+  @override
+  String get compressionThisChatAuto => 'Bu sohbeti otomatik sıkıştır';
+
+  @override
+  String get compressionCustomize => 'Özelleştir';
+
+  @override
+  String get compressionSources => 'Kaynak mesajlar ve ekler';
+
+  @override
+  String get compressionContinueInNewChat => 'Yeni sohbette devam et';
+
+  @override
+  String get compressionViaServer => 'OpenAI sunucu sıkıştırması';
+
+  @override
+  String get compressionFollowChat => 'Sohbet modelini kullan';
+
+  @override
+  String get compressionAutoRules => 'Otomatik sıkıştırma kuralları';
+
+  @override
+  String get compressionSummaryContent => 'Özet içeriği';
+
+  @override
+  String compressionHttpSource(int status) {
+    return 'Model hizmeti (HTTP $status)';
+  }
+
+  @override
+  String get compressionProviderSource => 'Model hizmeti';
+
+  @override
+  String get compressionLocalSource => 'Bu cihazda';
+
+  @override
+  String get compressionNetworkSource => 'Bağlantı';
+
+  @override
+  String get compressionUnknownSource => 'Neden bilinmiyor';
+
+  @override
+  String get compressionHttpAuthFailed =>
+      'Kimlik doğrulama başarısız. Model kimlik bilgilerini kontrol edin.';
+
+  @override
+  String get compressionHttpDenied => 'Erişim reddedildi.';
+
+  @override
+  String get compressionHttpUnavailable =>
+      'Hizmet geçici olarak kullanılamıyor.';
+
+  @override
+  String compressionPartsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bölüm tamamlandı',
+      one: '$count bölüm tamamlandı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressionMethod => 'Sıkıştırma yöntemi';
+
+  @override
+  String get compressionTextSummary => 'Metin özeti';
+
+  @override
+  String get compressionBackgroundAndTools => 'Arka plan ve araçlar';
 }

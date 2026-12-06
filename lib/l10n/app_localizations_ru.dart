@@ -16811,7 +16811,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageContextAutomaticDescription =>
-      'Дольше сохранять ваши вложения и откладывать более старые изображения инструментов.';
+      'Старые изображения откладываются при превышении лимита количества или бюджета изображений. Ваши загруженные изображения имеют приоритет.';
+
+  @override
+  String get imageContextHistoryLimit => 'Лимит изображений в истории';
+
+  @override
+  String get imageContextBudgetOnly => 'Только по бюджету изображений';
 
   @override
   String get imageContextActionsHint =>
@@ -16862,16 +16868,33 @@ class AppLocalizationsRu extends AppLocalizations {
       'Просматривайте сжатия и очистки, при необходимости отменяйте их.';
 
   @override
-  String get contextOperationsEmpty => 'Пока нет сжатий или очисток.';
+  String get contextOperationsEmpty => 'Записей пока нет';
 
   @override
   String contextOperationsStored(int count) {
-    return 'Сохранённый чат: сообщений — $count';
+    return 'Сохранено: $count';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return 'Следующая отправка включит сводок: $summaries, исходных сообщений: $messages.';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries сводки + ',
+      many: '$summaries сводок + ',
+      few: '$summaries сводки + ',
+      one: '1 сводка + ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      messages,
+      locale: localeName,
+      other: '$messages исходного сообщения',
+      many: '$messages исходных сообщений',
+      few: '$messages исходных сообщения',
+      one: '1 исходное сообщение',
+    );
+    return 'Следующая отправка · $_temp0$_temp1';
   }
 
   @override
@@ -16982,11 +17005,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get compressionMore => 'Дополнительные настройки';
 
   @override
-  String get compressionFocus => 'На чём сделать акцент в этот раз';
+  String get compressionFocus => 'Акцент сводки (необязательно)';
 
   @override
   String get compressionFocusHint =>
-      'Необязательно: ключевые решения, прогресс или детали персонажей';
+      'Например, ключевые решения и открытые задачи';
 
   @override
   String get compressionForConversation => 'Для этого чата';
@@ -17010,7 +17033,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get compressionAutoOff => 'Выкл.';
 
   @override
-  String get compressionAutoNotify => 'Только уведомлять';
+  String get compressionAutoNotify => 'Спрашивать';
 
   @override
   String get compressionAutoOn => 'Автоматически';
@@ -17039,7 +17062,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get compressionWindow => 'Окно планирования автосжатия';
 
   @override
-  String get compressionReference => 'Использовать справочные материалы';
+  String get compressionReference =>
+      'Использовать системный промпт, книгу мира и память';
 
   @override
   String get compressionReferenceHint =>
@@ -17047,7 +17071,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compressionInstructionInjections =>
-      'Учитывать внедрённые инструкции при сжатии';
+      'Включать внедрения инструкций';
 
   @override
   String get compressionInstructionInjectionsHint =>
@@ -17055,7 +17079,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compressionToolReferences =>
-      'Оставлять только ссылки на уже прочитанные результаты инструментов';
+      'Использовать ссылки для результатов инструмента чтения';
 
   @override
   String get compressionToolReferencesHint =>
@@ -17063,13 +17087,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compressionSummaryScan =>
-      'Также сопоставлять ключевые слова мировых книг со сводкой';
+      'Сопоставлять ключевые слова книги мира в сводках';
 
   @override
   String get compressionChatModel => 'Следовать текущей модели чата';
 
   @override
-  String get compressionManageTemplates => 'Управление шаблонами и рецептами';
+  String get compressionManageTemplates => 'Управление шаблонами';
 
   @override
   String get compressionLocalPreview =>
@@ -17088,7 +17112,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String compressionRange(int count, int turns) {
-    return 'Сжать $count сообщений · сохранить $turns раундов дословно';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сообщения',
+      many: '$count сообщений',
+      few: '$count сообщения',
+      one: '$count сообщение',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: ' · сохранить последние $turns хода',
+      many: ' · сохранить последние $turns ходов',
+      few: ' · сохранить последние $turns хода',
+      one: ' · сохранить последний ход',
+      zero: '',
+    );
+    return 'Сжать $_temp0$_temp1';
   }
 
   @override
@@ -17369,7 +17410,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get compressionSaveRecipeAction => 'Сохранить рецепт';
 
   @override
-  String get compressionManualRange => 'Область этого сжатия';
+  String get compressionManualRange => 'Диапазон истории';
 
   @override
   String get compressionScopeKeepHint =>
@@ -17425,7 +17466,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get requestBudgetRetentionHelp =>
-      'Увеличение этих лимитов не увеличивает автоматическое сохранение изображений в истории. Закрепляйте изображения, чтобы сохранить их. Большие лимиты могут увеличить расход памяти устройства.';
+      'Автоматическое управление изображениями учитывает эти лимиты и заданное количество изображений в разделе «Контекст изображений». Больший бюджет может увеличить потребление памяти устройства.';
 
   @override
   String get requestBudgetInvalid =>
@@ -18236,8 +18277,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get storageAttachmentDetailsTitle => 'Информация о файле';
 
   @override
-  String get compressionCarryTitle =>
-      'Также отправлять ваши прежние сообщения как есть';
+  String get compressionCarryTitle => 'Сохранять мои сообщения дословно';
 
   @override
   String get compressionCarryHint =>
@@ -20692,4 +20732,138 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get messageFavoritesCopy => 'Копировать';
+
+  @override
+  String get compressionSettingsTitle => 'Сжатие контекста';
+
+  @override
+  String get compressionQuickAction => 'Сжать сейчас';
+
+  @override
+  String get compressionCustomAction => 'Пользовательское сжатие';
+
+  @override
+  String get compressionEnableGlobal => 'Включить автосжатие глобально';
+
+  @override
+  String get compressionDisableChat => 'Больше не спрашивать в этом чате';
+
+  @override
+  String get compressionCompressAndSend => 'Сжать и отправить';
+
+  @override
+  String get compressionConfirmMultiple =>
+      'Спрашивать перед использованием нескольких запросов на сводку';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return 'Сжатие может потребовать около $count запросов и прочитать $tokens токенов.';
+  }
+
+  @override
+  String get compressionAlwaysAllow => 'Всегда разрешать несколько запросов';
+
+  @override
+  String get compressionOverflowNotice =>
+      'Этот запрос превысил контекстное окно модели.';
+
+  @override
+  String get compressionLearnedWindow => 'Сообщено сервисом';
+
+  @override
+  String get compressionProviderWindow =>
+      'Контекстное окно по умолчанию для неизвестных моделей';
+
+  @override
+  String get compressionProviderWindowHint => 'Токены, необязательно';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return 'Сжатие начнётся примерно при $tokens входных токенах.';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return 'Сохранено частей: $count. Продолжите, чтобы завершить сжатие.';
+  }
+
+  @override
+  String get compressionTruncated => 'Модель остановилась, не завершив сводку.';
+
+  @override
+  String get compressionModelRefused =>
+      'Модель отказалась суммировать это содержимое.';
+
+  @override
+  String get compressionThisChatAuto => 'Автосжатие этого чата';
+
+  @override
+  String get compressionCustomize => 'Настроить';
+
+  @override
+  String get compressionSources => 'Исходные сообщения и вложения';
+
+  @override
+  String get compressionContinueInNewChat => 'Продолжить в новом чате';
+
+  @override
+  String get compressionViaServer => 'Серверное сжатие OpenAI';
+
+  @override
+  String get compressionFollowChat => 'Как в чате';
+
+  @override
+  String get compressionAutoRules => 'Правила автоматического сжатия';
+
+  @override
+  String get compressionSummaryContent => 'Содержимое сводки';
+
+  @override
+  String compressionHttpSource(int status) {
+    return 'Сервис модели (HTTP $status)';
+  }
+
+  @override
+  String get compressionProviderSource => 'Сервис модели';
+
+  @override
+  String get compressionLocalSource => 'На этом устройстве';
+
+  @override
+  String get compressionNetworkSource => 'Соединение';
+
+  @override
+  String get compressionUnknownSource => 'Причина неизвестна';
+
+  @override
+  String get compressionHttpAuthFailed =>
+      'Ошибка аутентификации. Проверьте учётные данные модели.';
+
+  @override
+  String get compressionHttpDenied => 'Доступ запрещён.';
+
+  @override
+  String get compressionHttpUnavailable => 'Сервис временно недоступен.';
+
+  @override
+  String compressionPartsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count части завершены',
+      many: '$count частей завершено',
+      few: '$count части завершены',
+      one: '$count часть завершена',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressionMethod => 'Способ сжатия';
+
+  @override
+  String get compressionTextSummary => 'Текстовая сводка';
+
+  @override
+  String get compressionBackgroundAndTools => 'Фон и инструменты';
 }

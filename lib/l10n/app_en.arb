@@ -8528,7 +8528,15 @@
   "imageContextEmpty": "No images yet",
   "imageContextUnavailable": "This image is unavailable in the current context.",
   "imageContextEntryDescription": "Review and manage images for this turn",
-  "imageContextAutomaticDescription": "Keep your attachments longer and set aside older tool images.",
+  "imageContextAutomaticDescription": "Set aside older images when the count or image budget is exceeded. Your uploads have priority.",
+  "imageContextHistoryLimit": "History image limit",
+  "@imageContextHistoryLimit": {
+    "description": "Row and numeric editor title in the Image context panel when automatic management is enabled. Sets the number of images that can be retained before older images are set aside in batches."
+  },
+  "imageContextBudgetOnly": "Use image budget only",
+  "@imageContextBudgetOnly": {
+    "description": "Action in the history image limit editor and selected value in the Image context panel. Removes the optional history count limit and applies only the sending budget for images."
+  },
   "imageContextActionsHint": "Exclude individual images, pin them for priority, or add them to the composer again.",
   "imageContextEmptyDescription": "Images you send or tools read will appear here.",
   "imageContextUserImages": "Your images",
@@ -8564,9 +8572,9 @@
     "description": "Button below the context operation history list. Loads and appends the next ten older records; initially only the three most recent records are shown. Hidden when all records are loaded. No placeholders."
   },
   "contextOperationsDescription": "Review compressions and clears, and undo them if needed.",
-  "contextOperationsEmpty": "No compressions or clears yet.",
-  "contextOperationsStored": "Saved chat: {count} messages",
-  "contextOperationsEffective": "The next send will include {summaries} summaries and {messages} original messages.",
+  "contextOperationsEmpty": "No records yet",
+  "contextOperationsStored": "{count} saved",
+  "contextOperationsEffective": "Next send · {summaries, plural, =0{} one{1 summary + } other{{summaries} summaries + }}{messages, plural, one{1 original message} other{{messages} original messages}}",
   "contextOperationsScope": "This uses the current history-length limit. System instructions, memory, tools, and unsent input are also added to the context. Open a record to view its summary, original range, or undo it.",
   "contextOperationsLoadFailed": "Couldn’t load these records. Please try again.",
   "compressNewConversation": "Compress into a new chat",
@@ -8577,7 +8585,7 @@
         "type": "int"
       }
     },
-    "description": "Overview line showing the saved history size; {count} is the number of stored messages."
+    "description": "Secondary total in compression history when stored and effective message counts differ. {count} is the stored message count."
   },
   "@contextOperationsEffective": {
     "placeholders": {
@@ -8588,7 +8596,7 @@
         "type": "int"
       }
     },
-    "description": "Overview line describing the history sent in the next request: {summaries} summaries plus {messages} original messages."
+    "description": "Compact compression history overview. The next request includes {messages} original messages plus {summaries} summaries. Omit the summary count when zero."
   },
   "contextViewBoundary": "Jump to where the context was cleared",
   "contextFixedStart": "Fixed context start",
@@ -8632,15 +8640,15 @@
   "compressionRoleplay": "Roleplay",
   "compressionOriginalPrompt": "My original prompt",
   "compressionMore": "More settings",
-  "compressionFocus": "What to keep in focus this time",
-  "compressionFocusHint": "Optional: key decisions, progress or character details",
+  "compressionFocus": "Summary focus (optional)",
+  "compressionFocusHint": "For example, decisions and open tasks",
   "compressionForConversation": "For this conversation",
   "compressionFollowGlobal": "Follow global defaults",
   "compressionSetGlobal": "Set as global defaults",
   "compressionGlobalDescription": "Only affects conversations that follow the global defaults. Conversations with their own settings are unchanged.",
   "compressionAutoTitle": "Automatic compression",
   "compressionAutoOff": "Off",
-  "compressionAutoNotify": "Notify only",
+  "compressionAutoNotify": "Ask",
   "compressionAutoOn": "Automatic",
   "compressionNearLimit": "This chat is close to what the model can hold. You can keep sending, or compress first.",
   "compressionKeepTurns": "Keep recent",
@@ -8649,20 +8657,20 @@
   "compressionTrigger": "Start at",
   "compressionTarget": "Aim for",
   "compressionWindow": "Auto compression planning window",
-  "compressionReference": "Use background references",
+  "compressionReference": "Use system prompt, world book and memory",
   "compressionReferenceHint": "The summary can draw on the assistant’s system prompt, world book entries matched to this part of the chat, and memories saved at the time. The chat history establishes what happened and what each character knows.",
-  "compressionInstructionInjections": "Use instruction injections as references",
+  "compressionInstructionInjections": "Include instruction injections",
   "compressionInstructionInjectionsHint": "Send the instruction cards enabled for this chat to the summary model as background references.",
-  "compressionToolReferences": "Keep only references to tool results already read",
+  "compressionToolReferences": "Use references for read tool results",
   "compressionToolReferencesHint": "Only applies when tools are available. The latest unread results are kept in full. Results already read are kept as references — you can look them up, but not edit them.",
-  "compressionSummaryScan": "Also match world-book keywords against the summary",
+  "compressionSummaryScan": "Match world book keywords in summaries",
   "compressionChatModel": "Follow the current chat model",
-  "compressionManageTemplates": "Manage templates & recipes",
+  "compressionManageTemplates": "Manage templates",
   "compressionLocalPreview": "Preview request · no model call",
   "compressionTry": "Try a summary · uses model tokens",
   "compressionPreviewOnly": "This only creates a preview. Use it after you’ve reviewed it.",
   "compressionTemplateChanged": "The new template applies to future summaries only. Existing summaries stay as they are. To fill in details, regenerate from the originals.",
-  "compressionRange": "Summarize {count} messages · keep {turns} user turns verbatim",
+  "compressionRange": "Summarize {count} messages{turns, plural, =0{} one{ · keep the last turn} other{ · keep the last {turns} turns}}",
   "compressionCalls": "{count} model request(s)",
   "compressionActualUsage": "Summary model usage",
   "compressionUsageValues": "Input {input} · output {output} tokens",
@@ -8705,7 +8713,7 @@
         "type": "int"
       }
     },
-    "description": "Summary line showing how many messages will be compressed and how many user turns kept verbatim; {count} and {turns} are integers."
+    "description": "Short range preview in manual compression. The selected message count is {count}. Only show the retained user-turn count {turns} when positive."
   },
   "@compressionCalls": {
     "placeholders": {
@@ -8839,7 +8847,7 @@
   "compressionBudgetHint": "These percentages are based on the input capacity still available.",
   "compressionPreviewAction": "Local preview",
   "compressionSaveRecipeAction": "Save recipe",
-  "compressionManualRange": "Scope for this compression",
+  "compressionManualRange": "History range",
   "compressionScopeKeepHint": "Keep the most recent turns as-is, and summarize earlier history. Automatic compression uses this same turn count.",
   "compressionScopeAllHint": "Summarize all history currently in context, without keeping a separate recent original. The original messages can still be viewed.",
   "compressionScopeStartHint": "Within the character limit, compress earlier complete messages. Messages not selected stay as original text.",
@@ -8855,7 +8863,7 @@
   "requestBudgetBody": "Request body (MiB)",
   "requestBudgetProviderHelp": "Local checks before sending, not provider limits. Leave a field empty to use the default shown. Image sizes include Base64 encoding; request size includes the complete JSON body.",
   "requestBudgetModelHelp": "Override local sending limits for this model. Empty fields inherit the provider settings shown. Image sizes include Base64 encoding; request size includes the complete JSON body.",
-  "requestBudgetRetentionHelp": "Raising these limits does not increase automatic history image retention. Pin images to keep them. Larger budgets can increase device memory use.",
+  "requestBudgetRetentionHelp": "Automatic image management uses these limits and any image count you set in Image context. Larger budgets can increase device memory use.",
   "requestBudgetInvalid": "Enter positive sizes and a positive whole image count, or leave fields empty to inherit.",
   "requestBudgetBytes": "{mib} MiB ({bytes} bytes)",
   "@requestBudgetBytes": {
@@ -9481,10 +9489,18 @@
   "@statsPageHeatmapDayDetails": {
     "description": "Tooltip for one day in the statistics heatmap, shown on hover or long press. {date} is the localized full date, {messages} and {tokens} are formatted daily counts, and {cost} is the formatted estimated cost in the display currency.",
     "placeholders": {
-      "date": { "type": "String" },
-      "messages": { "type": "String" },
-      "tokens": { "type": "String" },
-      "cost": { "type": "String" }
+      "date": {
+        "type": "String"
+      },
+      "messages": {
+        "type": "String"
+      },
+      "tokens": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
     }
   },
   "statsPageMetricTokens": "Tokens",
@@ -22498,7 +22514,7 @@
     "description": "Description under the image context entry in the context usage popover; says review and manage images for this turn."
   },
   "@imageContextAutomaticDescription": {
-    "description": "Description under the automatic management setting; explains keeping user attachments longer and setting aside older tool images."
+    "description": "Subtitle for automatic history image management in the Image context panel. Older images are set aside under count or image budget pressure, with priority for user uploads."
   },
   "@imageContextActionsHint": {
     "description": "Hint above the image rows in the Image context panel summarizing the row actions: exclude an image from model requests, pin it to prioritize retention, or add it to the composer again."
@@ -22531,7 +22547,7 @@
     "description": "Subtitle of the compression and clear history entry; users can inspect records and undo operations."
   },
   "@contextOperationsEmpty": {
-    "description": "Empty-state text in the context operations panel when no operations have been recorded."
+    "description": "Empty state in the compression and clear history when there is no current task or past operation."
   },
   "@contextOperationsScope": {
     "description": "Explanatory note in the context operations panel: the history limit applies, other context parts add on, and records can be opened to view or undo."
@@ -22618,7 +22634,7 @@
     "description": "Label/header for opening the advanced compression settings panel."
   },
   "@compressionFocus": {
-    "description": "Field label for optional focus instructions to emphasize in this compression run."
+    "description": "Placeholder in the manual compression form for an optional instruction about what the summary should preserve."
   },
   "@compressionFocusHint": {
     "description": "Placeholder hint for the focus field, suggesting key decisions, progress or character details."
@@ -22642,7 +22658,7 @@
     "description": "Segmented tab label meaning automatic compression is disabled."
   },
   "@compressionAutoNotify": {
-    "description": "Segmented tab label meaning the app only warns about context limits without compressing automatically."
+    "description": "Global mode that shows a nonblocking chat notice near the context limit and lets the user decide."
   },
   "@compressionAutoOn": {
     "description": "Segmented tab label meaning compression runs automatically when the trigger is reached."
@@ -22669,37 +22685,37 @@
     "description": "Optional window override in compression details for estimating the current chat model's input capacity when planning automatic compression, measured in tokens. The summary model has its own window."
   },
   "@compressionReference": {
-    "description": "Main switch in the text compression details for including background information in the summary request. It also controls the availability of the instruction injection option. No placeholders."
+    "description": "Switch in the manual and global compression settings. Opts in to referencing the system prompt, matching world book entries and saved memory for the summarized history."
   },
   "@compressionReferenceHint": {
     "description": "Help below the background references switch in text compression settings. The assistant’s system prompt, world book entries matched to the selected history, and memory snapshots saved in that range help explain context. The chat history establishes events and character knowledge. No placeholders."
   },
   "@compressionInstructionInjections": {
-    "description": "Switch under background references in text compression settings. Enables sending the instruction cards selected for the chat as reference material to the model generating a summary. No placeholders."
+    "description": "Nested switch that adds this chat’s enabled instruction cards to a text summary when background references are enabled. Off by default."
   },
   "@compressionInstructionInjectionsHint": {
     "description": "Help below the instruction injection switch in text compression settings. Describes the selected chat instruction cards being sent as background material for the summary. No placeholders."
   },
   "@compressionToolReferences": {
-    "description": "Switch label for replacing already-consumed tool results with references."
+    "description": "Optional compression setting that replaces already-read tool results with references when tools are available."
   },
   "@compressionToolReferencesHint": {
     "description": "Hint noting this only applies with tool access, keeps latest unread results, and allows read-only recall."
   },
   "@compressionSummaryScan": {
-    "description": "Switch label for including summaries in world book keyword matching."
+    "description": "Optional compression setting that includes summary text when matching world book keywords in this conversation."
   },
   "@compressionChatModel": {
     "description": "Label/button meaning the compression model follows the current chat model; also shown as a subtitle."
   },
   "@compressionManageTemplates": {
-    "description": "Button label for opening the template and recipe management screen."
+    "description": "Opens the compression template library to manage saved and built-in templates."
   },
   "@compressionLocalPreview": {
     "description": "Panel title/button for previewing the request locally without calling a model."
   },
   "@compressionTry": {
-    "description": "Button label for generating a trial summary, noting it consumes model tokens."
+    "description": "Button in the local prompt preview to generate a trial summary using model tokens."
   },
   "@compressionPreviewOnly": {
     "description": "Notification text stating only a candidate was produced and can be reviewed and applied later."
@@ -22888,7 +22904,7 @@
     "description": "Hint in compression options clarifying that percentages are based on the available input budget."
   },
   "@compressionPreviewAction": {
-    "description": "Button in the compression options dialog that generates a local preview."
+    "description": "Footer action in the manual compression form that builds a local preview of the request without contacting the model."
   },
   "@compressionSaveRecipeAction": {
     "description": "Button in the compression options dialog that saves the current configuration as a recipe."
@@ -22942,7 +22958,7 @@
     "description": "Help text in the model-level request budget dialog: overrides local sending limits for this model, empty fields inherit provider settings, sizes include Base64 and full JSON."
   },
   "@requestBudgetRetentionHelp": {
-    "description": "Help text warning that raising budgets does not increase automatic history image retention; images must be pinned, and larger budgets use more memory."
+    "description": "Help in the request budget dialog explaining how these sending limits interact with the optional count in Image context and that higher budgets may use more memory."
   },
   "@requestBudgetInvalid": {
     "description": "Validation error shown when a budget field is not a positive number or the image count is not a positive integer."
@@ -23250,14 +23266,22 @@
   "@storageImagesConfirmRemoval": {
     "description": "Confirmation before deleting selected images from this device. count is the number eligible for removal and chats is the number of distinct affected conversations, including forks. Chat text is retained. Keep count and chats numeric in each plural form, including one for values like 21 in Russian.",
     "placeholders": {
-      "count": {"type": "int"},
-      "chats": {"type": "int"}
+      "count": {
+        "type": "int"
+      },
+      "chats": {
+        "type": "int"
+      }
     }
   },
   "storageImagesKeptCount": "{count, plural, one{{count} selected image will be kept.} other{{count} selected images will be kept.}}",
   "@storageImagesKeptCount": {
     "description": "Additional line in the image deletion confirmation when some selected images are protected or no longer match the selected files. count is the number skipped. Keep its numeric placeholder even in the one form.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "storageAttachmentImageCopiesPending": "Image deleted. Kelivo will retry cleaning up its conversation copies.",
   "@storageAttachmentImageCopiesPending": {
@@ -23287,7 +23311,7 @@
   "@storageAttachmentDetailsTitle": {
     "description": "Title of the information dialog opened by tapping an attachment status label. Shows its chats or cleanup status; this is not the automatic-cleanup settings dialog."
   },
-  "compressionCarryTitle": "Also send your earlier messages as written",
+  "compressionCarryTitle": "Keep my messages verbatim",
   "@compressionCarryTitle": {
     "description": "Compression options panel: Also send your earlier messages as written Refers to original user messages additionally sent with a summary; replies are optional text-only copies."
   },
@@ -26356,5 +26380,181 @@
   "messageFavoritesCopy": "Copy",
   "@messageFavoritesCopy": {
     "description": "Copies the text of a starred reply. Tooltip on a row of the desktop Favorites panel and an item in the long-press menu of a row on mobile."
+  },
+  "compressionSettingsTitle": "Context compression",
+  "@compressionSettingsTitle": {
+    "description": "Title of the global context compression settings page."
+  },
+  "compressionQuickAction": "Compress now",
+  "@compressionQuickAction": {
+    "description": "Chat action that immediately summarizes earlier messages using the effective settings."
+  },
+  "compressionCustomAction": "Custom compression",
+  "@compressionCustomAction": {
+    "description": "Title of the manual form for choosing a summary template, model, range and destination."
+  },
+  "compressionEnableGlobal": "Enable auto-compression globally",
+  "@compressionEnableGlobal": {
+    "description": "Chat banner action that enables automatic compression by default and returns this conversation to the global mode."
+  },
+  "compressionDisableChat": "Stop asking in this chat",
+  "@compressionDisableChat": {
+    "description": "Chat banner action that turns off automatic compression for this conversation only."
+  },
+  "compressionCompressAndSend": "Compress and send",
+  "@compressionCompressAndSend": {
+    "description": "Chat banner action that queues the current draft behind manual compression and sends it once."
+  },
+  "compressionConfirmMultiple": "Ask before using multiple summary requests",
+  "@compressionConfirmMultiple": {
+    "description": "Optional cost confirmation in global compression settings, off by default."
+  },
+  "compressionMultipleNotice": "Compression may take about {count} requests and read {tokens} tokens.",
+  "@compressionMultipleNotice": {
+    "description": "Persistent chat notice before multi-request compression when cost confirmation is enabled. Count is the estimated request count and tokens is the estimated source size.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionAlwaysAllow": "Always allow multiple requests",
+  "@compressionAlwaysAllow": {
+    "description": "Chat cost notice action that disables future confirmations and starts the requested compression."
+  },
+  "compressionOverflowNotice": "This request exceeded the model’s context limit.",
+  "@compressionOverflowNotice": {
+    "description": "Persistent chat notice shown after the provider rejects a request for excessive context length."
+  },
+  "compressionLearnedWindow": "Reported by the service",
+  "@compressionLearnedWindow": {
+    "description": "Model context-window source label when the service explicitly reported the limit in an error."
+  },
+  "compressionProviderWindow": "Default context window for unknown models",
+  "@compressionProviderWindow": {
+    "description": "Provider setting and model specification source for the window used when model metadata is unavailable."
+  },
+  "compressionProviderWindowHint": "Tokens, optional",
+  "@compressionProviderWindowHint": {
+    "description": "Placeholder for an optional provider-wide context window for unknown models."
+  },
+  "compressionTriggerPoint": "Compression starts at about {tokens} input tokens.",
+  "@compressionTriggerPoint": {
+    "description": "Estimated token threshold in the context usage details and compression settings. Tokens is the formatted input token count.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionProgressAvailable": "{count} parts saved. Resume to continue.",
+  "@compressionProgressAvailable": {
+    "description": "Interrupted compression status. Count is the number of completed checkpointed parts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressionTruncated": "The model stopped before finishing the summary.",
+  "@compressionTruncated": {
+    "description": "Compression error after recovery for an output limit is exhausted."
+  },
+  "compressionModelRefused": "The model declined to summarize this content.",
+  "@compressionModelRefused": {
+    "description": "Compression error shown for refusals or content filtering by the provider."
+  },
+  "compressionThisChatAuto": "Auto-compress this chat",
+  "@compressionThisChatAuto": {
+    "description": "Switch in the context window and desktop chat toolbar. Toggles automatic compression for the selected conversation."
+  },
+  "compressionCustomize": "Customize",
+  "@compressionCustomize": {
+    "description": "Secondary action next to Compress now which opens the manual compression form without starting a model request."
+  },
+  "compressionSources": "Source messages and attachments",
+  "@compressionSources": {
+    "description": "Expandable row for original messages, attachments and tool results included in this manual compression."
+  },
+  "compressionContinueInNewChat": "Continue in a new chat",
+  "@compressionContinueInNewChat": {
+    "description": "Switch on the manual compression form selecting a new conversation as the destination for the summary."
+  },
+  "compressionViaServer": "OpenAI server compaction",
+  "@compressionViaServer": {
+    "description": "Compression method that asks the current chat provider to compact context using its OpenAI Responses endpoint."
+  },
+  "compressionFollowChat": "Use chat model",
+  "@compressionFollowChat": {
+    "description": "Short value for a compression model that follows the active chat model."
+  },
+  "compressionAutoRules": "Automatic compression rules",
+  "@compressionAutoRules": {
+    "description": "Section for trigger threshold, retained turns, cost confirmation and timeout in global compression settings."
+  },
+  "compressionSummaryContent": "Summary content",
+  "@compressionSummaryContent": {
+    "description": "Section in global compression settings for background references, tool results and retained user messages."
+  },
+  "compressionHttpSource": "Model service (HTTP {status})",
+  "@compressionHttpSource": {
+    "description": "Source of a compression error with the HTTP response code returned by the model service. {status} is the status code.",
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "compressionProviderSource": "Model service",
+  "@compressionProviderSource": {
+    "description": "Source label before the actual error returned by the model service during compression."
+  },
+  "compressionLocalSource": "On this device",
+  "@compressionLocalSource": {
+    "description": "Source label for a compression failure in local storage, settings, or conversation state."
+  },
+  "compressionNetworkSource": "Connection",
+  "@compressionNetworkSource": {
+    "description": "Source label for a transport failure while connecting to the compression model."
+  },
+  "compressionUnknownSource": "Cause unknown",
+  "@compressionUnknownSource": {
+    "description": "Source label before an unrecognized compression error when Kelivo cannot determine its origin."
+  },
+  "compressionHttpAuthFailed": "Authentication failed. Check the model credentials.",
+  "@compressionHttpAuthFailed": {
+    "description": "Brief fallback for an HTTP 401 model service compression response without a readable message."
+  },
+  "compressionHttpDenied": "Access denied.",
+  "@compressionHttpDenied": {
+    "description": "Brief fallback for an HTTP 403 compression response without a readable message."
+  },
+  "compressionHttpUnavailable": "Service temporarily unavailable.",
+  "@compressionHttpUnavailable": {
+    "description": "Brief fallback for a 5xx compression response without a readable message."
+  },
+  "compressionPartsDone": "{count, plural, one{1 part complete} other{{count} parts complete}}",
+  "@compressionPartsDone": {
+    "description": "Live compression history status when length is not yet known. {count} is the number of completed parts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressionMethod": "Compression method",
+  "@compressionMethod": {
+    "description": "Short selector in manual compression and global compression settings for text summaries or OpenAI server compaction."
+  },
+  "compressionTextSummary": "Text summary",
+  "@compressionTextSummary": {
+    "description": "Compression method that asks the selected summary model to generate a text summary."
+  },
+  "compressionBackgroundAndTools": "Background and tools",
+  "@compressionBackgroundAndTools": {
+    "description": "Expandable section in manual compression for optional reference sources, tool references and world book matching in this conversation."
   }
 }

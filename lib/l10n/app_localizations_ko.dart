@@ -16014,7 +16014,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get imageContextAutomaticDescription =>
-      '업로드한 첨부 파일을 더 오래 유지하고 오래된 도구 이미지는 따로 보관합니다.';
+      '개수 또는 이미지 예산을 초과하면 오래된 이미지를 제외합니다. 업로드한 이미지가 우선됩니다.';
+
+  @override
+  String get imageContextHistoryLimit => '기록 이미지 제한';
+
+  @override
+  String get imageContextBudgetOnly => '이미지 예산만 사용';
 
   @override
   String get imageContextActionsHint =>
@@ -16062,16 +16068,27 @@ class AppLocalizationsKo extends AppLocalizations {
       '압축 및 비우기 기록을 확인하고 필요하면 취소할 수 있습니다.';
 
   @override
-  String get contextOperationsEmpty => '아직 압축 또는 비우기 기록이 없습니다.';
+  String get contextOperationsEmpty => '기록 없음';
 
   @override
   String contextOperationsStored(int count) {
-    return '저장된 채팅: 메시지 $count개';
+    return '$count개 저장됨';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return '다음 전송에는 요약 $summaries개와 원문 메시지 $messages개가 포함됩니다.';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries개 요약 + ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      messages,
+      locale: localeName,
+      other: '원본 메시지 $messages개',
+    );
+    return '다음 전송 · $_temp0$_temp1';
   }
 
   @override
@@ -16176,10 +16193,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get compressionMore => '추가 설정';
 
   @override
-  String get compressionFocus => '이번에 중점적으로 남길 내용';
+  String get compressionFocus => '요약 중점 (선택 사항)';
 
   @override
-  String get compressionFocusHint => '선택 사항: 핵심 결정, 진행 상황 또는 캐릭터 세부 정보';
+  String get compressionFocusHint => '예: 주요 결정 사항 및 미완료 작업';
 
   @override
   String get compressionForConversation => '이 대화에 적용';
@@ -16201,7 +16218,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get compressionAutoOff => '끔';
 
   @override
-  String get compressionAutoNotify => '알림만';
+  String get compressionAutoNotify => '묻기';
 
   @override
   String get compressionAutoOn => '자동';
@@ -16229,40 +16246,40 @@ class AppLocalizationsKo extends AppLocalizations {
   String get compressionWindow => '자동 압축 추정 윈도우';
 
   @override
-  String get compressionReference => '배경 참조 사용';
+  String get compressionReference => '시스템 프롬프트, 월드 북 및 메모리 사용';
 
   @override
   String get compressionReferenceHint =>
       '요약은 어시스턴트의 시스템 프롬프트, 이 대화 구간과 일치하는 세계관 항목, 당시 저장된 메모리를 참고할 수 있습니다. 무슨 일이 있었고 각 캐릭터가 무엇을 아는지는 대화 기록을 기준으로 합니다.';
 
   @override
-  String get compressionInstructionInjections => '지시 주입을 참고 자료로 사용';
+  String get compressionInstructionInjections => '지시 주입 포함';
 
   @override
   String get compressionInstructionInjectionsHint =>
       '이 대화에서 활성화된 지시 카드를 배경 참조 자료로 요약 모델에 전송합니다.';
 
   @override
-  String get compressionToolReferences => '이미 읽은 도구 결과는 참조만 유지';
+  String get compressionToolReferences => '읽기 도구 결과에 참조 사용';
 
   @override
   String get compressionToolReferencesHint =>
       '도구를 사용할 수 있을 때만 적용됩니다. 최신 미확인 결과는 전체 유지되고, 이미 읽은 결과는 참조로만 남아 필요할 때 원본 기록을 다시 볼 수 있지만 수정할 수는 없습니다.';
 
   @override
-  String get compressionSummaryScan => '압축된 요약도 세계관 키워드 매칭에 사용';
+  String get compressionSummaryScan => '요약에서 월드 북 키워드 일치';
 
   @override
   String get compressionChatModel => '현재 대화 모델 따르기';
 
   @override
-  String get compressionManageTemplates => '템플릿 및 레시피 관리';
+  String get compressionManageTemplates => '템플릿 관리';
 
   @override
   String get compressionLocalPreview => '요청 미리보기 · 모델 호출 없음';
 
   @override
-  String get compressionTry => '요약 시험 생성 · 모델 토큰 사용';
+  String get compressionTry => '요약 시도 · 모델 토큰 사용';
 
   @override
   String get compressionPreviewOnly => '먼저 미리보기를 생성합니다. 확인한 후 사용할지 결정하세요.';
@@ -16273,7 +16290,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String compressionRange(int count, int turns) {
-    return '$count개 메시지 압축 · $turns개 사용자 턴 원문 유지';
+    String _temp0 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: ' · 최근 $turns턴 유지',
+      zero: '',
+    );
+    return '$count개 메시지 요약$_temp0';
   }
 
   @override
@@ -16541,7 +16564,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get compressionSaveRecipeAction => '레시피 저장';
 
   @override
-  String get compressionManualRange => '이번 압축 범위';
+  String get compressionManualRange => '기록 범위';
 
   @override
   String get compressionScopeKeepHint =>
@@ -16597,7 +16620,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get requestBudgetRetentionHelp =>
-      '한도를 높여도 자동으로 보관되는 기록 이미지가 늘어나지 않습니다. 이미지를 고정하여 보관하세요. 예산이 클수록 기기 메모리 사용량이 증가할 수 있습니다.';
+      '자동 이미지 관리는 여기의 제한과 이미지 컨텍스트에서 설정한 이미지 개수를 함께 따릅니다. 예산이 클수록 기기 메모리 사용량이 늘어날 수 있습니다.';
 
   @override
   String get requestBudgetInvalid =>
@@ -17377,7 +17400,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get storageAttachmentDetailsTitle => '파일 정보';
 
   @override
-  String get compressionCarryTitle => '이전에 보낸 메시지도 원문 그대로 함께 보내기';
+  String get compressionCarryTitle => '내 메시지를 원문 그대로 유지';
 
   @override
   String get compressionCarryHint =>
@@ -19686,4 +19709,130 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get messageFavoritesCopy => '복사';
+
+  @override
+  String get compressionSettingsTitle => '컨텍스트 압축';
+
+  @override
+  String get compressionQuickAction => '지금 압축';
+
+  @override
+  String get compressionCustomAction => '사용자 지정 압축';
+
+  @override
+  String get compressionEnableGlobal => '전역 자동 압축 켜기';
+
+  @override
+  String get compressionDisableChat => '이 대화에서 묻지 않기';
+
+  @override
+  String get compressionCompressAndSend => '압축 후 보내기';
+
+  @override
+  String get compressionConfirmMultiple => '여러 번의 요약 요청 전에 묻기';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return '이번 압축에는 약 $count회의 요청이 필요하며 약 $tokens 토큰을 읽습니다.';
+  }
+
+  @override
+  String get compressionAlwaysAllow => '앞으로 여러 번의 요청 허용';
+
+  @override
+  String get compressionOverflowNotice => '이번 요청이 모델의 컨텍스트 한도를 초과했습니다.';
+
+  @override
+  String get compressionLearnedWindow => '서비스에서 보고됨';
+
+  @override
+  String get compressionProviderWindow => '알 수 없는 모델의 기본 컨텍스트 창';
+
+  @override
+  String get compressionProviderWindowHint => '토큰 수, 선택 사항';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return '입력이 약 $tokens 토큰에 도달하면 압축이 시작됩니다.';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return '$count개 부분이 저장되었습니다. 계속하려면 재개하세요.';
+  }
+
+  @override
+  String get compressionTruncated => '모델이 요약을 완료하기 전에 중단되었습니다.';
+
+  @override
+  String get compressionModelRefused => '모델이 이 콘텐츠 요약을 거부했습니다.';
+
+  @override
+  String get compressionThisChatAuto => '이 대화 자동 압축';
+
+  @override
+  String get compressionCustomize => '사용자 지정';
+
+  @override
+  String get compressionSources => '원문 메시지 및 첨부 파일';
+
+  @override
+  String get compressionContinueInNewChat => '새 대화에서 계속';
+
+  @override
+  String get compressionViaServer => 'OpenAI 서버 압축';
+
+  @override
+  String get compressionFollowChat => '대화 모델 사용';
+
+  @override
+  String get compressionAutoRules => '자동 압축 규칙';
+
+  @override
+  String get compressionSummaryContent => '요약 내용';
+
+  @override
+  String compressionHttpSource(int status) {
+    return '모델 서비스 (HTTP $status)';
+  }
+
+  @override
+  String get compressionProviderSource => '모델 서비스';
+
+  @override
+  String get compressionLocalSource => '이 기기에서';
+
+  @override
+  String get compressionNetworkSource => '연결';
+
+  @override
+  String get compressionUnknownSource => '원인 미상';
+
+  @override
+  String get compressionHttpAuthFailed => '인증에 실패했습니다. 모델 자격 증명을 확인하세요.';
+
+  @override
+  String get compressionHttpDenied => '액세스가 거부되었습니다.';
+
+  @override
+  String get compressionHttpUnavailable => '서비스를 일시적으로 사용할 수 없습니다.';
+
+  @override
+  String compressionPartsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 부분 완료',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressionMethod => '압축 방식';
+
+  @override
+  String get compressionTextSummary => '텍스트 요약';
+
+  @override
+  String get compressionBackgroundAndTools => '배경 및 도구';
 }

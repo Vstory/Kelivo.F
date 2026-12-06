@@ -16518,7 +16518,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageContextAutomaticDescription =>
-      'Keep your attachments longer and set aside older tool images.';
+      'Set aside older images when the count or image budget is exceeded. Your uploads have priority.';
+
+  @override
+  String get imageContextHistoryLimit => 'History image limit';
+
+  @override
+  String get imageContextBudgetOnly => 'Use image budget only';
 
   @override
   String get imageContextActionsHint =>
@@ -16568,16 +16574,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Review compressions and clears, and undo them if needed.';
 
   @override
-  String get contextOperationsEmpty => 'No compressions or clears yet.';
+  String get contextOperationsEmpty => 'No records yet';
 
   @override
   String contextOperationsStored(int count) {
-    return 'Saved chat: $count messages';
+    return '$count saved';
   }
 
   @override
   String contextOperationsEffective(int summaries, int messages) {
-    return 'The next send will include $summaries summaries and $messages original messages.';
+    String _temp0 = intl.Intl.pluralLogic(
+      summaries,
+      locale: localeName,
+      other: '$summaries summaries + ',
+      one: '1 summary + ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      messages,
+      locale: localeName,
+      other: '$messages original messages',
+      one: '1 original message',
+    );
+    return 'Next send · $_temp0$_temp1';
   }
 
   @override
@@ -16687,11 +16706,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressionMore => 'More settings';
 
   @override
-  String get compressionFocus => 'What to keep in focus this time';
+  String get compressionFocus => 'Summary focus (optional)';
 
   @override
-  String get compressionFocusHint =>
-      'Optional: key decisions, progress or character details';
+  String get compressionFocusHint => 'For example, decisions and open tasks';
 
   @override
   String get compressionForConversation => 'For this conversation';
@@ -16713,7 +16731,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressionAutoOff => 'Off';
 
   @override
-  String get compressionAutoNotify => 'Notify only';
+  String get compressionAutoNotify => 'Ask';
 
   @override
   String get compressionAutoOn => 'Automatic';
@@ -16742,7 +16760,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressionWindow => 'Auto compression planning window';
 
   @override
-  String get compressionReference => 'Use background references';
+  String get compressionReference => 'Use system prompt, world book and memory';
 
   @override
   String get compressionReferenceHint =>
@@ -16750,7 +16768,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compressionInstructionInjections =>
-      'Use instruction injections as references';
+      'Include instruction injections';
 
   @override
   String get compressionInstructionInjectionsHint =>
@@ -16758,21 +16776,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compressionToolReferences =>
-      'Keep only references to tool results already read';
+      'Use references for read tool results';
 
   @override
   String get compressionToolReferencesHint =>
       'Only applies when tools are available. The latest unread results are kept in full. Results already read are kept as references — you can look them up, but not edit them.';
 
   @override
-  String get compressionSummaryScan =>
-      'Also match world-book keywords against the summary';
+  String get compressionSummaryScan => 'Match world book keywords in summaries';
 
   @override
   String get compressionChatModel => 'Follow the current chat model';
 
   @override
-  String get compressionManageTemplates => 'Manage templates & recipes';
+  String get compressionManageTemplates => 'Manage templates';
 
   @override
   String get compressionLocalPreview => 'Preview request · no model call';
@@ -16790,7 +16807,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String compressionRange(int count, int turns) {
-    return 'Summarize $count messages · keep $turns user turns verbatim';
+    String _temp0 = intl.Intl.pluralLogic(
+      turns,
+      locale: localeName,
+      other: ' · keep the last $turns turns',
+      one: ' · keep the last turn',
+      zero: '',
+    );
+    return 'Summarize $count messages$_temp0';
   }
 
   @override
@@ -17069,7 +17093,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressionSaveRecipeAction => 'Save recipe';
 
   @override
-  String get compressionManualRange => 'Scope for this compression';
+  String get compressionManualRange => 'History range';
 
   @override
   String get compressionScopeKeepHint =>
@@ -17125,7 +17149,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestBudgetRetentionHelp =>
-      'Raising these limits does not increase automatic history image retention. Pin images to keep them. Larger budgets can increase device memory use.';
+      'Automatic image management uses these limits and any image count you set in Image context. Larger budgets can increase device memory use.';
 
   @override
   String get requestBudgetInvalid =>
@@ -17923,8 +17947,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storageAttachmentDetailsTitle => 'File info';
 
   @override
-  String get compressionCarryTitle =>
-      'Also send your earlier messages as written';
+  String get compressionCarryTitle => 'Keep my messages verbatim';
 
   @override
   String get compressionCarryHint =>
@@ -20308,4 +20331,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messageFavoritesCopy => 'Copy';
+
+  @override
+  String get compressionSettingsTitle => 'Context compression';
+
+  @override
+  String get compressionQuickAction => 'Compress now';
+
+  @override
+  String get compressionCustomAction => 'Custom compression';
+
+  @override
+  String get compressionEnableGlobal => 'Enable auto-compression globally';
+
+  @override
+  String get compressionDisableChat => 'Stop asking in this chat';
+
+  @override
+  String get compressionCompressAndSend => 'Compress and send';
+
+  @override
+  String get compressionConfirmMultiple =>
+      'Ask before using multiple summary requests';
+
+  @override
+  String compressionMultipleNotice(int count, String tokens) {
+    return 'Compression may take about $count requests and read $tokens tokens.';
+  }
+
+  @override
+  String get compressionAlwaysAllow => 'Always allow multiple requests';
+
+  @override
+  String get compressionOverflowNotice =>
+      'This request exceeded the model’s context limit.';
+
+  @override
+  String get compressionLearnedWindow => 'Reported by the service';
+
+  @override
+  String get compressionProviderWindow =>
+      'Default context window for unknown models';
+
+  @override
+  String get compressionProviderWindowHint => 'Tokens, optional';
+
+  @override
+  String compressionTriggerPoint(String tokens) {
+    return 'Compression starts at about $tokens input tokens.';
+  }
+
+  @override
+  String compressionProgressAvailable(int count) {
+    return '$count parts saved. Resume to continue.';
+  }
+
+  @override
+  String get compressionTruncated =>
+      'The model stopped before finishing the summary.';
+
+  @override
+  String get compressionModelRefused =>
+      'The model declined to summarize this content.';
+
+  @override
+  String get compressionThisChatAuto => 'Auto-compress this chat';
+
+  @override
+  String get compressionCustomize => 'Customize';
+
+  @override
+  String get compressionSources => 'Source messages and attachments';
+
+  @override
+  String get compressionContinueInNewChat => 'Continue in a new chat';
+
+  @override
+  String get compressionViaServer => 'OpenAI server compaction';
+
+  @override
+  String get compressionFollowChat => 'Use chat model';
+
+  @override
+  String get compressionAutoRules => 'Automatic compression rules';
+
+  @override
+  String get compressionSummaryContent => 'Summary content';
+
+  @override
+  String compressionHttpSource(int status) {
+    return 'Model service (HTTP $status)';
+  }
+
+  @override
+  String get compressionProviderSource => 'Model service';
+
+  @override
+  String get compressionLocalSource => 'On this device';
+
+  @override
+  String get compressionNetworkSource => 'Connection';
+
+  @override
+  String get compressionUnknownSource => 'Cause unknown';
+
+  @override
+  String get compressionHttpAuthFailed =>
+      'Authentication failed. Check the model credentials.';
+
+  @override
+  String get compressionHttpDenied => 'Access denied.';
+
+  @override
+  String get compressionHttpUnavailable => 'Service temporarily unavailable.';
+
+  @override
+  String compressionPartsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts complete',
+      one: '1 part complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressionMethod => 'Compression method';
+
+  @override
+  String get compressionTextSummary => 'Text summary';
+
+  @override
+  String get compressionBackgroundAndTools => 'Background and tools';
 }
