@@ -1611,6 +1611,14 @@
   "sideDrawerMenuUnpin": "Unpin",
   "sideDrawerMenuRegenerateTitle": "Regenerate Title",
   "sideDrawerMenuCopy": "Copy",
+  "sideDrawerCopySucceeded": "Conversation copy created",
+  "@sideDrawerCopySucceeded": {
+    "description": "Success notification after Copy in the sidebar conversation menu finishes creating a separate conversation with the same messages."
+  },
+  "sideDrawerCopyFailed": "Couldn’t create a copy of this conversation",
+  "@sideDrawerCopyFailed": {
+    "description": "Error notification when Copy in the sidebar conversation menu fails to create a separate conversation."
+  },
   "sideDrawerMenuMoveTo": "Move to",
   "sideDrawerMenuDelete": "Delete",
   "sideDrawerMenuSelect": "Select",
@@ -2277,6 +2285,7 @@
   "providerDetailPageNameLabel": "Name",
   "providerDetailPageApiKeyHint": "Leave empty to use default",
   "providerSponsorSeanAiDescription": "Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.",
+  "providerSponsorX6AiDescription": "One API key for Claude, GPT, Gemini, DeepSeek, Grok and more, fully OpenAI-compatible. Plans start at just $5 a month, about 1 RMB a day. Clients for Windows, Mac, Android, iPhone, and HarmonyOS — zero setup, works out of the box, beginner-friendly. Sign up and get 20% off your first top-up.",
   "providerSponsorMumuApiDescription": "Mumu API offers direct, stable access to genuine GPT, Claude, Gemini, and other leading models, with transparent 1:1 credit conversion and no conversation storage.\nEnter kelivo to claim exclusive limited-time credits!",
   "providerSponsorXinyunDescription": "芯云 self-hosts models for AI emotional companionship. Its most empathetic model, deepseek v3.2-wj, outperforms Gemini at emotional companionship.",
   "providerDetailPageHideTooltip": "Hide",
@@ -8859,6 +8868,10 @@
   "requestBudgetReset": "Reset",
   "requestBudgetSingleImage": "Single image (MiB)",
   "requestBudgetTotalImages": "All images (MiB)",
+  "requestBudgetUnlimited": "No limit",
+  "@requestBudgetUnlimited": {
+    "description": "Placeholder in the provider or model request budget editor when the inherited combined image size has no local limit. Entering a positive size sets a custom limit."
+  },
   "requestBudgetImageCount": "Image count",
   "requestBudgetBody": "Request body (MiB)",
   "requestBudgetProviderHelp": "Local checks before sending, not provider limits. Leave a field empty to use the default shown. Image sizes include Base64 encoding; request size includes the complete JSON body.",
@@ -13270,6 +13283,9 @@
   },
   "@providerSponsorSeanAiDescription": {
     "description": "Sean AI's sponsor description at the top of its provider details in Kelivo. The 20 free trials are chat requests. Keep the model brand 入梦 recognizable."
+  },
+  "@providerSponsorX6AiDescription": {
+    "description": "Sponsor copy on the x6.ai provider detail card. Describes its OpenAI-compatible API, supported clients, monthly price in US dollars, approximate daily cost in Chinese yuan, and 20% discount on the first top-up after registration."
   },
   "@providerSponsorMumuApiDescription": {
     "description": "Mumu API's sponsor description at the top of its provider details in Kelivo. Keep the promo code kelivo lowercase and preserve the line break."
@@ -20030,7 +20046,7 @@
     "description": "Hint under the delay field explaining activation requires at least N messages (counting individual messages, not exchanges), and 0 disables it."
   },
   "@worldBookDragToReorder": {
-    "description": "Tooltip on the drag handle used to reorder world-book entries."
+    "description": "Tooltip on the drag handle for a World Book, an entry, or a group in World Book settings."
   },
   "@assistantConversationSystemPromptTitle": {
     "description": "Title of a toggle in the assistant prompt settings allowing each conversation to use its own system prompt."
@@ -22133,7 +22149,7 @@
     "description": "Small badge label in storage space settings marking an image as currently in use."
   },
   "@worldBookSelectionDone": {
-    "description": "Action button label to finish/cancel world book entry selection mode."
+    "description": "Label for the Done button in World Book settings. It exits selection or finishes arranging books or groups."
   },
   "@contextDividerFailed": {
     "description": "Label on the context divider when compression failed or was interrupted."
@@ -23857,6 +23873,10 @@
   "@worldBookOrder": {
     "description": "Menu action and page title in World Book settings for dragging all books into the order used to break ties between entries with the same priority."
   },
+  "worldBookGroupOrder": "Reorder groups",
+  "@worldBookGroupOrder": {
+    "description": "Menu action and page title in World Book settings for dragging user-created groups into their preferred display order."
+  },
   "worldBookGroupSelectedBooks": "{count, plural, =1{1 book selected} other{{count} books selected}}",
   "@worldBookGroupSelectedBooks": {
     "description": "Title in World Book settings while selecting books to move. count is the number selected across all folders.",
@@ -24172,9 +24192,14 @@
     "description": "Empty creation workbench text explaining that the first prompt starts a topic and later edits are grouped there."
   },
   "creationAddReference": "Add reference image",
-  "creationReferenceTooLarge": "Reference images must total 20 MB or less.",
+  "creationReferenceTooLarge": "Each reference image must be {limit} MiB or smaller.",
   "@creationReferenceTooLarge": {
-    "description": "Message displayed by the creation composer if the selected reference images exceed the combined request budget of 20 MiB."
+    "description": "Message shown in the creation composer when a reference image file is too large. {limit} is the maximum size of one file in MiB.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
   },
   "@creationAddReference": {
     "description": "Accessible label for the creation composer action that selects an image file as a reference."

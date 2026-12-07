@@ -3257,6 +3257,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sideDrawerMenuCopy => 'Копировать';
 
   @override
+  String get sideDrawerCopySucceeded => 'Копия чата создана';
+
+  @override
+  String get sideDrawerCopyFailed => 'Не удалось создать копию этого чата';
+
+  @override
   String get sideDrawerMenuMoveTo => 'Переместить в';
 
   @override
@@ -4632,6 +4638,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       'Начните общаться сразу: 20 бесплатных попыток, без регистрации и API-ключа. Месячные тарифы на официальном сайте предлагают неограниченные чаты без учёта кредитов. Зарегистрируйтесь и отмечайтесь ежедневно, чтобы получать бесплатные кредиты. Доступны популярные модели, включая Rumeng (入梦), DeepSeek, Gemini и Claude, для общения, творческого письма и повседневных бесед.';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      'Один API-ключ для Claude, GPT, Gemini, DeepSeek, Grok и других моделей, полная совместимость с OpenAI. Подписка от \$5 в месяц — примерно 1 юань в день. Клиенты для Windows, Mac, Android, iPhone и HarmonyOS: без настройки, работает сразу, подходит новичкам. Зарегистрируйтесь и получите скидку 20% на первое пополнение.';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -13329,7 +13339,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Разрешает срабатывание только после того, как в чате будет не менее N сообщений. Считаются отдельные сообщения, а не обмены. 0 отключает этот эффект.';
 
   @override
-  String get worldBookDragToReorder => 'Перетащите для изменения порядка';
+  String get worldBookDragToReorder => 'Перетащите, чтобы изменить порядок';
 
   @override
   String worldBookEnabledCount(int enabled, int total) {
@@ -17451,6 +17461,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get requestBudgetTotalImages => 'Все изображения (МиБ)';
 
   @override
+  String get requestBudgetUnlimited => 'Без ограничений';
+
+  @override
   String get requestBudgetImageCount => 'Количество изображений';
 
   @override
@@ -18732,6 +18745,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get worldBookOrder => 'Настроить порядок внедрения';
 
   @override
+  String get worldBookGroupOrder => 'Изменить порядок групп';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18986,8 +19002,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get creationAddReference => 'Добавить референсное изображение';
 
   @override
-  String get creationReferenceTooLarge =>
-      'Общий размер референсных изображений не должен превышать 20 МБ.';
+  String creationReferenceTooLarge(int limit) {
+    return 'Каждое референсное изображение должно быть не больше $limit МиБ.';
+  }
 
   @override
   String get creationImageUse => 'Использование изображений';

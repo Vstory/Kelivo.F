@@ -3067,6 +3067,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sideDrawerMenuCopy => '复制';
 
   @override
+  String get sideDrawerCopySucceeded => '已创建会话副本';
+
+  @override
+  String get sideDrawerCopyFailed => '创建会话副本失败';
+
+  @override
   String get sideDrawerMenuMoveTo => '移动到';
 
   @override
@@ -4389,6 +4395,10 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       '免注册、免填密钥，打开就能直接试聊 20 次！官网包月不限次数畅聊，不用算额度；注册、每日签到还送大量免费额度。提供入梦、DeepSeek、Gemini、Claude 等热门模型，陪伴创作、日常畅聊都拿手。';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      '一个 Key 畅用 Claude、GPT、Gemini、DeepSeek、Grok 等主流模型，完全兼容 OpenAI 接口。订阅套餐超划算，低至每月 5 美元，折合人民币每天 1 块钱。提供 Windows、Mac、安卓、iPhone、鸿蒙全平台客户端，免配置、开箱即用，新手也能轻松上手。点击注册，首充立减 20%。';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -16208,6 +16218,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get requestBudgetTotalImages => '图片合计（MiB）';
 
   @override
+  String get requestBudgetUnlimited => '不限制';
+
+  @override
   String get requestBudgetImageCount => '图片数量';
 
   @override
@@ -17349,6 +17362,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get worldBookOrder => '调整注入顺序';
 
   @override
+  String get worldBookGroupOrder => '调整分组顺序';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     return '已选 $count 本';
   }
@@ -17585,7 +17601,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creationAddReference => '添加参考图';
 
   @override
-  String get creationReferenceTooLarge => '参考图总大小不能超过 20 MB。';
+  String creationReferenceTooLarge(int limit) {
+    return '每张参考图最大为 $limit MiB。';
+  }
 
   @override
   String get creationImageUse => '图片用途';
@@ -22303,6 +22321,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get sideDrawerMenuCopy => '复制';
 
   @override
+  String get sideDrawerCopySucceeded => '已创建会话副本';
+
+  @override
+  String get sideDrawerCopyFailed => '创建会话副本失败';
+
+  @override
   String get sideDrawerMenuMoveTo => '移动到';
 
   @override
@@ -23625,6 +23649,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get providerSponsorSeanAiDescription =>
       '免注册、免填密钥，打开就能直接试聊 20 次！官网包月不限次数畅聊，不用算额度；注册、每日签到还送大量免费额度。提供入梦、DeepSeek、Gemini、Claude 等热门模型，陪伴创作、日常畅聊都拿手。';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      '一个 Key 畅用 Claude、GPT、Gemini、DeepSeek、Grok 等主流模型，完全兼容 OpenAI 接口。订阅套餐超划算，低至每月 5 美元，折合人民币每天 1 块钱。提供 Windows、Mac、安卓、iPhone、鸿蒙全平台客户端，免配置、开箱即用，新手也能轻松上手。点击注册，首充立减 20%。';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -35444,6 +35472,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get requestBudgetTotalImages => '图片合计（MiB）';
 
   @override
+  String get requestBudgetUnlimited => '不限制';
+
+  @override
   String get requestBudgetImageCount => '图片数量';
 
   @override
@@ -36585,6 +36616,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get worldBookOrder => '调整注入顺序';
 
   @override
+  String get worldBookGroupOrder => '调整分组顺序';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     return '已选 $count 本';
   }
@@ -36821,7 +36855,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get creationAddReference => '添加参考图';
 
   @override
-  String get creationReferenceTooLarge => '参考图总大小不能超过 20 MB。';
+  String creationReferenceTooLarge(int limit) {
+    return '每张参考图最大为 $limit MiB。';
+  }
 
   @override
   String get creationImageUse => '图片用途';
@@ -41549,6 +41585,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sideDrawerMenuCopy => '複製';
 
   @override
+  String get sideDrawerCopySucceeded => '已建立對話副本';
+
+  @override
+  String get sideDrawerCopyFailed => '無法建立此對話的副本';
+
+  @override
   String get sideDrawerMenuMoveTo => '移動到';
 
   @override
@@ -42871,6 +42913,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get providerSponsorSeanAiDescription =>
       '免註冊、免填金鑰，開啟即可直接試聊 20 次！官網包月不限次數暢聊，無需計算額度；註冊、每日簽到還送大量免費額度。提供入夢、DeepSeek、Gemini、Claude 等熱門模型，陪伴創作、日常暢聊都拿手。';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      '一組 API Key 即可暢用 Claude、GPT、Gemini、DeepSeek、Grok 等主流模型，完全相容 OpenAI 介面。訂閱方案超划算，低至每月 5 美元，折合人民幣每天 1 塊錢。提供 Windows、Mac、Android、iPhone、鴻蒙全平台用戶端，免設定、開箱即用，新手也能輕鬆上手。點擊註冊，首次儲值立減 20%。';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -51029,7 +51075,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get worldBookDelayHint => '對話至少有 N 則訊息時才允許觸發。按單則訊息計數，不是對話輪數。0 表示關閉。';
 
   @override
-  String get worldBookDragToReorder => '拖曳調整順序';
+  String get worldBookDragToReorder => '拖曳以調整順序';
 
   @override
   String worldBookEnabledCount(int enabled, int total) {
@@ -54712,6 +54758,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get requestBudgetTotalImages => '圖片合計（MiB）';
 
   @override
+  String get requestBudgetUnlimited => '不限制';
+
+  @override
   String get requestBudgetImageCount => '圖片數量';
 
   @override
@@ -55894,6 +55943,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get worldBookOrder => '調整注入順序';
 
   @override
+  String get worldBookGroupOrder => '調整分組順序';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -56136,7 +56188,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get creationAddReference => '新增參考圖';
 
   @override
-  String get creationReferenceTooLarge => '參考圖片總大小必須為 20 MB 或以下。';
+  String creationReferenceTooLarge(int limit) {
+    return '每張參考圖片必須為 $limit MiB 或更小。';
+  }
 
   @override
   String get creationImageUse => '圖片用途';

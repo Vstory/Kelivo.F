@@ -3237,6 +3237,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sideDrawerMenuCopy => 'Kopyala';
 
   @override
+  String get sideDrawerCopySucceeded => 'Sohbet kopyası oluşturuldu';
+
+  @override
+  String get sideDrawerCopyFailed => 'Bu sohbetin kopyası oluşturulamadı';
+
+  @override
   String get sideDrawerMenuMoveTo => 'Taşı';
 
   @override
@@ -4607,6 +4613,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       '20 ücretsiz denemeyle hemen sohbet etmeye başlayın; kayıt veya API anahtarı gerekmez. Resmi web sitesindeki aylık planlar, kredi takibi olmadan sınırsız sohbet sunar. Kaydolun ve her gün giriş yaparak ücretsiz kredi kazanın. Rumeng (入梦), DeepSeek, Gemini ve Claude dahil popüler modeller; arkadaşlık, yaratıcı yazarlık ve günlük sohbet için kullanılabilir.';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      'Claude, GPT, Gemini, DeepSeek, Grok ve daha fazlası için tek API anahtarı, tamamen OpenAI uyumlu. Planlar ayda sadece \$5\'ten başlıyor, günde yaklaşık 1 yuan. Windows, Mac, Android, iPhone ve HarmonyOS istemcileri — sıfır kurulum, kutudan çıktığı gibi çalışır, yeni başlayanlar için kolay. Kaydolun ve ilk bakiye yüklemenizde %20 indirim kazanın.';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -17242,6 +17252,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get requestBudgetTotalImages => 'Tüm görseller (MiB)';
 
   @override
+  String get requestBudgetUnlimited => 'Sınır yok';
+
+  @override
   String get requestBudgetImageCount => 'Görsel sayısı';
 
   @override
@@ -18493,6 +18506,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldBookOrder => 'Enjeksiyon sırasını düzenle';
 
   @override
+  String get worldBookGroupOrder => 'Grupları yeniden sırala';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18746,8 +18762,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get creationAddReference => 'Referans görsel ekle';
 
   @override
-  String get creationReferenceTooLarge =>
-      'Referans görsellerin toplam boyutu 20 MB veya daha az olmalıdır.';
+  String creationReferenceTooLarge(int limit) {
+    return 'Her referans görseli en fazla $limit MiB olmalıdır.';
+  }
 
   @override
   String get creationImageUse => 'Görsel kullanımı';

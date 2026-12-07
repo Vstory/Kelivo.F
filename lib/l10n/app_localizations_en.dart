@@ -3210,6 +3210,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sideDrawerMenuCopy => 'Copy';
 
   @override
+  String get sideDrawerCopySucceeded => 'Conversation copy created';
+
+  @override
+  String get sideDrawerCopyFailed =>
+      'Couldn’t create a copy of this conversation';
+
+  @override
   String get sideDrawerMenuMoveTo => 'Move to';
 
   @override
@@ -4573,6 +4580,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       'Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      'One API key for Claude, GPT, Gemini, DeepSeek, Grok and more, fully OpenAI-compatible. Plans start at just \$5 a month, about 1 RMB a day. Clients for Windows, Mac, Android, iPhone, and HarmonyOS — zero setup, works out of the box, beginner-friendly. Sign up and get 20% off your first top-up.';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -17134,6 +17145,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestBudgetTotalImages => 'All images (MiB)';
 
   @override
+  String get requestBudgetUnlimited => 'No limit';
+
+  @override
   String get requestBudgetImageCount => 'Image count';
 
   @override
@@ -18387,6 +18401,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldBookOrder => 'Arrange injection order';
 
   @override
+  String get worldBookGroupOrder => 'Reorder groups';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18637,8 +18654,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationAddReference => 'Add reference image';
 
   @override
-  String get creationReferenceTooLarge =>
-      'Reference images must total 20 MB or less.';
+  String creationReferenceTooLarge(int limit) {
+    return 'Each reference image must be $limit MiB or smaller.';
+  }
 
   @override
   String get creationImageUse => 'Image use';

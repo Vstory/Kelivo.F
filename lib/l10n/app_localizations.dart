@@ -5836,6 +5836,18 @@ abstract class AppLocalizations {
   /// **'Copy'**
   String get sideDrawerMenuCopy;
 
+  /// Success notification after Copy in the sidebar conversation menu finishes creating a separate conversation with the same messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation copy created'**
+  String get sideDrawerCopySucceeded;
+
+  /// Error notification when Copy in the sidebar conversation menu fails to create a separate conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create a copy of this conversation'**
+  String get sideDrawerCopyFailed;
+
   /// Context menu item to move a conversation to another assistant/folder.
   ///
   /// In en, this message translates to:
@@ -8310,6 +8322,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.'**
   String get providerSponsorSeanAiDescription;
+
+  /// Sponsor copy on the x6.ai provider detail card. Describes its OpenAI-compatible API, supported clients, monthly price in US dollars, approximate daily cost in Chinese yuan, and 20% discount on the first top-up after registration.
+  ///
+  /// In en, this message translates to:
+  /// **'One API key for Claude, GPT, Gemini, DeepSeek, Grok and more, fully OpenAI-compatible. Plans start at just \$5 a month, about 1 RMB a day. Clients for Windows, Mac, Android, iPhone, and HarmonyOS — zero setup, works out of the box, beginner-friendly. Sign up and get 20% off your first top-up.'**
+  String get providerSponsorX6AiDescription;
 
   /// Mumu API's sponsor description at the top of its provider details in Kelivo. Keep the promo code kelivo lowercase and preserve the line break.
   ///
@@ -23349,7 +23367,7 @@ abstract class AppLocalizations {
   /// **'Allow activation only after the conversation has at least N messages. Count individual messages, not exchanges. 0 disables this effect.'**
   String get worldBookDelayHint;
 
-  /// Tooltip on the drag handle used to reorder world-book entries.
+  /// Tooltip on the drag handle for a World Book, an entry, or a group in World Book settings.
   ///
   /// In en, this message translates to:
   /// **'Drag to reorder'**
@@ -28128,7 +28146,7 @@ abstract class AppLocalizations {
   /// **'In use'**
   String get storageSpaceImageInUse;
 
-  /// Action button label to finish/cancel world book entry selection mode.
+  /// Label for the Done button in World Book settings. It exits selection or finishes arranging books or groups.
   ///
   /// In en, this message translates to:
   /// **'Done'**
@@ -29999,6 +30017,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All images (MiB)'**
   String get requestBudgetTotalImages;
+
+  /// Placeholder in the provider or model request budget editor when the inherited combined image size has no local limit. Entering a positive size sets a custom limit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get requestBudgetUnlimited;
 
   /// Field label for the maximum number of images allowed per request.
   ///
@@ -32033,6 +32057,12 @@ abstract class AppLocalizations {
   /// **'Arrange injection order'**
   String get worldBookOrder;
 
+  /// Menu action and page title in World Book settings for dragging user-created groups into their preferred display order.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder groups'**
+  String get worldBookGroupOrder;
+
   /// Title in World Book settings while selecting books to move. count is the number selected across all folders.
   ///
   /// In en, this message translates to:
@@ -32495,11 +32525,11 @@ abstract class AppLocalizations {
   /// **'Add reference image'**
   String get creationAddReference;
 
-  /// Message displayed by the creation composer if the selected reference images exceed the combined request budget of 20 MiB.
+  /// Message shown in the creation composer when a reference image file is too large. {limit} is the maximum size of one file in MiB.
   ///
   /// In en, this message translates to:
-  /// **'Reference images must total 20 MB or less.'**
-  String get creationReferenceTooLarge;
+  /// **'Each reference image must be {limit} MiB or smaller.'**
+  String creationReferenceTooLarge(int limit);
 
   /// Label above the reference images and video frames selector in the Create video composer.
   ///

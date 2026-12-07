@@ -3131,6 +3131,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sideDrawerMenuCopy => '복사';
 
   @override
+  String get sideDrawerCopySucceeded => '대화 사본이 생성되었습니다';
+
+  @override
+  String get sideDrawerCopyFailed => '이 대화의 사본을 만들지 못했습니다';
+
+  @override
   String get sideDrawerMenuMoveTo => '이동';
 
   @override
@@ -4464,6 +4470,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       '가입이나 API 키 없이 20회 무료 체험으로 바로 채팅을 시작하세요. 공식 웹사이트의 월간 요금제는 크레딧을 따지지 않고 무제한 채팅을 제공합니다. 가입하고 매일 출석하면 무료 크레딧을 받을 수 있습니다. 입몽(入梦), DeepSeek, Gemini, Claude 등 인기 모델을 통해 대화 동반, 창작 글쓰기, 일상 채팅을 즐길 수 있습니다.';
+
+  @override
+  String get providerSponsorX6AiDescription =>
+      'Claude, GPT, Gemini, DeepSeek, Grok 등 주요 모델을 하나의 API 키로 사용할 수 있으며 OpenAI 인터페이스와 완전히 호환됩니다. 구독 요금제는 매우 경제적이어서 월 5달러부터 시작하며, 인민폐로 환산하면 하루 약 1위안입니다. Windows, Mac, Android, iPhone, HarmonyOS 전 플랫폼 클라이언트를 제공하며, 별도 설정 없이 바로 사용할 수 있어 초보자도 쉽게 시작할 수 있습니다. 지금 가입하면 첫 충전 시 20% 할인됩니다.';
 
   @override
   String get providerSponsorMumuApiDescription =>
@@ -16605,6 +16615,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get requestBudgetTotalImages => '전체 이미지 (MiB)';
 
   @override
+  String get requestBudgetUnlimited => '제한 없음';
+
+  @override
   String get requestBudgetImageCount => '이미지 수';
 
   @override
@@ -17825,6 +17838,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get worldBookOrder => '주입 순서 정렬';
 
   @override
+  String get worldBookGroupOrder => '그룹 순서 변경';
+
+  @override
   String worldBookGroupSelectedBooks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18069,7 +18085,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creationAddReference => '참조 이미지 추가';
 
   @override
-  String get creationReferenceTooLarge => '참조 이미지의 총 크기는 20 MB 이하여야 합니다.';
+  String creationReferenceTooLarge(int limit) {
+    return '각 참조 이미지는 $limit MiB 이하여야 합니다.';
+  }
 
   @override
   String get creationImageUse => '이미지 용도';
