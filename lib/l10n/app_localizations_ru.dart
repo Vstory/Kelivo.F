@@ -3821,6 +3821,15 @@ class AppLocalizationsRu extends AppLocalizations {
       'По умолчанию суммирует названия чатов с помощью текущей модели чата или выбранной модели. Также используется для автоматического названия тем при создании.';
 
   @override
+  String get titleModelAutoTiming => 'Когда создавать заголовки';
+
+  @override
+  String get titleModelAfterFirstMessage => 'После первого сообщения';
+
+  @override
+  String get titleModelAfterFirstReply => 'После первого ответа';
+
+  @override
   String get titleModelThinkingTitle => 'Включить рассуждение';
 
   @override
@@ -14609,6 +14618,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get browserCopyLink => 'Копировать ссылку';
 
   @override
+  String get browserCopyImageAddress => 'Копировать адрес изображения';
+
+  @override
   String get browserLinkCopied => 'Ссылка скопирована';
 
   @override
@@ -20567,6 +20579,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get tokenUsageConversationCost => 'Итого по чату';
+
+  @override
+  String get tokenUsagePricedConversationCost =>
+      'Итого по чату (только с ценой)';
+
+  @override
+  String get tokenUsageShowConversationCost =>
+      'Показывать стоимость чата в деталях использования';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return 'Экономия на кэше $amount';
   }
@@ -20901,7 +20924,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      'Перенесите нижнюю панель провайдеров на правый край. Удерживайте и проведите вертикально, чтобы просмотреть и перейти к провайдерам.';
+      'Смахивайте вверх или вниз, чтобы перейти к группе. Удерживайте значок провайдера, чтобы открыть список его моделей.';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle =>

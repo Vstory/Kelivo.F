@@ -3799,6 +3799,15 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sohbet başlıklarını varsayılan olarak geçerli sohbet modeliyle veya seçilen bir modelle özetler. Oluşturma, konuları otomatik adlandırmak için de bunu kullanır.';
 
   @override
+  String get titleModelAutoTiming => 'Başlıkların ne zaman oluşturulacağı';
+
+  @override
+  String get titleModelAfterFirstMessage => 'İlk mesajdan sonra';
+
+  @override
+  String get titleModelAfterFirstReply => 'İlk yanıttan sonra';
+
+  @override
   String get titleModelThinkingTitle => 'Akıl Yürütmeyi Etkinleştir';
 
   @override
@@ -14489,6 +14498,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get browserCopyLink => 'Bağlantıyı kopyala';
 
   @override
+  String get browserCopyImageAddress => 'Resim adresini kopyala';
+
+  @override
   String get browserLinkCopied => 'Bağlantı kopyalandı';
 
   @override
@@ -20290,6 +20302,17 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get tokenUsageConversationCost => 'Sohbet toplamı';
+
+  @override
+  String get tokenUsagePricedConversationCost =>
+      'Sohbet toplamı (yalnızca fiyatlandırılmış)';
+
+  @override
+  String get tokenUsageShowConversationCost =>
+      'Kullanım ayrıntılarında sohbet maliyetini göster';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return 'Önbellek tasarrufu $amount';
   }
@@ -20612,7 +20635,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      'Alt sağlayıcı çubuğunu sağ kenar rayına taşıyın. Sağlayıcıları önizlemek ve hızlıca atlamak için basılı tutup dikey olarak kaydırın.';
+      'Bir gruba atlamak için yukarı veya aşağı kaydırın. Bir sağlayıcının model listesini açmak için sağlayıcı simgesini basılı tutun.';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle =>

@@ -3617,6 +3617,15 @@ class AppLocalizationsZh extends AppLocalizations {
       '用于总结对话标题，默认跟随当前对话模型，也可指定其他模型。创作话题的自动命名也用它。';
 
   @override
+  String get titleModelAutoTiming => '自动生成时机';
+
+  @override
+  String get titleModelAfterFirstMessage => '首条消息发出后';
+
+  @override
+  String get titleModelAfterFirstReply => '首轮回复完成后';
+
+  @override
   String get titleModelThinkingTitle => '是否开启思考';
 
   @override
@@ -13704,6 +13713,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get browserCopyLink => '复制链接';
 
   @override
+  String get browserCopyImageAddress => '复制图片地址';
+
+  @override
   String get browserLinkCopied => '已复制链接';
 
   @override
@@ -18997,6 +19009,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get tokenUsageConversationCost => '当前话题累计费用';
+
+  @override
+  String get tokenUsagePricedConversationCost => '话题累计费用（仅已计价）';
+
+  @override
+  String get tokenUsageShowConversationCost => '在用量详情中显示话题累计费用';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return '缓存节省 $amount';
   }
@@ -19272,7 +19293,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      '将底部供应商栏移至右侧轻轨，按住上下拖滑即可预览并快速定位。';
+      '上下滑动可定位分组，按住供应商图标不动可打开该供应商的模型列表。';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle => '点按索引时展开分组';
@@ -22906,6 +22927,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '用于总结对话标题，默认跟随当前对话模型，也可指定其他模型。创作话题的自动命名也用它。';
 
   @override
+  String get titleModelAutoTiming => '自动生成时机';
+
+  @override
+  String get titleModelAfterFirstMessage => '首条消息发出后';
+
+  @override
+  String get titleModelAfterFirstReply => '首轮回复完成后';
+
+  @override
   String get titleModelThinkingTitle => '是否开启思考';
 
   @override
@@ -32993,6 +33023,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get browserCopyLink => '复制链接';
 
   @override
+  String get browserCopyImageAddress => '复制图片地址';
+
+  @override
   String get browserLinkCopied => '已复制链接';
 
   @override
@@ -38286,6 +38319,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
+  String get tokenUsageConversationCost => '当前话题累计费用';
+
+  @override
+  String get tokenUsagePricedConversationCost => '话题累计费用（仅已计价）';
+
+  @override
+  String get tokenUsageShowConversationCost => '在用量详情中显示话题累计费用';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return '缓存节省 $amount';
   }
@@ -38561,7 +38603,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      '将底部供应商栏移至右侧轻轨，按住上下拖滑即可预览并快速定位。';
+      '上下滑动可定位分组，按住供应商图标不动可打开该供应商的模型列表。';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle => '点按索引时展开分组';
@@ -42203,6 +42245,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get defaultModelPageTitleModelSubtitle =>
       '用於總結對話標題，預設跟隨目前對話模型，也可指定其他模型。創作話題的自動命名也用它。';
+
+  @override
+  String get titleModelAutoTiming => '自動產生時機';
+
+  @override
+  String get titleModelAfterFirstMessage => '首則訊息送出後';
+
+  @override
+  String get titleModelAfterFirstReply => '首輪回覆完成後';
 
   @override
   String get titleModelThinkingTitle => '是否開啟思考';
@@ -52307,6 +52358,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get browserCopyLink => '複製連結';
 
   @override
+  String get browserCopyImageAddress => '複製圖片網址';
+
+  @override
   String get browserLinkCopied => '已複製連結';
 
   @override
@@ -57670,6 +57724,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get tokenUsageConversationCost => '對話累計費用';
+
+  @override
+  String get tokenUsagePricedConversationCost => '對話累計費用（僅已計價）';
+
+  @override
+  String get tokenUsageShowConversationCost => '在使用量詳情中顯示對話累計費用';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return '快取節省 $amount';
   }
@@ -57960,7 +58023,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      '將底部供應商列移至右側索引列。按住並上下滑動即可預覽並跳至供應商。';
+      '上下滑動可跳至分組，按住供應商圖示不放可開啟該供應商的模型清單。';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle => '點按索引時展開分組';

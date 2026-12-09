@@ -1891,6 +1891,9 @@
   "defaultModelPageChatModelSubtitle": "Global default chat model",
   "defaultModelPageTitleModelTitle": "Title Summary Model",
   "defaultModelPageTitleModelSubtitle": "Summarizes conversation titles using the current chat model by default, or a selected model. Creation also uses it to name topics automatically.",
+  "titleModelAutoTiming": "When to generate titles",
+  "titleModelAfterFirstMessage": "After first message",
+  "titleModelAfterFirstReply": "After first reply",
   "titleModelThinkingTitle": "Enable Thinking",
   "defaultModelPageSummaryModelTitle": "Summary Model",
   "defaultModelPageSummaryModelSubtitle": "Used for generating conversation summaries; prefer fast and cheap models",
@@ -7202,6 +7205,10 @@
   "browserAgentDescription": "Send a task in chat to let AI use the browser. Allowing it to continue only removes the pause; it does not send a message or start a task.",
   "browserOpenExternal": "Open in default browser",
   "browserCopyLink": "Copy link",
+  "browserCopyImageAddress": "Copy image address",
+  "@browserCopyImageAddress": {
+    "description": "Android browser image long-press menu action that copies the image source URL to the clipboard."
+  },
   "browserLinkCopied": "Link copied",
   "browserUnsupported": "The embedded browser is not available on this platform.",
   "browserStorageUnsupported": "This workspace app requires Android System WebView or Microsoft Edge WebView2 Runtime version 152 or later. Update the browser engine and try again.",
@@ -12627,6 +12634,15 @@
   },
   "@defaultModelPageTitleModelSubtitle": {
     "description": "Subtitle of the title-summary model card explaining the current chat model fallback and its use when automatically naming creation topics."
+  },
+  "@titleModelAutoTiming": {
+    "description": "Label for the timing selector in the title model settings dialog. It controls when chat titles are generated automatically."
+  },
+  "@titleModelAfterFirstMessage": {
+    "description": "Timing option in the title model settings. Start naming the chat as soon as the first user message with text is sent."
+  },
+  "@titleModelAfterFirstReply": {
+    "description": "Timing option in the title model settings. Wait until the assistant finishes the first reply before naming the chat."
   },
   "@titleModelThinkingTitle": {
     "description": "Label for a toggle controlling whether thinking/reasoning is enabled for the title-summary model."
@@ -26200,6 +26216,18 @@
       }
     }
   },
+  "tokenUsageConversationCost": "Conversation total",
+  "@tokenUsageConversationCost": {
+    "description": "Row in the token usage details popup for a chat reply. Shows the cumulative estimated cost of all recorded requests for this conversation, including requests after this reply."
+  },
+  "tokenUsagePricedConversationCost": "Conversation total (priced only)",
+  "@tokenUsagePricedConversationCost": {
+    "description": "Alternative row label in token usage details when the conversation cost is a subtotal. Some requests have no price or cannot be converted to the selected display currency."
+  },
+  "tokenUsageShowConversationCost": "Show conversation cost in usage details",
+  "@tokenUsageShowConversationCost": {
+    "description": "Opt-in switch on the Token usage display settings page on mobile and desktop. Shows the conversation cost when opening the token details popup for a reply."
+  },
   "tokenUsageCacheSavings": "Cache savings {amount}",
   "@tokenUsageCacheSavings": {
     "description": "Note below the reply cost. The amount is the formatted net saving compared to uncached input at the same price.",
@@ -26598,9 +26626,9 @@
   "@displaySettingsPageModelSelectorRightRailTitle": {
     "description": "Switch label in mobile Model Selector settings that replaces the bottom provider dock with a scrubbable right-edge index rail."
   },
-  "displaySettingsPageModelSelectorRightRailSubtitle": "Move the bottom provider bar to a right-edge rail. Hold and slide vertically to preview and jump to providers.",
+  "displaySettingsPageModelSelectorRightRailSubtitle": "Slide up or down to jump to a group. Hold a provider icon still to open its model list.",
   "@displaySettingsPageModelSelectorRightRailSubtitle": {
-    "description": "Explanation under the Right-Side Provider Index switch in mobile Model Selector settings."
+    "description": "Gesture instructions below the Right-Side Provider Index switch in mobile Model Selector settings. Sliding navigates between groups; a stationary long press on a provider opens the Models tab of its details page."
   },
   "displaySettingsPageModelSelectorAutoExpandTitle": "Expand Groups on Tap",
   "@displaySettingsPageModelSelectorAutoExpandTitle": {

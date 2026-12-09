@@ -3683,6 +3683,15 @@ class AppLocalizationsKo extends AppLocalizations {
       '기본적으로 현재 채팅 모델을 사용하거나 선택한 모델로 대화 제목을 요약합니다. 창작 주제 자동 이름 지정에도 사용됩니다.';
 
   @override
+  String get titleModelAutoTiming => '제목 생성 시점';
+
+  @override
+  String get titleModelAfterFirstMessage => '첫 메시지 전송 후';
+
+  @override
+  String get titleModelAfterFirstReply => '첫 답변 완료 후';
+
+  @override
   String get titleModelThinkingTitle => '사고 활성화';
 
   @override
@@ -13962,6 +13971,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get browserCopyLink => '링크 복사';
 
   @override
+  String get browserCopyImageAddress => '이미지 주소 복사';
+
+  @override
   String get browserLinkCopied => '링크를 복사했습니다';
 
   @override
@@ -19566,6 +19578,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get tokenUsageConversationCost => '대화 누적 비용';
+
+  @override
+  String get tokenUsagePricedConversationCost => '대화 누적 비용(가격 산정된 항목만)';
+
+  @override
+  String get tokenUsageShowConversationCost => '사용량 세부 정보에 대화 누적 비용 표시';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return '캐시 절감 $amount';
   }
@@ -19869,7 +19890,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      '하단 공급자 바를 오른쪽 가장자리 레일로 이동합니다. 길게 누르고 세로로 밀어 공급자를 미리 보고 빠르게 이동하세요.';
+      '위아래로 밀어 그룹으로 이동합니다. 공급자 아이콘을 길게 누르고 있으면 해당 공급자의 모델 목록이 열립니다.';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle => '탭하여 그룹 펼치기';

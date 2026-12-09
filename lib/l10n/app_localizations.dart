@@ -6892,6 +6892,24 @@ abstract class AppLocalizations {
   /// **'Summarizes conversation titles using the current chat model by default, or a selected model. Creation also uses it to name topics automatically.'**
   String get defaultModelPageTitleModelSubtitle;
 
+  /// Label for the timing selector in the title model settings dialog. It controls when chat titles are generated automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'When to generate titles'**
+  String get titleModelAutoTiming;
+
+  /// Timing option in the title model settings. Start naming the chat as soon as the first user message with text is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'After first message'**
+  String get titleModelAfterFirstMessage;
+
+  /// Timing option in the title model settings. Wait until the assistant finishes the first reply before naming the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'After first reply'**
+  String get titleModelAfterFirstReply;
+
   /// Label for a toggle controlling whether thinking/reasoning is enabled for the title-summary model.
   ///
   /// In en, this message translates to:
@@ -25500,6 +25518,12 @@ abstract class AppLocalizations {
   /// **'Copy link'**
   String get browserCopyLink;
 
+  /// Android browser image long-press menu action that copies the image source URL to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy image address'**
+  String get browserCopyImageAddress;
+
   /// Toast status confirming the page link was copied to the clipboard.
   ///
   /// In en, this message translates to:
@@ -35003,6 +35027,24 @@ abstract class AppLocalizations {
   /// **'{percent} of context window · {window}'**
   String tokenUsageContext(String percent, String window);
 
+  /// Row in the token usage details popup for a chat reply. Shows the cumulative estimated cost of all recorded requests for this conversation, including requests after this reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation total'**
+  String get tokenUsageConversationCost;
+
+  /// Alternative row label in token usage details when the conversation cost is a subtotal. Some requests have no price or cannot be converted to the selected display currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation total (priced only)'**
+  String get tokenUsagePricedConversationCost;
+
+  /// Opt-in switch on the Token usage display settings page on mobile and desktop. Shows the conversation cost when opening the token details popup for a reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show conversation cost in usage details'**
+  String get tokenUsageShowConversationCost;
+
   /// Note below the reply cost. The amount is the formatted net saving compared to uncached input at the same price.
   ///
   /// In en, this message translates to:
@@ -35501,10 +35543,10 @@ abstract class AppLocalizations {
   /// **'Right-Side Provider Index'**
   String get displaySettingsPageModelSelectorRightRailTitle;
 
-  /// Explanation under the Right-Side Provider Index switch in mobile Model Selector settings.
+  /// Gesture instructions below the Right-Side Provider Index switch in mobile Model Selector settings. Sliding navigates between groups; a stationary long press on a provider opens the Models tab of its details page.
   ///
   /// In en, this message translates to:
-  /// **'Move the bottom provider bar to a right-edge rail. Hold and slide vertically to preview and jump to providers.'**
+  /// **'Slide up or down to jump to a group. Hold a provider icon still to open its model list.'**
   String get displaySettingsPageModelSelectorRightRailSubtitle;
 
   /// Opt-in switch in mobile Model Selector settings. Only a confirmed tap on a right-side provider index entry temporarily expands that group. Dragging the index preserves folded groups.

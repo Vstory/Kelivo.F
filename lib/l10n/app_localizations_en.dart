@@ -3770,6 +3770,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Summarizes conversation titles using the current chat model by default, or a selected model. Creation also uses it to name topics automatically.';
 
   @override
+  String get titleModelAutoTiming => 'When to generate titles';
+
+  @override
+  String get titleModelAfterFirstMessage => 'After first message';
+
+  @override
+  String get titleModelAfterFirstReply => 'After first reply';
+
+  @override
   String get titleModelThinkingTitle => 'Enable Thinking';
 
   @override
@@ -14399,6 +14408,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browserCopyLink => 'Copy link';
 
   @override
+  String get browserCopyImageAddress => 'Copy image address';
+
+  @override
   String get browserLinkCopied => 'Link copied';
 
   @override
@@ -20178,6 +20190,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tokenUsageConversationCost => 'Conversation total';
+
+  @override
+  String get tokenUsagePricedConversationCost =>
+      'Conversation total (priced only)';
+
+  @override
+  String get tokenUsageShowConversationCost =>
+      'Show conversation cost in usage details';
+
+  @override
   String tokenUsageCacheSavings(String amount) {
     return 'Cache savings $amount';
   }
@@ -20500,7 +20523,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get displaySettingsPageModelSelectorRightRailSubtitle =>
-      'Move the bottom provider bar to a right-edge rail. Hold and slide vertically to preview and jump to providers.';
+      'Slide up or down to jump to a group. Hold a provider icon still to open its model list.';
 
   @override
   String get displaySettingsPageModelSelectorAutoExpandTitle =>
