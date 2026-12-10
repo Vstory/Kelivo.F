@@ -16,15 +16,17 @@ from _common import apply, parse_args
 # 生成物把 arb 的 {name} 拼成 Dart 插值 $name，锚点要跟着换写法
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
-# (key, 旧值, 新值, 生成物锚点模板, 生成物里该文案的命中次数)
+# (key, 旧值, 新值, 生成物里值前面的那段（不含闭合引号）, 生成物命中次数)
 # 繁中那几处是另一段文案（「輸入訊息與…」「將可以…」），不会被命中。
+# appControlEnableIntro 只锚到品牌名之前的片段：s07 先跑，会把文案里的 Kelivo
+# 换成 Kelivo.F，写全句的话锚点会随 s07 的取值漂移。
 REWRITES = (
-    ("chatInputBarHint", "输入消息与AI聊天", "输入消息与 AI 聊天", "String get {key} => '{value}'", 2),
+    ("chatInputBarHint", "输入消息与AI聊天", "输入消息与 AI 聊天", "String get {key} => '", 2),
     (
         "appControlEnableIntro",
-        "{name}将可以查看和修改 Kelivo 的设置。",
-        "{name} 将可以查看和修改 Kelivo 的设置。",
-        "return '{value}';",
+        "{name}将可以查看和修改",
+        "{name} 将可以查看和修改",
+        "return '",
         2,
     ),
 )
@@ -35,15 +37,15 @@ def build_edits():
     for key, old, new, dart_template, hits in REWRITES:
         for name in ("app_zh.arb", "app_zh_Hans.arb"):
             edits.append(
-                (f"lib/l10n/{name}", f'"{key}": "{old}"', f'"{key}": "{new}"', 1)
+                (f"lib/l10n/{name}", f'"{key}": "{old}', f'"{key}": "{new}', 1)
             )
-        anchor = dart_template.replace("{key}", key)
+        prefix = dart_template.replace("{key}", key)
         to_dart = lambda s: PLACEHOLDER.sub(r"$\1", s)
         edits.append(
             (
                 "lib/l10n/app_localizations_zh.dart",
-                anchor.replace("{value}", to_dart(old)),
-                anchor.replace("{value}", to_dart(new)),
+                prefix + to_dart(old),
+                prefix + to_dart(new),
                 hits,
             )
         )
