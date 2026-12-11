@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SCRIPT_VERSION=1.1.1    # 脚本版本(无模板上游, 独立维护; 内容变更 +1)
+# SCRIPT_VERSION=1.2.0    # 脚本版本(无模板上游, 独立维护; 内容变更 +1)
 """收尾校验：改写完之后不许再残留上游身份。
 
 前面各步都按「期望原文命中几次」校验过，但它们只保证自己那段被改到；这里从结果反查，
@@ -23,9 +23,14 @@ FILES = (
     "lib/desktop/setting/about_pane.dart",
     "lib/features/browser/pages/browser_page.dart",
     "lib/core/services/notification_service.dart",
+    "lib/core/services/mobile_background.dart",
+    "lib/core/services/scheduled_task_notifications.dart",
     "lib/desktop/desktop_tray_controller.dart",
     "windows/runner/main.cpp",
     "windows/runner/Runner.rc",
+    "windows/runner/desktop_startup.h",
+    "linux/runner/my_application.cc",
+    "linux/CMakeLists.txt",
 )
 
 FORBIDDEN = (
@@ -38,8 +43,21 @@ FORBIDDEN = (
     "                'Kelivo',",
     "ticker: 'Kelivo',",
     "setToolTip('Kelivo')",
+    "appName: 'Kelivo',",
+    "appUserModelId: 'com.psyche.kelivo',",
+    "guid: '12bca841-3421-4e09-8e47-1ed7f2c23911',",
+    "defaultActionName: 'Kelivo'",
+    "? (l10n?.backgroundTaskTitle ?? 'Kelivo')",
+    "? (_l10n?.backgroundTaskTitle ?? 'Kelivo')",
+    "backgroundTaskTitle ?? 'Kelivo'",
+    "'Open Kelivo to check the task.'",
+    "hideContent ? 'Kelivo'",
     'window.Create(L"kelivo"',
     'CreateMutexW(nullptr, TRUE, L"KelivoMutex")',
+    'kValueName[] = L"Kelivo";',
+    'gtk_header_bar_set_title(header_bar, "kelivo")',
+    'gtk_window_set_title(window, "kelivo")',
+    'set(APPLICATION_ID "com.psyche.kelivo")',
     'VALUE "ProductName", "kelivo"',
 )
 

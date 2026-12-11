@@ -43,6 +43,7 @@ STEPS = (
     ("s10_version_long_press.py", "版本行改长按"),
     ("s11_windows_brand.py", "Windows 显示名"),
     ("s12_cjk_latin_space.py", "输入提示语空格"),
+    ("s13_linux_brand.py", "Linux 显示名"),
     ("s99_identity_check.py", "身份残留校验"),
 )
 
