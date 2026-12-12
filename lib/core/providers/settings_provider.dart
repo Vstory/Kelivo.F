@@ -254,6 +254,7 @@ class SettingsProvider extends ChangeNotifier {
   static const _showConversationCostKey = 'display_show_conversation_cost_v1';
   static const _tokenFooterPlacementKey = 'display_token_footer_placement_v1';
   static const _tokenFooterItemsKey = 'display_token_footer_items_v1';
+  static const _useEnglishTokenFooterKey = 'display_token_footer_english_v1';
   static const String _usageCurrencyKey = 'usage_display_currency_v1';
   static const String _usageCnyPerUsdKey = 'usage_cny_per_usd_v1';
   static const String _displayShowUserNameTimestampKey =
@@ -1211,6 +1212,7 @@ class SettingsProvider extends ChangeNotifier {
     _showTokenStats = prefs.getBool(_displayShowTokenStatsKey) ?? true;
     _showTotalTokens = prefs.getBool(_displayShowTotalTokensKey) ?? false;
     _showConversationCost = prefs.getBool(_showConversationCostKey) ?? false;
+    _useEnglishTokenFooter = prefs.getBool(_useEnglishTokenFooterKey) ?? false;
     _tokenFooterPlacement =
         prefs.getString(_tokenFooterPlacementKey) ==
             TokenFooterPlacement.below.name
@@ -5866,6 +5868,15 @@ Requirements:
     ]);
   }
 
+  bool _useEnglishTokenFooter = false;
+  bool get useEnglishTokenFooter => _useEnglishTokenFooter;
+  Future<void> setUseEnglishTokenFooter(bool value) async {
+    if (_useEnglishTokenFooter == value) return;
+    _useEnglishTokenFooter = value;
+    notifyListeners();
+    await _preferences.setBool(_useEnglishTokenFooterKey, value);
+  }
+
   // Display only: statistics always use the whole turn's usage.
   bool _showTotalTokens = false;
   bool get showTotalTokens => _showTotalTokens;
@@ -7478,6 +7489,7 @@ Requirements:
     copy._showConversationCost = _showConversationCost;
     copy._tokenFooterPlacement = _tokenFooterPlacement;
     copy._tokenFooterItems = _tokenFooterItems;
+    copy._useEnglishTokenFooter = _useEnglishTokenFooter;
     copy._showUserNameTimestamp = _showUserNameTimestamp;
     copy._showUserMessageActions = _showUserMessageActions;
     copy._showUserName = _showUserName;

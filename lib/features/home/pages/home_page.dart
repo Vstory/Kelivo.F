@@ -1918,9 +1918,10 @@ class _HomePageState extends State<HomePage>
       showTokenStats: settings.showTokenStats,
       tokenFooterSettings: settings.showTokenStats
           ? (
-              settings.tokenFooterPlacement,
-              settings.tokenFooterItems,
-              settings.showTotalTokens,
+              placement: settings.tokenFooterPlacement,
+              items: settings.tokenFooterItems,
+              wholeTurn: settings.showTotalTokens,
+              useEnglish: settings.useEnglishTokenFooter,
             )
           : null,
       assistant: assistant,
