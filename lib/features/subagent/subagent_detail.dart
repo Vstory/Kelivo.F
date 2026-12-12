@@ -36,6 +36,7 @@ import '../../theme/app_semantic_colors.dart';
 import '../../shared/widgets/snackbar.dart';
 import '../../shared/widgets/ios_tactile.dart';
 import '../chat/widgets/chat_message_widget.dart';
+import '../chat/widgets/chat_surface.dart';
 import '../intelligent_ui/host/ui_copy_actions.dart';
 import '../home/controllers/chat_actions.dart';
 import '../home/controllers/scroll_controller.dart';
@@ -284,7 +285,9 @@ class _SubagentDetailState extends State<SubagentDetail>
             };
       final identity = [
         subagentName(context, c),
-        if (c.chatModelId case final String model when model.isNotEmpty) model,
+        if ((c.subagent?['selectedModel'] ?? c.chatModelId)
+            case final String model when model.isNotEmpty)
+          model,
       ].join(' · ');
       final header = Align(
         alignment: Alignment.topCenter,

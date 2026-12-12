@@ -29,9 +29,6 @@ import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/world_book_provider.dart';
 import '../../../core/services/api/builtin_tools.dart';
 import '../../../core/services/api/chat_api_service.dart';
-import '../../../core/services/api/chat_api_helpers.dart'
-    show apiModelId, builtInTools, customBody;
-import '../../../core/services/api/gemini_tool_config.dart';
 import '../../../core/services/api/response_speed.dart';
 import '../../../core/services/api/providers/openai/responses_history.dart';
 import '../../../core/services/api/reasoning/reasoning_dialects.dart';
@@ -96,6 +93,7 @@ class UnprocessedRequestContext {
     required this.selectedMessages,
     required this.apiMessages,
     required this.toolDefs,
+    this.delegationModels = const {},
     required this.hasBuiltInSearch,
     required this.workspaceContext,
     required this.mcpRouteSnapshot,
@@ -106,6 +104,7 @@ class UnprocessedRequestContext {
   final List<ChatMessage> selectedMessages;
   final List<Map<String, dynamic>> apiMessages;
   final List<Map<String, dynamic>> toolDefs;
+  final Map<String, SubagentModel> delegationModels;
   final bool hasBuiltInSearch;
   final WorkspaceToolContext? workspaceContext;
   final McpToolRouteSnapshot? mcpRouteSnapshot;
@@ -116,6 +115,7 @@ class UnprocessedRequestContext {
 class PreparedGeneration {
   final List<Map<String, dynamic>> apiMessages;
   final List<Map<String, dynamic>> toolDefs;
+  final Map<String, SubagentModel> delegationModels;
   final ToolCallHandler? onToolCall;
   final bool hasBuiltInSearch;
   final List<String> lastUserImagePaths;
@@ -126,6 +126,7 @@ class PreparedGeneration {
   PreparedGeneration({
     required this.apiMessages,
     required this.toolDefs,
+    this.delegationModels = const {},
     this.onToolCall,
     required this.hasBuiltInSearch,
     required this.lastUserImagePaths,
@@ -239,11 +240,12 @@ class MessageGenerationService {
     final includeToolMessages = switch (kind) {
       ProviderKind.openai || ProviderKind.claude || ProviderKind.google => true,
     };
-    final usesClaudeHistory =
-        kind == ProviderKind.claude ||
-        (kind == ProviderKind.google &&
-            cfg.vertexAI == true &&
-            modelId.toLowerCase().startsWith('claude-'));
+    final (:usesClaudeHistory, :builtInToolsOnly) = contextToolPolicy(
+      kind,
+      cfg,
+      modelId,
+      assistant,
+    );
 
     final apiMessages = messageBuilderService.buildApiMessages(
       messages: messages,
@@ -407,20 +409,12 @@ class MessageGenerationService {
           discoverWorkspaceTools &&
           ModelSpecResolver.instance.spec(cfg, modelId).supportsTool,
     );
-    final builtInToolsOnly =
-        kind == ProviderKind.google &&
-        !usesClaudeHistory &&
-        !allowsGeminiFunctionDeclarations(
-          builtInTools(cfg, modelId),
-          allowCoexistence: supportsMixedBuiltInAndFunctionTools(
-            apiModelId(cfg, modelId),
-          ),
-        ) &&
-        !customBody(
-          cfg,
-          modelId,
-          assistantBody: generationController.buildCustomBody(assistant),
-        ).containsKey('tools');
+    final delegationModels =
+        !builtInToolsOnly &&
+            Delegation.canDelegate(assistant, currentConversation) &&
+            ModelSpecResolver.instance.spec(cfg, modelId).supportsTool
+        ? Delegation.modelChoices(settings)
+        : const <String, SubagentModel>{};
     final toolDefs = builtInToolsOnly
         ? <Map<String, dynamic>>[]
         : generationController.buildToolDefinitions(
@@ -429,6 +423,7 @@ class MessageGenerationService {
             providerKey,
             modelId,
             hasBuiltInSearch,
+            delegationModels: delegationModels.keys,
             mcpRouteSnapshot: mcpRouteSnapshot,
             workspaceContext: workspaceContext,
             conversationId: currentConversation?.id,
@@ -449,7 +444,11 @@ class MessageGenerationService {
         apiMessages,
         [
           'Available subagents for delegate (respect an explicit @mention in the user request):',
-          'general: inherits your current model and tools.',
+          if (delegationModels.isEmpty)
+            'general: inherits your current model and tools.'
+          else
+            'general: inherits your tools and defaults to your current model. '
+                'Set a task model only for a named model or a requested model comparison.',
           for (final e in roster.entries)
             '${e.key}: ${e.value.subagentDescription}',
         ].join('\n'),
@@ -459,6 +458,7 @@ class MessageGenerationService {
       selectedMessages: selectedMessages,
       apiMessages: apiMessages,
       toolDefs: toolDefs,
+      delegationModels: delegationModels,
       hasBuiltInSearch: hasBuiltInSearch,
       workspaceContext: workspaceContext,
       mcpRouteSnapshot: mcpRouteSnapshot,
@@ -1008,6 +1008,7 @@ class MessageGenerationService {
     return PreparedGeneration(
       apiMessages: apiMessages,
       toolDefs: toolDefs,
+      delegationModels: packed.delegationModels,
       onToolCall: onToolCall,
       hasBuiltInSearch: hasBuiltInSearch,
       lastUserImagePaths: lastUserImagePaths,
@@ -1341,6 +1342,7 @@ class MessageGenerationService {
       settings: settings,
       config: settings.getProviderConfig(providerKey),
       toolDefs: prepared.toolDefs,
+      delegationModels: prepared.delegationModels,
       onToolCall: prepared.onToolCall,
       extraHeaders: buildConversationRequestHeaders(
         conversationId: assistantMessage.conversationId,

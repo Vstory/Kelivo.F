@@ -1,5 +1,24 @@
 part of 'chat_message_widget.dart';
 
+String _subagentSubtitle(
+  AppLocalizations l, {
+  required String? agent,
+  String? name,
+  Object? selectedModel,
+  Object? activity,
+}) {
+  final general = agent == Delegation.general;
+  final model = selectedModel is String && selectedModel.isNotEmpty
+      ? selectedModel
+      : null;
+  return [
+    if (general && model == null) l.subagentGeneral,
+    if (!general && agent != null) name ?? agent,
+    ?model,
+    if (activity is String && activity.isNotEmpty) activity,
+  ].join(' · ');
+}
+
 class _SubagentStep extends StatefulWidget {
   const _SubagentStep({
     required this.part,
@@ -63,10 +82,12 @@ class _SubagentStepState extends State<_SubagentStep> {
         : [
             for (var i = 0; i < 8; i++)
               if (part.arguments.containsKey('agent$i') ||
-                  part.arguments.containsKey('title$i'))
+                  part.arguments.containsKey('title$i') ||
+                  part.arguments.containsKey('model$i'))
                 {
                   'agent': part.arguments['agent$i'],
                   'title': part.arguments['title$i'],
+                  'model': part.arguments['model$i'],
                 },
           ];
     final stored = part.metadata?['subagents'];
@@ -185,12 +206,14 @@ class _SubagentStepState extends State<_SubagentStep> {
                   task['agent'] as String?,
                 ),
                 title: task['title']?.toString() ?? '',
-                subtitle: [
-                  if (task['agent'] case final String agent)
-                    agent == Delegation.general ? l.subagentGeneral : agent,
-                  if (task['gist'] case final String gist when gist.isNotEmpty)
-                    gist,
-                ].join(' · '),
+                subtitle: _subagentSubtitle(
+                  l,
+                  agent: task['agent'] as String?,
+                  selectedModel: manifest.isEmpty
+                      ? task['model']
+                      : task['selectedModel'],
+                  activity: task['gist'],
+                ),
               ),
             if (manifest.isEmpty && !part.loading && part.content != null)
               Text(part.content!, style: TextStyle(color: fg.body)),
@@ -296,7 +319,6 @@ class _SubagentRowState extends State<_SubagentRow> {
               status == SubagentStatus.limited
         ? context.appColors.warning
         : fg.body;
-    final name = subagentName(context, c);
     final tool = job?.displayedTool;
     final preview = job?.replyPreview ?? '';
     final ahead = status == SubagentStatus.queued
@@ -342,7 +364,13 @@ class _SubagentRowState extends State<_SubagentRow> {
       isLast: widget.isLast,
       avatar: subagentAvatar(context, c, 22),
       title: c.title,
-      subtitle: '$name · $activity',
+      subtitle: _subagentSubtitle(
+        l,
+        agent: data['agent'] as String?,
+        name: data['name'] as String?,
+        selectedModel: data['selectedModel'],
+        activity: activity,
+      ),
       sheen: status == SubagentStatus.running && approval == null,
       trailing: [
         if (approval != null)
@@ -596,97 +624,137 @@ class _SubagentReportMessageState extends State<_SubagentReportMessage> {
 
   @override
   Widget build(BuildContext context) {
-    final fg = chatSurfaceForegroundPalette(context);
+    final wallpaper = chatWallpaperCardColors(context);
+    late final plain = chatSurfaceForegroundPalette(context);
     final l = AppLocalizations.of(context)!;
     final items = _open
         ? (_items ??= _readItems())
         : const <Map<String, dynamic>>[];
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: assistantMessageHorizontalPadding,
-        vertical: 6,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            expanded: _open,
-            button: true,
-            child: IosCardPress(
-              baseColor: Colors.transparent,
-              pressedScale: 1,
-              focusable: true,
-              borderRadius: BorderRadius.circular(8),
-              onTap: () => setState(() => _open = !_open),
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(LucideIcons.listChecks, size: 16, color: fg.accent),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      l.subagentReport,
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          expanded: _open,
+          button: true,
+          child: IosCardPress(
+            baseColor: Colors.transparent,
+            pressedScale: 1,
+            focusable: true,
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => setState(() => _open = !_open),
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  LucideIcons.listChecks,
+                  size: 16,
+                  color: wallpaper?.accent ?? plain.accent,
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    l.subagentReport,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: AppFontWeights.semibold,
+                      color: wallpaper?.foreground ?? plain.strong,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(
+                  _open ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                  size: 13,
+                  color: wallpaper?.foreground ?? plain.muted,
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (_open)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 24, bottom: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (items.isEmpty)
+                  SelectableText(
+                    widget.content,
+                    style: wallpaper == null
+                        ? null
+                        : TextStyle(color: wallpaper.foreground),
+                  ),
+                for (final (i, row) in items.indexed) ...[
+                  if (i > 0) const SizedBox(height: 12),
+                  if (row['title'] case final String title)
+                    Text(
+                      title,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: AppFontWeights.semibold,
-                        color: fg.strong,
+                        color: wallpaper?.foreground ?? plain.strong,
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  Icon(
-                    _open ? LucideIcons.chevronUp : LucideIcons.chevronDown,
-                    size: 13,
-                    color: fg.muted,
-                  ),
+                  if (row['model'] case final String model
+                      when model.isNotEmpty)
+                    Text(
+                      _subagentSubtitle(
+                        l,
+                        agent: row['agent']?.toString(),
+                        selectedModel: model,
+                      ),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: wallpaper?.foreground ?? plain.body,
+                      ),
+                    ),
+                  if (SubagentStatus.values.asNameMap()[row['status']]
+                      case final status?
+                      when status != SubagentStatus.completed)
+                    Text(
+                      subagentStatusText(l, status),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: wallpaper?.foreground ?? plain.body,
+                      ),
+                    ),
+                  if (row['conclusion'] case final String text
+                      when text.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: SelectableText(
+                        text,
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.5,
+                          color: wallpaper?.foreground ?? plain.strong,
+                        ),
+                      ),
+                    ),
                 ],
-              ),
+              ],
             ),
           ),
-          if (_open)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 24, bottom: 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (items.isEmpty) SelectableText(widget.content),
-                  for (final (i, row) in items.indexed) ...[
-                    if (i > 0) const SizedBox(height: 12),
-                    if (row['title'] case final String title)
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: AppFontWeights.semibold,
-                          color: fg.strong,
-                        ),
-                      ),
-                    if (SubagentStatus.values.asNameMap()[row['status']]
-                        case final status?
-                        when status != SubagentStatus.completed)
-                      Text(
-                        subagentStatusText(l, status),
-                        style: TextStyle(fontSize: 12, color: fg.body),
-                      ),
-                    if (row['conclusion'] case final String text
-                        when text.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 3),
-                        child: SelectableText(
-                          text,
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.5,
-                            color: fg.strong,
-                          ),
-                        ),
-                      ),
-                  ],
-                ],
-              ),
-            ),
-        ],
+      ],
+    );
+    // Keep SelectableText and its focus node mounted across wallpaper changes.
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      heightFactor: 1,
+      child: Container(
+        margin: const EdgeInsets.symmetric(
+          horizontal: assistantMessageHorizontalPadding,
+          vertical: 6,
+        ),
+        decoration: BoxDecoration(
+          color: wallpaper?.fill,
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+        ),
+        padding: wallpaper == null
+            ? EdgeInsets.zero
+            : const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+        child: content,
       ),
     );
   }
