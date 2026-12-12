@@ -8061,6 +8061,7 @@ WHERE g.conversation_id=? AND g.anchor_order>?
             reasoningTokens: message.reasoningTokens,
             cacheWriteTokens: message.cacheWriteTokens,
             finishUsage: Value(message.finishUsage),
+            requestUsages: message.requestUsages,
             requestCount: message.requestCount,
             firstResponseMs: message.firstResponseMs,
             firstTokenMs: message.firstTokenMs,
@@ -9513,6 +9514,7 @@ FROM json_each(?2) s WHERE NOT EXISTS (
       reasoningTokens: _tokenExtraInt(extras, _reasoningTokensExtraKey),
       cacheWriteTokens: _tokenExtraInt(extras, _cacheWriteTokensExtraKey),
       requestCount: _tokenExtraInt(extras, _requestCountExtraKey),
+      requestUsages: TokenUsage.decodeList(extras[_requestUsagesExtraKey]),
       finishUsage: extras[_finishUsageExtraKey] is Map
           ? TokenUsage.fromJson(
               Map<String, dynamic>.from(extras[_finishUsageExtraKey] as Map),
@@ -9844,6 +9846,7 @@ FROM json_each(?2) s WHERE NOT EXISTS (
           reasoningTokens: message.reasoningTokens,
           cacheWriteTokens: message.cacheWriteTokens,
           finishUsage: Value(message.finishUsage),
+          requestUsages: message.requestUsages,
           requestCount: message.requestCount,
           firstResponseMs: message.firstResponseMs,
           firstTokenMs: message.firstTokenMs,
@@ -9903,6 +9906,7 @@ FROM json_each(?2) s WHERE NOT EXISTS (
   static const _reasoningTokensExtraKey = 'tokens.reasoning';
   static const _cacheWriteTokensExtraKey = 'tokens.cacheWrite';
   static const _finishUsageExtraKey = 'tokens.finish';
+  static const _requestUsagesExtraKey = 'tokens.byRequest';
   static const _requestCountExtraKey = 'tokens.requests';
   static const _firstTokenMsExtraKey = 'timing.firstTokenMs';
   static const _firstResponseMsExtraKey = 'timing.firstResponseMs';
@@ -9931,6 +9935,7 @@ FROM json_each(?2) s WHERE NOT EXISTS (
     int? reasoningTokens,
     int? cacheWriteTokens,
     Value<TokenUsage?> finishUsage = const Value.absent(),
+    List<TokenUsage>? requestUsages,
     int? requestCount,
     int? firstResponseMs,
     int? firstTokenMs,
@@ -9944,6 +9949,15 @@ FROM json_each(?2) s WHERE NOT EXISTS (
       extras[_cacheWriteTokensExtraKey] = cacheWriteTokens;
     }
     if (requestCount != null) extras[_requestCountExtraKey] = requestCount;
+    if (requestUsages != null) {
+      if (requestUsages.isEmpty) {
+        extras.remove(_requestUsagesExtraKey);
+      } else {
+        extras[_requestUsagesExtraKey] = [
+          for (final usage in requestUsages) usage.toJson(),
+        ];
+      }
+    }
     if (finishUsage.present) {
       final usage = finishUsage.value;
       if (usage == null) {
