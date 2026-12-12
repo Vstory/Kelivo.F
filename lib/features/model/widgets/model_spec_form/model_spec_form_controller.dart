@@ -8,6 +8,7 @@ import '../../../../core/services/media/fal_model_catalog.dart';
 
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/models/context_price_tier.dart';
 import '../../../../core/models/media_creation.dart';
 import '../../../../core/models/model_spec.dart';
 import '../../../../core/services/media/adapters/native_image_size.dart';
@@ -96,24 +97,7 @@ class ModelSpecFormController extends ChangeNotifier {
     maxOutputController = TextEditingController(
       text: _formatInt(resolved.spec.maxOutput),
     );
-    final pricing = resolved.spec.pricing;
-    pricingInputController = TextEditingController(
-      text: _formatDouble(pricing?.input),
-    );
-    pricingOutputController = TextEditingController(
-      text: _formatDouble(pricing?.output),
-    );
-    pricingCacheReadController = TextEditingController(
-      text: _formatDouble(pricing?.cacheRead),
-    );
-    pricingCacheWriteController = TextEditingController(
-      text: _formatDouble(pricing?.cacheWrite),
-    );
-    currencyController = TextEditingController(
-      text: isOverridden(ModelSpecField.pricing)
-          ? (draft.pricing?.currency ?? 'USD')
-          : (pricing?.currency ?? ''),
-    );
+    _syncPricingControllers(resolved.spec.pricing);
     for (final level in [ReasoningLevel.on, ...kModelSpecEditableLevels]) {
       budgetControllers[level] = TextEditingController(
         text: _formatInt(draft.reasoning?.budgets?[level]),
@@ -328,11 +312,9 @@ class ModelSpecFormController extends ChangeNotifier {
   late final TextEditingController displayNameController;
   late final TextEditingController contextWindowController;
   late final TextEditingController maxOutputController;
-  late final TextEditingController pricingInputController;
-  late final TextEditingController pricingOutputController;
-  late final TextEditingController pricingCacheReadController;
-  late final TextEditingController pricingCacheWriteController;
-  late final TextEditingController currencyController;
+  final basePrice = TokenPriceFields();
+  final priceTiers = <TokenPriceFields>[];
+  final currencyController = TextEditingController();
   final Map<ReasoningLevel, TextEditingController> budgetControllers = {};
   final Map<ReasoningLevel, TextEditingController> customPatchControllers = {};
   final Map<ReasoningLevel, String?> _customPatchErrors = {};
@@ -665,33 +647,48 @@ class ModelSpecFormController extends ChangeNotifier {
     _changed();
   }
 
-  void setPricingInput(double? value) => _setPricing(
-    (current) => _pricing(current, input: value, clearInput: true),
-  );
+  void addPriceTier() {
+    priceTiers.add(TokenPriceFields());
+    pricingChanged();
+  }
 
-  void setPricingOutput(double? value) => _setPricing(
-    (current) => _pricing(current, output: value, clearOutput: true),
-  );
+  void removePriceTier(TokenPriceFields fields) {
+    priceTiers.remove(fields);
+    fields.dispose();
+    pricingChanged();
+  }
 
-  void setPricingCacheRead(double? value) => _setPricing(
-    (current) => _pricing(current, cacheRead: value, clearCacheRead: true),
-  );
-
-  void setPricingCacheWrite(double? value) => _setPricing(
-    (current) => _pricing(current, cacheWrite: value, clearCacheWrite: true),
-  );
-
-  void setCurrency(String? value) {
-    final currency = (value ?? '').trim();
-    _setPricing(
-      (current) => ModelPricing(
-        input: current.input,
-        output: current.output,
-        cacheRead: current.cacheRead,
-        cacheWrite: current.cacheWrite,
-        currency: currency.isEmpty ? 'USD' : currency.toUpperCase(),
+  void pricingChanged() {
+    final currency = currencyController.text.trim().toUpperCase();
+    final tiers = [
+      for (final fields in priceTiers)
+        if (fields.tier case final tier?) tier,
+    ]..sort((a, b) => a.threshold.compareTo(b.threshold));
+    draft = draft.copyWith(
+      pricing: ModelPricing(
+        input: basePrice.inputRate,
+        output: basePrice.outputRate,
+        cacheRead: basePrice.cacheReadRate,
+        cacheWrite: basePrice.cacheWriteRate,
+        currency: currency.isEmpty ? 'USD' : currency,
+        tiers: tiers,
       ),
     );
+    _changed();
+  }
+
+  bool get _validPrices {
+    if (!basePrice.valid) return false;
+    if (priceTiers.isEmpty) return true;
+    if (basePrice.inputRate == null || basePrice.outputRate == null) {
+      return false;
+    }
+    final thresholds = <int>{};
+    for (final fields in priceTiers) {
+      final tier = fields.tier;
+      if (tier == null || !thresholds.add(tier.threshold)) return false;
+    }
+    return true;
   }
 
   void setApiModelId(String value) {
@@ -772,13 +769,14 @@ class ModelSpecFormController extends ChangeNotifier {
           ? l10n.falInvalidEndpointId
           : l10n.modelDetailSheetInvalidIdError;
     }
+    if (!_validPrices) {
+      return priceTiers.isEmpty
+          ? l10n.modelSpecFormInvalidNumber
+          : l10n.modelSpecFormInvalidPriceTier;
+    }
     if (!_validMediaPrice ||
         _invalidNumber(contextWindowController.text) ||
-        _invalidNumber(maxOutputController.text) ||
-        _invalidNumber(pricingInputController.text, decimal: true) ||
-        _invalidNumber(pricingOutputController.text, decimal: true) ||
-        _invalidNumber(pricingCacheReadController.text, decimal: true) ||
-        _invalidNumber(pricingCacheWriteController.text, decimal: true)) {
+        _invalidNumber(maxOutputController.text)) {
       return l10n.modelSpecFormInvalidNumber;
     }
     for (final controller in budgetControllers.values) {
@@ -949,10 +947,10 @@ class ModelSpecFormController extends ChangeNotifier {
     displayNameController.dispose();
     contextWindowController.dispose();
     maxOutputController.dispose();
-    pricingInputController.dispose();
-    pricingOutputController.dispose();
-    pricingCacheReadController.dispose();
-    pricingCacheWriteController.dispose();
+    basePrice.dispose();
+    for (final fields in priceTiers) {
+      fields.dispose();
+    }
     currencyController.dispose();
     for (final controller in budgetControllers.values) {
       controller.dispose();
@@ -1016,51 +1014,29 @@ class ModelSpecFormController extends ChangeNotifier {
         : draft.copyWith(reasoning: next);
   }
 
-  void _setPricing(ModelPricing Function(ModelPricing current) update) {
-    final current = draft.pricing ?? base.pricing ?? const ModelPricing();
-    draft = draft.copyWith(pricing: update(current));
-    _changed();
-  }
-
-  ModelPricing _pricing(
-    ModelPricing current, {
-    double? input,
-    bool clearInput = false,
-    double? output,
-    bool clearOutput = false,
-    double? cacheRead,
-    bool clearCacheRead = false,
-    double? cacheWrite,
-    bool clearCacheWrite = false,
-  }) {
-    return ModelPricing(
-      input: clearInput ? input : (input ?? current.input),
-      output: clearOutput ? output : (output ?? current.output),
-      cacheRead: clearCacheRead ? cacheRead : (cacheRead ?? current.cacheRead),
-      cacheWrite: clearCacheWrite
-          ? cacheWrite
-          : (cacheWrite ?? current.cacheWrite),
-      currency: current.currency,
-    );
-  }
-
   void _syncPricingControllers(ModelPricing? pricing) {
-    _setControllerText(pricingInputController, _formatDouble(pricing?.input));
-    _setControllerText(pricingOutputController, _formatDouble(pricing?.output));
+    _setControllerText(basePrice.input, _formatDouble(pricing?.input));
+    _setControllerText(basePrice.output, _formatDouble(pricing?.output));
+    _setControllerText(basePrice.cacheRead, _formatDouble(pricing?.cacheRead));
     _setControllerText(
-      pricingCacheReadController,
-      _formatDouble(pricing?.cacheRead),
-    );
-    _setControllerText(
-      pricingCacheWriteController,
+      basePrice.cacheWrite,
       _formatDouble(pricing?.cacheWrite),
     );
-    _setControllerText(
-      currencyController,
-      isOverridden(ModelSpecField.pricing)
-          ? (draft.pricing?.currency ?? 'USD')
-          : (pricing?.currency ?? ''),
-    );
+    _setControllerText(currencyController, pricing?.currency ?? '');
+    for (final fields in priceTiers) {
+      fields.dispose();
+    }
+    priceTiers.clear();
+    for (final tier in pricing?.tiers ?? const <ContextPriceTier>[]) {
+      priceTiers.add(
+        TokenPriceFields()
+          ..threshold.text = tier.threshold.toString()
+          ..input.text = _formatDouble(tier.input)
+          ..output.text = _formatDouble(tier.output)
+          ..cacheRead.text = _formatDouble(tier.cacheRead)
+          ..cacheWrite.text = _formatDouble(tier.cacheWrite),
+      );
+    }
   }
 
   void _commitIdentityFields() {
@@ -1078,13 +1054,10 @@ class ModelSpecFormController extends ChangeNotifier {
 
   bool _hasValidDraft() {
     if (!_validMediaExtra || !_validModelId) return false;
-    if (!_validMediaPrice ||
+    if (!_validPrices ||
+        !_validMediaPrice ||
         _invalidNumber(contextWindowController.text) ||
-        _invalidNumber(maxOutputController.text) ||
-        _invalidNumber(pricingInputController.text, decimal: true) ||
-        _invalidNumber(pricingOutputController.text, decimal: true) ||
-        _invalidNumber(pricingCacheReadController.text, decimal: true) ||
-        _invalidNumber(pricingCacheWriteController.text, decimal: true)) {
+        _invalidNumber(maxOutputController.text)) {
       return false;
     }
     for (final controller in budgetControllers.values) {
@@ -1238,11 +1211,58 @@ class ModelSpecFormController extends ChangeNotifier {
     return null;
   }
 
-  static bool _invalidNumber(String raw, {bool decimal = false}) {
-    final trimmed = raw.trim();
-    if (trimmed.isEmpty) return false;
-    return decimal
-        ? double.tryParse(trimmed) == null
-        : int.tryParse(trimmed) == null;
+  static bool _invalidNumber(String raw) =>
+      raw.trim().isNotEmpty && int.tryParse(raw.trim()) == null;
+}
+
+/// Keeps incomplete edits in the form until every required rate is valid.
+final class TokenPriceFields {
+  final threshold = TextEditingController();
+  final input = TextEditingController();
+  final output = TextEditingController();
+  final cacheRead = TextEditingController();
+  final cacheWrite = TextEditingController();
+
+  double? _rate(TextEditingController field) {
+    final value = double.tryParse(field.text.trim());
+    return value != null && value.isFinite && value >= 0 ? value : null;
+  }
+
+  double? get inputRate => _rate(input);
+  double? get outputRate => _rate(output);
+  double? get cacheReadRate => _rate(cacheRead);
+  double? get cacheWriteRate => _rate(cacheWrite);
+
+  bool get valid => [
+    input,
+    output,
+    cacheRead,
+    cacheWrite,
+  ].every((field) => field.text.trim().isEmpty || _rate(field) != null);
+
+  ContextPriceTier? get tier {
+    final tokens = int.tryParse(threshold.text.trim(), radix: 10);
+    if (tokens == null ||
+        tokens <= 0 ||
+        !valid ||
+        inputRate == null ||
+        outputRate == null) {
+      return null;
+    }
+    return ContextPriceTier(
+      threshold: tokens,
+      input: inputRate!,
+      output: outputRate!,
+      cacheRead: cacheReadRate,
+      cacheWrite: cacheWriteRate,
+    );
+  }
+
+  void dispose() {
+    threshold.dispose();
+    input.dispose();
+    output.dispose();
+    cacheRead.dispose();
+    cacheWrite.dispose();
   }
 }

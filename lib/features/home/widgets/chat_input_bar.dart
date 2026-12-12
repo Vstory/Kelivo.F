@@ -452,6 +452,28 @@ class ChatInputBarController {
             (state._controller as MessageEditingController).isInputPaused);
   }
 
+  bool get canInsertKeyboardImage =>
+      _canStageDraft && _root._state!.widget.focusNode?.hasFocus == true;
+
+  /// The Android inbox copied these into this captured draft's directory.
+  /// Use the same processing queue as commitContent, keeping the live editor
+  /// (including its selection, undo history and other attachments) intact.
+  Future<void> insertKeyboardImages(
+    List<String> paths,
+    Iterable<String> shareIds,
+  ) async {
+    final state = _root._state!;
+    enqueueImages(
+      paths,
+      state.context.read<SettingsProvider>().resolveImageCompressConfig(),
+      deleteSourcesAfterProcessing: true,
+    );
+    if (persistent) {
+      final store = _root.draftStore!;
+      await store.acceptShare(_owner!, store.peek(_owner!)!.active, shareIds);
+    }
+  }
+
   /// Flush accepted native work before a preview. A captured controller can
   /// only stage into the still-visible owner/edit/input epoch.
   Future<ComposerDraftInput?> prepareExternalDraft() async {
@@ -904,15 +926,38 @@ class _ChatInputBarState extends State<ChatInputBar>
   final GlobalKey _textAreaKey = GlobalKey();
   var _longEditorKey = GlobalKey<LongMessageEditorState>();
 
-  void _resetInputHistory() {
+  void _resetInputHistory({bool sending = false}) {
     final controller = _controller;
     if (controller is MessageEditingController && controller.history != null) {
       controller.resetHistory();
-    } else {
-      // The stock backend owns history in its widget tree. Replace that tree
-      // together with its render bindings, as before the Android transport.
-      _longEditorKey = GlobalKey<LongMessageEditorState>();
+      return;
     }
+    // Flutter's undo history lives in the editor subtree.
+    _longEditorKey = GlobalKey<LongMessageEditorState>();
+    final focus = widget.focusNode;
+    if (!PlatformUtils.isDesktopTarget || focus == null || _composerLocked) {
+      return;
+    }
+
+    // The replacement editor needs a focus event to attach the keyboard
+    // and start its caret. Don't wait for the send or steal a later focus.
+    var expectedFocus = primaryFocus;
+    if (expectedFocus == focus) {
+      expectedFocus = focus.enclosingScope;
+      focus.unfocus();
+    } else if (!sending) {
+      return;
+    }
+    // Completing an edit can replace the editor again in this same frame.
+    final conversationId = widget.conversationId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          widget.conversationId == conversationId &&
+          widget.focusNode == focus &&
+          primaryFocus == expectedFocus) {
+        focus.requestFocus();
+      }
+    });
   }
 
   final _ownedNativeMedia = ChatInputBarController();
@@ -2426,7 +2471,7 @@ class _ChatInputBarState extends State<ChatInputBar>
     // completes: that future now resolves at send time, but the draft must not
     // depend on it at all. A rejected send puts everything back below.
     setState(() {
-      _resetInputHistory();
+      _resetInputHistory(sending: true);
       _uiContext = null;
       _controller.clear();
       _images.removeWhere((image) => submittedImageIds.contains(image.id));
@@ -2511,12 +2556,6 @@ class _ChatInputBarState extends State<ChatInputBar>
         if (_editSubmissionId == null) {
           _collapseSubmittedDraftAfterLayout(submittedDraftRevision);
         }
-        // Keep focus on desktop so user can continue typing
-        try {
-          if (Platform.isMacOS || Platform.isWindows || Platform.isLinux) {
-            widget.focusNode?.requestFocus();
-          }
-        } catch (_) {}
       } else {
         await restoreRejected();
       }

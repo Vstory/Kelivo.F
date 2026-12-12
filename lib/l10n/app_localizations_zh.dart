@@ -4285,6 +4285,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modelSpecFormPricingCacheWrite => '缓存写入';
 
   @override
+  String get modelSpecFormAddPriceTier => '添加价格档位';
+
+  @override
+  String get modelSpecFormRemovePriceTier => '移除价格档位';
+
+  @override
+  String get modelSpecFormTierThreshold => '输入超过（Token）';
+
+  @override
+  String get modelSpecFormTierHint =>
+      '每次请求按输入量超过的最高阈值整笔计费。输入量包含缓存读写。缓存价格留空时，按该档输入价估算。';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      '各档阈值须为不重复的正整数。请填写基础档和每个档位的输入、输出价格，价格不能为负数。';
+
+  @override
+  String get tokenUsagePriceTier => '价格档位';
+
+  @override
+  String get tokenUsageBaseTier => '基础档';
+
+  @override
   String get modelSpecFormCurrency => '货币';
 
   @override
@@ -6269,6 +6292,30 @@ class AppLocalizationsZh extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => '豆包语音 API Key';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': '团子',
+      'xiaotian': '小天',
+      'yunzhou': '云舟',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': '小何',
+      'other': '自定义',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      '请输入 HTTP 或 HTTPS 基础地址，不能包含用户名、密码或 # 片段。';
+
+  @override
+  String get ttsServicesVoiceIdInvalid => '请输入适用于所选模型的有效音色 ID。';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => '音色 ID';
@@ -17861,6 +17908,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '每边须为 16 的倍数且不超过 3840 像素，总像素最多 8,294,400。宽高比须介于 1:3 和 3:1 之间，静态图片至少需要 655,360 像素。';
 
   @override
+  String get creationInvalidImageDimensions => '宽和高都应为正整数，例如 1536×864。';
+
+  @override
   String get creationExtraHighQuality => '超高';
 
   @override
@@ -17931,6 +17981,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creationMaxPerRequestHelp => '超过此数量时会拆成多次请求，结果放在同一组。';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini 不保证按指定张数出图。可在「创作」页选择总张数，Kelivo 会逐张请求，结果放在同一组。';
 
   @override
   String get creationReferenceLimit => '参考图';
@@ -19048,6 +19102,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tokenUsageRequestsHint => '请求次数只在一次回复有多次请求时出现。';
+
+  @override
+  String get tokenUsageEnglishFooter => '用量行使用英文';
+
+  @override
+  String get tokenUsageEnglishFooterHint => '仅影响消息底部的用量信息，详情仍跟随应用语言。';
 
   @override
   String get tokenUsageMultiRequest => '多次请求的回复';
@@ -23870,6 +23930,29 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get modelSpecFormPricingCacheWrite => '缓存写入';
 
   @override
+  String get modelSpecFormAddPriceTier => '添加价格档位';
+
+  @override
+  String get modelSpecFormRemovePriceTier => '移除价格档位';
+
+  @override
+  String get modelSpecFormTierThreshold => '输入超过（Token）';
+
+  @override
+  String get modelSpecFormTierHint =>
+      '每次请求按输入量超过的最高阈值整笔计费。输入量包含缓存读写。缓存价格留空时，按该档输入价估算。';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      '各档阈值须为不重复的正整数。请填写基础档和每个档位的输入、输出价格，价格不能为负数。';
+
+  @override
+  String get tokenUsagePriceTier => '价格档位';
+
+  @override
+  String get tokenUsageBaseTier => '基础档';
+
+  @override
   String get modelSpecFormCurrency => '货币';
 
   @override
@@ -25854,6 +25937,30 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => '豆包语音 API Key';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': '团子',
+      'xiaotian': '小天',
+      'yunzhou': '云舟',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': '小何',
+      'other': '自定义',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      '请输入 HTTP 或 HTTPS 基础地址，不能包含用户名、密码或 # 片段。';
+
+  @override
+  String get ttsServicesVoiceIdInvalid => '请输入适用于所选模型的有效音色 ID。';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => '音色 ID';
@@ -37446,6 +37553,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '每边须为 16 的倍数且不超过 3840 像素，总像素最多 8,294,400。宽高比须介于 1:3 和 3:1 之间，静态图片至少需要 655,360 像素。';
 
   @override
+  String get creationInvalidImageDimensions => '宽和高都应为正整数，例如 1536×864。';
+
+  @override
   String get creationExtraHighQuality => '超高';
 
   @override
@@ -37516,6 +37626,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get creationMaxPerRequestHelp => '超过此数量时会拆成多次请求，结果放在同一组。';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini 不保证按指定张数出图。可在「创作」页选择总张数，Kelivo 会逐张请求，结果放在同一组。';
 
   @override
   String get creationReferenceLimit => '参考图';
@@ -38633,6 +38747,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get tokenUsageRequestsHint => '请求次数只在一次回复有多次请求时出现。';
+
+  @override
+  String get tokenUsageEnglishFooter => '用量行使用英文';
+
+  @override
+  String get tokenUsageEnglishFooterHint => '仅影响消息底部的用量信息，详情仍跟随应用语言。';
 
   @override
   String get tokenUsageMultiRequest => '多次请求的回复';
@@ -43465,6 +43585,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get modelSpecFormPricingCacheWrite => '快取寫入';
 
   @override
+  String get modelSpecFormAddPriceTier => '新增價格檔位';
+
+  @override
+  String get modelSpecFormRemovePriceTier => '移除價格檔位';
+
+  @override
+  String get modelSpecFormTierThreshold => '輸入超過（Token）';
+
+  @override
+  String get modelSpecFormTierHint =>
+      '每次請求依輸入量超過的最高門檻，整筆套用該檔價格。輸入量包含快取讀取與寫入。快取價格留空時，依該檔輸入價格估算。';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      '各檔門檻須為不重複的正整數。請為基礎檔及每個檔位填寫非負數的輸入與輸出價格。';
+
+  @override
+  String get tokenUsagePriceTier => '價格檔位';
+
+  @override
+  String get tokenUsageBaseTier => '基礎檔';
+
+  @override
   String get modelSpecFormCurrency => '貨幣';
 
   @override
@@ -45453,6 +45596,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => '豆包語音 API Key';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': '糰子',
+      'xiaotian': '小天',
+      'yunzhou': '雲舟',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': '小何',
+      'other': '自訂',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      '請輸入 HTTP 或 HTTPS 基礎位址，不能包含使用者名稱、密碼或 # 片段。';
+
+  @override
+  String get ttsServicesVoiceIdInvalid => '請輸入適用於所選模型的有效音色 ID。';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => '音色 ID';
@@ -57115,6 +57282,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '每邊須為 16 的倍數且不超過 3840 像素，總像素最多 8,294,400。寬高比須介於 1:3 和 3:1 之間，靜態圖片至少需要 655,360 像素。';
 
   @override
+  String get creationInvalidImageDimensions => '寬和高都應為正整數，例如 1536×864。';
+
+  @override
   String get creationExtraHighQuality => '超高';
 
   @override
@@ -57185,6 +57355,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get creationMaxPerRequestHelp => '超過此數量時會拆成多次請求，結果放在同一組。';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini 不一定會依照指定張數產生圖片。可在「創作」頁選擇總張數，Kelivo 會逐張請求，並將結果放在同一組。';
 
   @override
   String get creationReferenceLimit => '參考圖';
@@ -58313,6 +58487,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tokenUsageRequestsHint => '請求次數只在一次回覆有多次請求時出現。';
+
+  @override
+  String get tokenUsageEnglishFooter => '用量行使用英文';
+
+  @override
+  String get tokenUsageEnglishFooterHint => '僅影響每則回覆下方的用量行，詳細資料仍跟隨應用程式語言。';
 
   @override
   String get tokenUsageMultiRequest => '多次請求的回覆';

@@ -8107,6 +8107,48 @@ abstract class AppLocalizations {
   /// **'Cache write'**
   String get modelSpecFormPricingCacheWrite;
 
+  /// Action below the model editor's base token prices. Adds another set of rates for requests with longer inputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pricing tier'**
+  String get modelSpecFormAddPriceTier;
+
+  /// Tooltip and accessible label on the model editor button that removes one long-context pricing tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove pricing tier'**
+  String get modelSpecFormRemovePriceTier;
+
+  /// Model editor field for the exclusive lower bound of a pricing tier, measured in input tokens per request.
+  ///
+  /// In en, this message translates to:
+  /// **'Input over (tokens)'**
+  String get modelSpecFormTierThreshold;
+
+  /// Help below the model editor pricing tiers. A single tier applies to all tokens of each request. Only the two cache prices are optional within a tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Each request uses the prices for the highest threshold it exceeds. Input includes cache reads and writes. Leave cache prices blank to estimate them from this tier’s input price.'**
+  String get modelSpecFormTierHint;
+
+  /// Validation message in the model editor when a threshold is invalid or repeated, a required price is missing, or a tier price is invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different positive whole number for each threshold. Enter non-negative input and output prices for every tier, including the base price.'**
+  String get modelSpecFormInvalidPriceTier;
+
+  /// Label for the applicable context-length price tier in token usage details and in the model editor. A reply with several requests can use more than one tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing tier'**
+  String get tokenUsagePriceTier;
+
+  /// Name of the lowest pricing tier in the token usage details for a model with context-length tiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get tokenUsageBaseTier;
+
   /// Text field label for the pricing currency, with a USD hint placeholder.
   ///
   /// In en, this message translates to:
@@ -11826,6 +11868,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{voiceId, select, stella{Stella (female)} tide{Tide (male)} other{{voiceId}}}'**
   String ttsServicesDeepSeekVoice(String voiceId);
+
+  /// Label for the API key field in the mobile and desktop Volcengine text-to-speech editor. Doubao Speech is the specific speech service the key must authorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubao Speech API Key'**
+  String get ttsServicesVolcengineApiKeyLabel;
+
+  /// Voice selector in the mobile and desktop Volcengine text-to-speech editor. The voice placeholder is the preset name key. Preserve all select keys, transliterate the Chinese voice names as appropriate, and use the other branch for entering a custom voice ID.
+  ///
+  /// In en, this message translates to:
+  /// **'{voice, select, tuanzi{Tuanzi} xiaotian{Xiaotian} yunzhou{Yunzhou} marcus{Marcus} vivi{Vivi} xiaohe{Xiaohe} other{Custom}}'**
+  String ttsServicesVolcengineVoice(String voice);
+
+  /// Error shown when the API base URL in the text-to-speech editor is invalid. Credentials are embedded username or password information, and a fragment is the part after a hash sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an HTTP or HTTPS base URL without credentials or a fragment.'**
+  String get ttsServicesBaseUrlInvalid;
+
+  /// Validation error for an empty, invalid or incompatible custom voice identifier in the text-to-speech editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid voice ID for the selected model.'**
+  String get ttsServicesVoiceIdInvalid;
 
   /// Label for the voice ID field, used for providers like MiniMax, xAI and ElevenLabs.
   ///
@@ -32993,6 +33059,12 @@ abstract class AppLocalizations {
   /// **'Use multiples of 16, up to 3840 px per side and 8,294,400 pixels total. The ratio must be between 1:3 and 3:1. Still images need at least 655,360 pixels.'**
   String get creationInvalidImageSize;
 
+  /// Validation message below the custom image size field in Creation for OpenAI-compatible endpoints that accept arbitrary pixel dimensions. Keep the width × height example.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter two positive whole numbers for width and height, e.g. 1536×864.'**
+  String get creationInvalidImageDimensions;
+
   /// Rendering quality option for GPT Image in Creation, above High and below Max.
   ///
   /// In en, this message translates to:
@@ -33136,6 +33208,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Larger batches are split into multiple requests and kept in one group.'**
   String get creationMaxPerRequestHelp;
+
+  /// Help below the fixed per-request image count in the model editor for Gemini generateContent. Creation is the app's image creation page, where users can still choose the total number of images.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini may return a different number of images than requested. Choose the total in Creation. Kelivo requests one image at a time and groups the results.'**
+  String get creationGeminiCountHelp;
 
   /// Model editor field for the maximum number of input images accepted by this model.
   ///
@@ -35104,6 +35182,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request count appears only for replies with multiple requests.'**
   String get tokenUsageRequestsHint;
+
+  /// Opt-in switch in mobile and desktop token display settings. Shows the usage metrics below each assistant reply in English regardless of the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Use English for the token usage line'**
+  String get tokenUsageEnglishFooter;
+
+  /// Help for the English usage line switch in mobile and desktop settings. The token usage details popup keeps the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the usage line below each reply changes. Details still use the app language.'**
+  String get tokenUsageEnglishFooterHint;
 
   /// Mobile token display settings section for the scope of multi-request replies.
   ///

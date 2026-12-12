@@ -4359,6 +4359,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modelSpecFormPricingCacheWrite => '캐시 쓰기';
 
   @override
+  String get modelSpecFormAddPriceTier => '가격 구간 추가';
+
+  @override
+  String get modelSpecFormRemovePriceTier => '가격 구간 제거';
+
+  @override
+  String get modelSpecFormTierThreshold => '입력 초과 (토큰)';
+
+  @override
+  String get modelSpecFormTierHint =>
+      '각 요청은 초과한 가장 높은 임계값의 가격을 적용받습니다. 입력에는 캐시 읽기와 쓰기가 포함됩니다. 캐시 가격을 비워 두면 해당 구간의 입력 가격으로 추정합니다.';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      '각 임계값에는 서로 다른 양의 정수를 사용하세요. 기본 가격을 포함한 모든 구간에 음수가 아닌 입력 및 출력 가격을 입력하세요.';
+
+  @override
+  String get tokenUsagePriceTier => '가격 구간';
+
+  @override
+  String get tokenUsageBaseTier => '기본';
+
+  @override
   String get modelSpecFormCurrency => '통화';
 
   @override
@@ -6378,6 +6401,30 @@ class AppLocalizationsKo extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => 'Doubao 음성 API 키';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': '투안쯔',
+      'xiaotian': '샤오티안',
+      'yunzhou': '윈저우',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': '샤오허',
+      'other': '사용자 지정',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      '사용자 인증 정보나 # 프래그먼트가 없는 HTTP 또는 HTTPS 기본 URL을 입력하세요.';
+
+  @override
+  String get ttsServicesVoiceIdInvalid => '선택한 모델에 유효한 음성 ID를 입력하세요.';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => '음성 ID';
@@ -18374,6 +18421,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '각 변은 16의 배수여야 하며 최대 3840px, 총 픽셀 수는 최대 8,294,400픽셀입니다. 가로세로 비율은 1:3에서 3:1 사이여야 합니다. 정지 이미지는 최소 655,360픽셀이 필요합니다.';
 
   @override
+  String get creationInvalidImageDimensions =>
+      '너비와 높이에 양의 정수를 입력하세요. 예: 1536×864.';
+
+  @override
   String get creationExtraHighQuality => '매우 높음';
 
   @override
@@ -18448,6 +18499,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get creationMaxPerRequestHelp =>
       '이 수를 초과하면 여러 요청으로 나뉘며 결과는 같은 그룹에 표시됩니다.';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini는 요청한 수와 다른 수의 이미지를 반환할 수 있습니다. 생성에서 총 개수를 선택하세요. Kelivo는 한 번에 하나의 이미지를 요청하고 결과를 그룹화합니다.';
 
   @override
   String get creationReferenceLimit => '참조 이미지';
@@ -19618,6 +19673,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tokenUsageRequestsHint => '요청 횟수는 한 번의 답변에 여러 요청이 있을 때만 표시됩니다.';
+
+  @override
+  String get tokenUsageEnglishFooter => '토큰 사용량 줄에 영어 사용';
+
+  @override
+  String get tokenUsageEnglishFooterHint =>
+      '각 답변 아래의 사용량 줄만 변경됩니다. 세부 정보는 여전히 앱 언어를 사용합니다.';
 
   @override
   String get tokenUsageMultiRequest => '여러 요청이 있는 답변';

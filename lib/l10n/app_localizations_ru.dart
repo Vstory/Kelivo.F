@@ -4522,6 +4522,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get modelSpecFormPricingCacheWrite => 'Запись кэша';
 
   @override
+  String get modelSpecFormAddPriceTier => 'Добавить ценовой уровень';
+
+  @override
+  String get modelSpecFormRemovePriceTier => 'Удалить ценовой уровень';
+
+  @override
+  String get modelSpecFormTierThreshold => 'Ввод свыше (токенов)';
+
+  @override
+  String get modelSpecFormTierHint =>
+      'Каждый запрос тарифицируется по ценам наивысшего порога, который он превышает. Ввод включает чтение и запись кэша. Оставьте цены кэша пустыми, чтобы оценить их по цене ввода этого уровня.';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      'Укажите разные положительные целые числа для каждого порога. Введите неотрицательные цены ввода и вывода для каждого уровня, включая базовую цену.';
+
+  @override
+  String get tokenUsagePriceTier => 'Ценовой уровень';
+
+  @override
+  String get tokenUsageBaseTier => 'Базовый';
+
+  @override
   String get modelSpecFormCurrency => 'Валюта';
 
   @override
@@ -6658,6 +6681,31 @@ class AppLocalizationsRu extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => 'API-ключ Doubao Speech';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': 'Туаньцзы',
+      'xiaotian': 'Сяотянь',
+      'yunzhou': 'Юньчжоу',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': 'Сяохэ',
+      'other': 'Другой',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      'Введите базовый URL-адрес HTTP или HTTPS без учётных данных и фрагмента.';
+
+  @override
+  String get ttsServicesVoiceIdInvalid =>
+      'Введите допустимый ID голоса для выбранной модели.';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => 'ID голоса';
@@ -19314,6 +19362,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Используйте значения, кратные 16, до 3840 px на сторону и до 8 294 400 пикселей всего. Соотношение сторон должно быть от 1:3 до 3:1. Для статичных изображений требуется не менее 655 360 пикселей.';
 
   @override
+  String get creationInvalidImageDimensions =>
+      'Введите два положительных целых числа для ширины и высоты, например 1536×864.';
+
+  @override
   String get creationExtraHighQuality => 'Очень высокое';
 
   @override
@@ -19388,6 +19440,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get creationMaxPerRequestHelp =>
       'Большие пакеты разбиваются на несколько запросов и объединяются в одну группу.';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini может вернуть не то количество изображений, которое было запрошено. Выберите общее количество в разделе «Создание». Kelivo запрашивает по одному изображению за раз и группирует результаты.';
 
   @override
   String get creationReferenceLimit => 'Референсные изображения';
@@ -20625,6 +20681,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tokenUsageRequestsHint =>
       'Число запросов показывается только для ответов с несколькими запросами.';
+
+  @override
+  String get tokenUsageEnglishFooter =>
+      'Использовать английский для строки использования токенов';
+
+  @override
+  String get tokenUsageEnglishFooterHint =>
+      'Меняется только строка использования под каждым ответом. Подробности по-прежнему на языке приложения.';
 
   @override
   String get tokenUsageMultiRequest => 'Ответы с несколькими запросами';

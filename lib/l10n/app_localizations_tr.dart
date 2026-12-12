@@ -4498,6 +4498,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modelSpecFormPricingCacheWrite => 'Önbellek yazma';
 
   @override
+  String get modelSpecFormAddPriceTier => 'Fiyatlandırma kademesi ekle';
+
+  @override
+  String get modelSpecFormRemovePriceTier => 'Fiyatlandırma kademesini kaldır';
+
+  @override
+  String get modelSpecFormTierThreshold => 'Giriş üstü (token)';
+
+  @override
+  String get modelSpecFormTierHint =>
+      'Her istek, aştığı en yüksek eşiğin fiyatlarını kullanır. Giriş, önbellek okumalarını ve yazmalarını içerir. Önbellek fiyatlarını boş bırakırsanız bu kademenin giriş fiyatından tahmin edilir.';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      'Her eşik için farklı bir pozitif tam sayı kullanın. Temel fiyat dahil her kademe için negatif olmayan giriş ve çıkış fiyatları girin.';
+
+  @override
+  String get tokenUsagePriceTier => 'Fiyatlandırma kademesi';
+
+  @override
+  String get tokenUsageBaseTier => 'Temel';
+
+  @override
   String get modelSpecFormCurrency => 'Para birimi';
 
   @override
@@ -6621,6 +6644,31 @@ class AppLocalizationsTr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => 'Doubao Konuşma API Anahtarı';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': 'Tuanzi',
+      'xiaotian': 'Xiaotian',
+      'yunzhou': 'Yunzhou',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': 'Xiaohe',
+      'other': 'Özel',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      'Kimlik bilgileri veya parça içermeyen bir HTTP ya da HTTPS temel URL\'si girin.';
+
+  @override
+  String get ttsServicesVoiceIdInvalid =>
+      'Seçili model için geçerli bir ses kimliği girin.';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => 'Ses Kimliği';
@@ -19060,6 +19108,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her kenar için 16\'nın katlarını kullanın, kenar başına en fazla 3840 px ve toplamda 8.294.400 piksel. Oran 1:3 ile 3:1 arasında olmalıdır. Sabit görseller en az 655.360 piksele ihtiyaç duyar.';
 
   @override
+  String get creationInvalidImageDimensions =>
+      'Genişlik ve yükseklik için iki pozitif tam sayı girin, ör. 1536×864.';
+
+  @override
   String get creationExtraHighQuality => 'Ekstra yüksek';
 
   @override
@@ -19134,6 +19186,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get creationMaxPerRequestHelp =>
       'Daha büyük gruplar birden çok isteğe bölünür ve tek bir grupta tutulur.';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini, istenen sayıdan farklı sayıda görsel döndürebilir. Toplam sayıyı Oluşturma bölümünde seçin. Kelivo her seferinde bir görsel ister ve sonuçları gruplar.';
 
   @override
   String get creationReferenceLimit => 'Referans görseller';
@@ -20348,6 +20404,14 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tokenUsageRequestsHint =>
       'İstek sayısı yalnızca birden fazla istek içeren yanıtlarda görünür.';
+
+  @override
+  String get tokenUsageEnglishFooter =>
+      'Token kullanım satırı için İngilizce kullan';
+
+  @override
+  String get tokenUsageEnglishFooterHint =>
+      'Yalnızca her yanıtın altındaki kullanım satırı değişir. Ayrıntılar yine uygulama dilini kullanır.';
 
   @override
   String get tokenUsageMultiRequest => 'Birden fazla istek içeren yanıtlar';

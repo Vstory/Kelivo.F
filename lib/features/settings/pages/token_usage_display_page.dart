@@ -168,6 +168,13 @@ class TokenUsageDisplayPage extends StatelessWidget {
                 ],
               ),
               note(l.tokenUsageRequestsHint),
+              const SizedBox(height: 14),
+              toggle(
+                l.tokenUsageEnglishFooter,
+                s.useEnglishTokenFooter,
+                s.setUseEnglishTokenFooter,
+              ),
+              note(l.tokenUsageEnglishFooterHint),
               heading(l.tokenUsageDetails),
               toggle(
                 l.tokenUsageShowConversationCost,
@@ -202,7 +209,7 @@ class _ItemRow extends StatelessWidget {
     final label = item.label(l);
     final example = TokenUsagePreview.data.inlineValue(
       item,
-      l,
+      tokenFooterLocalizations(l, useEnglish: s.useEnglishTokenFooter),
       TokenUsagePreview.data.turn,
       TokenUsagePreview.price,
     )!;

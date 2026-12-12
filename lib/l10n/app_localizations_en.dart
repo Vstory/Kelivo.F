@@ -4466,6 +4466,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelSpecFormPricingCacheWrite => 'Cache write';
 
   @override
+  String get modelSpecFormAddPriceTier => 'Add pricing tier';
+
+  @override
+  String get modelSpecFormRemovePriceTier => 'Remove pricing tier';
+
+  @override
+  String get modelSpecFormTierThreshold => 'Input over (tokens)';
+
+  @override
+  String get modelSpecFormTierHint =>
+      'Each request uses the prices for the highest threshold it exceeds. Input includes cache reads and writes. Leave cache prices blank to estimate them from this tier’s input price.';
+
+  @override
+  String get modelSpecFormInvalidPriceTier =>
+      'Use a different positive whole number for each threshold. Enter non-negative input and output prices for every tier, including the base price.';
+
+  @override
+  String get tokenUsagePriceTier => 'Pricing tier';
+
+  @override
+  String get tokenUsageBaseTier => 'Base';
+
+  @override
   String get modelSpecFormCurrency => 'Currency';
 
   @override
@@ -6559,6 +6582,31 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ttsServicesVolcengineApiKeyLabel => 'Doubao Speech API Key';
+
+  @override
+  String ttsServicesVolcengineVoice(String voice) {
+    String _temp0 = intl.Intl.selectLogic(voice, {
+      'tuanzi': 'Tuanzi',
+      'xiaotian': 'Xiaotian',
+      'yunzhou': 'Yunzhou',
+      'marcus': 'Marcus',
+      'vivi': 'Vivi',
+      'xiaohe': 'Xiaohe',
+      'other': 'Custom',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ttsServicesBaseUrlInvalid =>
+      'Enter an HTTP or HTTPS base URL without credentials or a fragment.';
+
+  @override
+  String get ttsServicesVoiceIdInvalid =>
+      'Enter a valid voice ID for the selected model.';
 
   @override
   String get ttsServicesFieldVoiceIdLabel => 'Voice ID';
@@ -18953,6 +19001,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use multiples of 16, up to 3840 px per side and 8,294,400 pixels total. The ratio must be between 1:3 and 3:1. Still images need at least 655,360 pixels.';
 
   @override
+  String get creationInvalidImageDimensions =>
+      'Enter two positive whole numbers for width and height, e.g. 1536×864.';
+
+  @override
   String get creationExtraHighQuality => 'Extra high';
 
   @override
@@ -19027,6 +19079,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get creationMaxPerRequestHelp =>
       'Larger batches are split into multiple requests and kept in one group.';
+
+  @override
+  String get creationGeminiCountHelp =>
+      'Gemini may return a different number of images than requested. Choose the total in Creation. Kelivo requests one image at a time and groups the results.';
 
   @override
   String get creationReferenceLimit => 'Reference images';
@@ -20235,6 +20291,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tokenUsageRequestsHint =>
       'Request count appears only for replies with multiple requests.';
+
+  @override
+  String get tokenUsageEnglishFooter => 'Use English for the token usage line';
+
+  @override
+  String get tokenUsageEnglishFooterHint =>
+      'Only the usage line below each reply changes. Details still use the app language.';
 
   @override
   String get tokenUsageMultiRequest => 'Replies with multiple requests';

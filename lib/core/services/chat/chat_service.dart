@@ -5236,6 +5236,7 @@ class ChatService extends ChangeNotifier {
         reasoningTokens: message.reasoningTokens,
         cacheWriteTokens: message.cacheWriteTokens,
         finishUsage: message.finishUsage,
+        requestUsages: message.requestUsages,
         requestCount: message.requestCount,
       );
       await addMessageDirectly(targetConversationId, forked);
