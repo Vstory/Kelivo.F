@@ -4507,7 +4507,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get modelSpecFormMaxOutput => 'Макс. вывод';
 
   @override
-  String get modelSpecFormPricingSection => 'Цены / 1M';
+  String get modelSpecFormPricingSection => 'Цены';
+
+  @override
+  String get modelSpecFormPerRequestHint =>
+      'Каждый запрос к модели стоит одинаково. Ответ с использованием инструментов может потребовать нескольких запросов.';
 
   @override
   String get modelSpecFormPricingInput => 'Ввод';
@@ -4789,6 +4793,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       'Начните общаться сразу: 20 бесплатных попыток, без регистрации и API-ключа. Месячные тарифы на официальном сайте предлагают неограниченные чаты без учёта кредитов. Зарегистрируйтесь и отмечайтесь ежедневно, чтобы получать бесплатные кредиты. Доступны популярные модели, включая Rumeng (入梦), DeepSeek, Gemini и Claude, для общения, творческого письма и повседневных бесед.';
+
+  @override
+  String get providerSponsorLaysoAiDescription =>
+      'Один API-ключ для Claude, GPT, Gemini, DeepSeek, Grok, Codex и других. LAYSO AI полностью совместим с OpenAI API и использует умную маршрутизацию для подключения к Kelivo и другим AI-клиентам. Оплата по мере использования без подписки. Некоторые модели стоят менее 10% официальной цены. Зарегистрируйтесь и получите 1🍪. Когда друг регистрируется по вашей ссылке-приглашению, вы оба получаете по 1🍪, а вы получаете комиссию с каждого его пополнения.';
 
   @override
   String get providerSponsorX6AiDescription =>
@@ -20655,6 +20663,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateWhatsNew => 'Что изменилось';
 
   @override
+  String get appUpdateNotesAction => 'Что нового';
+
+  @override
   String appUpdateNotes(String version) {
     return 'Что нового в Kelivo $version';
   }
@@ -21167,7 +21178,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appControlAskBody =>
-      'Удаление, замена учётных данных, смена адресов, локальные команды MCP, запланированные задачи и массовые изменения требуют подтверждения.';
+      'Удаление, замена учётных данных, изменение адресов, локальные команды MCP, запланированные задачи, повышение лимитов подзадач и массовые изменения требуют подтверждения.';
 
   @override
   String get appControlLimitsTitle => 'Вне его разрешений';
@@ -21279,6 +21290,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Изменение отменено, но чат не смог сохранить обновлённое состояние этого шага.';
 
   @override
+  String get toolApprovalFullAccessScope =>
+      'Одобряет ожидающие запросы для родительского чата и всех его подзадач.';
+
+  @override
+  String get appControlSubagentLimit =>
+      'Повышение этого лимита влияет на всех ассистентов и может увеличить расходы на использование.';
+
+  @override
   String get subagentDelegation => 'Делегирование';
 
   @override
@@ -21344,24 +21363,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subagentRounds => 'Запросов к модели на подзадачу';
 
   @override
-  String get subagentModelChoices => 'Доступные модели';
+  String get subagentModelChoices => 'Переопределения моделей';
 
   @override
   String get subagentModelChoicesHelp =>
-      'Основной ассистент может выбрать из ваших избранных по запросу.';
+      'Родительский ассистент может указывать только те модели, которые вы выбрали здесь. Если оставить поле пустым, общие субагенты используют текущую модель чата, а другие ассистенты — свои модели по умолчанию.';
 
   @override
   String subagentModelChoicesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count избранных',
-      many: '$count избранных',
-      few: '$count избранные',
-      one: '$count избранная',
+      other: '$count выбрано',
+      many: '$count выбрано',
+      few: '$count выбрано',
+      one: '$count выбрана',
+      zero: 'Не выбрано',
     );
     return '$_temp0';
   }
+
+  @override
+  String get modelSelectSheetClearSelection => 'Очистить';
+
+  @override
+  String get modelSelectSheetSelected => 'Выбрано';
 
   @override
   String get subagentPlanning => 'Разделение задачи';

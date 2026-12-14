@@ -4451,7 +4451,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelSpecFormMaxOutput => 'Max output';
 
   @override
-  String get modelSpecFormPricingSection => 'Pricing / 1M';
+  String get modelSpecFormPricingSection => 'Pricing';
+
+  @override
+  String get modelSpecFormPerRequestHint =>
+      'Each model request costs the same. A reply that uses tools may require several requests.';
 
   @override
   String get modelSpecFormPricingInput => 'Input';
@@ -4731,6 +4735,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get providerSponsorSeanAiDescription =>
       'Start chatting right away with 20 free trials, no signup or API key required. Monthly plans on the official website offer unlimited chats without tracking credits. Sign up and check in daily to earn free credits. Popular models including Rumeng (入梦), DeepSeek, Gemini, and Claude are available for companionship, creative writing, and everyday chat.';
+
+  @override
+  String get providerSponsorLaysoAiDescription =>
+      'Use one API key for Claude, GPT, Gemini, DeepSeek, Grok, Codex, and more. LAYSO AI is fully compatible with the OpenAI API and uses smart routing to connect to Kelivo and other AI clients. Pay as you go without a subscription. Select models cost less than 10% of the official price. Sign up to get 1🍪. When a friend signs up through your invite, you each get 1🍪, and you earn a commission every time they top up.';
 
   @override
   String get providerSponsorX6AiDescription =>
@@ -20266,6 +20274,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateWhatsNew => 'See what changed';
 
   @override
+  String get appUpdateNotesAction => 'What’s new';
+
+  @override
   String appUpdateNotes(String version) {
     return 'What’s new in Kelivo $version';
   }
@@ -20762,7 +20773,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appControlAskBody =>
-      'Deletes, replacing credentials, changing endpoints, local MCP commands, scheduled tasks, and bulk edits ask for approval.';
+      'Deletes, replacing credentials, changing endpoints, local MCP commands, scheduled tasks, higher subtask limits, and bulk edits ask for approval.';
 
   @override
   String get appControlLimitsTitle => 'Outside its permissions';
@@ -20870,6 +20881,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The change was undone, but the chat could not save the updated step.';
 
   @override
+  String get toolApprovalFullAccessScope =>
+      'Approves pending requests for the parent chat and all its subtasks.';
+
+  @override
+  String get appControlSubagentLimit =>
+      'Raising this limit affects all assistants and may increase usage costs.';
+
+  @override
   String get subagentDelegation => 'Delegation';
 
   @override
@@ -20933,22 +20952,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subagentRounds => 'Model requests per subtask';
 
   @override
-  String get subagentModelChoices => 'Available models';
+  String get subagentModelChoices => 'Model overrides';
 
   @override
   String get subagentModelChoicesHelp =>
-      'The parent assistant can choose from your favorites on request.';
+      'The parent assistant can only specify models you select here. If you leave this empty, general subagents use the current chat model and other assistants use their own default.';
 
   @override
   String subagentModelChoicesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count favorites',
-      one: '1 favorite',
+      other: '$count selected',
+      zero: 'None',
     );
     return '$_temp0';
   }
+
+  @override
+  String get modelSelectSheetClearSelection => 'Clear';
+
+  @override
+  String get modelSelectSheetSelected => 'Selected';
 
   @override
   String get subagentPlanning => 'Splitting the task';
