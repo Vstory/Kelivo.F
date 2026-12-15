@@ -6813,6 +6813,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ttsServicesVolcengineApiKeyLabel => 'API-ключ Doubao Speech';
 
   @override
+  String get ttsServicesVolcengineApiKeyHint => 'Только X-Api-Key';
+
+  @override
   String ttsServicesVolcengineVoice(String voice) {
     String _temp0 = intl.Intl.selectLogic(voice, {
       'tuanzi': 'Туаньцзы',
@@ -19526,6 +19529,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get creationQuality => 'Качество';
 
   @override
+  String get creationStandardQuality => 'Стандартное';
+
+  @override
+  String get creationHdQuality => 'HD';
+
+  @override
   String get creationLowQuality => 'Низкое';
 
   @override
@@ -19567,6 +19576,20 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get creationMaxPerRequestHelp =>
       'Большие пакеты разбиваются на несколько запросов и объединяются в одну группу.';
+
+  @override
+  String get creationSplitLayers => 'Разделить на слои';
+
+  @override
+  String get creationLayerCount => 'Целевое число слоёв';
+
+  @override
+  String get creationLayerHelp =>
+      'Добавьте одно референсное изображение. Модель вернёт фон и прозрачные PNG-слои за один запрос. Фактическое число слоёв может отличаться, и каждый слой может тарифицироваться отдельно.';
+
+  @override
+  String get creationLayerPrompt =>
+      'Необязательно: опишите, какие элементы нужно разделить';
 
   @override
   String get creationGeminiCountHelp =>
@@ -20058,6 +20081,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get creationLocalToolTitle => 'Генерация изображений';
+
+  @override
+  String get creationToolDefaultsHelp =>
+      'Эти значения по умолчанию применяются к этому ассистенту и модели изображений. Чтобы переопределить их для одного запроса, укажите другие настройки в чате.';
 
   @override
   String get creationLocalToolHelp =>
@@ -21325,6 +21352,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subagentRoster => 'Доступные субагенты';
 
   @override
+  String get subagentRosterEmpty =>
+      'Выберите хотя бы одного субагента для делегирования задач.';
+
+  @override
   String get subagentGeneral => 'Универсальный субагент';
 
   @override
@@ -21360,7 +21391,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subagentConcurrency => 'Одновременные подзадачи';
 
   @override
-  String get subagentRounds => 'Запросов к модели на подзадачу';
+  String get subagentRounds => 'Запросов модели за запуск';
+
+  @override
+  String get subagentRoundsHelp =>
+      'В многораундовых задачах последний запрос зарезервирован для отчёта. При достижении лимита главный ассистент может один раз продолжить задачу с новым лимитом запросов.';
 
   @override
   String get subagentModelChoices => 'Переопределения моделей';
@@ -21446,7 +21481,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subagentStop => 'Остановить подзадачу';
 
   @override
-  String get subagentContinue => 'Продолжить подзадачу';
+  String get subagentContinue => 'Продолжить и отчитаться главному ассистенту';
 
   @override
   String get subagentFollowUp => 'Задать уточняющий вопрос';
@@ -21491,7 +21526,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subagentContinuePrompt =>
-      'Продолжи поставленную задачу с учётом уже проделанной работы и верни свой вывод.';
+      'Продолжи назначенную задачу с текущего места и верни свой вывод.';
 
   @override
   String get subagentUsagePurpose => 'Подзадача';
