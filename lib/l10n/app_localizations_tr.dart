@@ -2705,6 +2705,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get messageMoreSheetRenderWebView => 'Web Görünümünde İşle';
 
   @override
+  String get messageMoreSheetRegenerateSpeech => 'Konuşmayı Yeniden Oluştur';
+
+  @override
+  String get ttsNoReadableText => 'Bu yanıtta sesli okunacak metin yok.';
+
+  @override
   String get messageMoreSheetNotImplemented => 'Henüz uygulanmadı';
 
   @override
@@ -6951,6 +6957,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Oluşturulmuş ağ sesini TTS hizmetine yeniden istek göndermeden tekrar oynat.';
 
   @override
+  String get ttsSettingsRegenerateSpeechTitle =>
+      '“Konuşmayı Yeniden Oluştur”u Göster';
+
+  @override
+  String get ttsSettingsRegenerateSpeechDescription =>
+      'Bu eylemi asistan yanıtlarının menüsüne ekler. Konuşmayı yeniden oluşturmak TTS hizmetinden yeni ses ister ve ücretlere yol açabilir.';
+
+  @override
   String get ttsSettingsTextSelectionSection => 'Metin Seçimi';
 
   @override
@@ -7006,6 +7020,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ttsFloatingReplayTooltip => 'Tekrar oynat';
+
+  @override
+  String get ttsFloatingInterrupted =>
+      'Sesli okuma durdu. Bu bölümden devam etmek için ‘Yeniden dene’ye dokunun.';
 
   @override
   String get ttsFloatingRewind15Tooltip => '15 saniye geri';
@@ -7578,6 +7596,48 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get assistantEditLocalToolCalendarCreateSubtitle =>
       'Onayınızla bu cihazda takvim etkinlikleri oluşturur, takvim izni gerektirir.';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateTitle => 'Etkinliği Düzenle';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateSubtitle =>
+      'Takvim erişimiyle tek seferlik etkinlikleri düzenleyin. Tam Erişim otomatik düzenlemelere izin verir.';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteTitle => 'Etkinliği Sil';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteSubtitle =>
+      'Takvim erişimiyle tek seferlik etkinlikleri silin. Her silmeyi siz onaylamalısınız.';
+
+  @override
+  String get calendarApprovalTitle => 'Başlık';
+
+  @override
+  String get calendarApprovalDescription => 'Notlar';
+
+  @override
+  String get calendarApprovalLocation => 'Konum';
+
+  @override
+  String get calendarApprovalStart => 'Başlangıç';
+
+  @override
+  String get calendarApprovalEnd => 'Bitiş';
+
+  @override
+  String get calendarApprovalAllDay => 'Tüm gün';
+
+  @override
+  String get calendarApprovalTimed => 'Belirli saatli';
+
+  @override
+  String get calendarApprovalReminders =>
+      'Hatırlatıcılar (başlangıçtan kaç dakika önce)';
+
+  @override
+  String get calendarApprovalEndExclusive => 'Bitiş tarihi hariç';
 
   @override
   String get assistantEditLocalToolLocationTitle => 'Mevcut Konum';
@@ -21109,7 +21169,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get toolApprovalFullAccessScope =>
-      'Üst sohbet ve tüm alt görevleri için bekleyen istekleri onaylar.';
+      'Takvim silmeleri hariç, ana sohbet ve alt görevlerindeki bekleyen istekleri onaylar.';
 
   @override
   String get appControlSubagentLimit =>

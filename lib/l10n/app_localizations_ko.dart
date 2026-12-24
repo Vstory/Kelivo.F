@@ -2618,6 +2618,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get messageMoreSheetRenderWebView => '웹 뷰로 렌더링';
 
   @override
+  String get messageMoreSheetRegenerateSpeech => '음성 다시 생성';
+
+  @override
+  String get ttsNoReadableText => '이 답변에는 소리 내어 읽을 텍스트가 없습니다.';
+
+  @override
   String get messageMoreSheetNotImplemented => '아직 구현되지 않음';
 
   @override
@@ -6686,6 +6692,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '생성된 네트워크 오디오를 다시 요청하지 않고 재생합니다.';
 
   @override
+  String get ttsSettingsRegenerateSpeechTitle => '“음성 다시 생성” 표시';
+
+  @override
+  String get ttsSettingsRegenerateSpeechDescription =>
+      '어시스턴트 답변 메뉴에 이 작업을 추가합니다. 음성을 다시 생성하면 TTS 서비스에 새 오디오를 요청하며 요금이 발생할 수 있습니다.';
+
+  @override
   String get ttsSettingsTextSelectionSection => '텍스트 선택';
 
   @override
@@ -6738,6 +6751,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ttsFloatingReplayTooltip => '다시 재생';
+
+  @override
+  String get ttsFloatingInterrupted =>
+      '낭독이 중단되었습니다. 이 부분부터 계속하려면 ‘다시 시도’를 탭하세요.';
 
   @override
   String get ttsFloatingRewind15Tooltip => '15초 뒤로';
@@ -7302,6 +7319,47 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get assistantEditLocalToolCalendarCreateSubtitle =>
       '확인 후 이 기기에 캘린더 일정을 만들며, 캘린더 권한이 필요합니다.';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateTitle => '일정 수정';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateSubtitle =>
+      '캘린더 접근 권한으로 일회성 일정을 수정합니다. 전체 접근을 켜면 자동으로 수정됩니다.';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteTitle => '일정 삭제';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteSubtitle =>
+      '캘린더 접근 권한으로 일회성 일정을 삭제합니다. 삭제할 때마다 확인해야 합니다.';
+
+  @override
+  String get calendarApprovalTitle => '제목';
+
+  @override
+  String get calendarApprovalDescription => '메모';
+
+  @override
+  String get calendarApprovalLocation => '위치';
+
+  @override
+  String get calendarApprovalStart => '시작';
+
+  @override
+  String get calendarApprovalEnd => '종료';
+
+  @override
+  String get calendarApprovalAllDay => '종일';
+
+  @override
+  String get calendarApprovalTimed => '시간 지정';
+
+  @override
+  String get calendarApprovalReminders => '알림(시작 전 분)';
+
+  @override
+  String get calendarApprovalEndExclusive => '종료일 제외';
 
   @override
   String get assistantEditLocalToolLocationTitle => '현재 위치';
@@ -20324,7 +20382,8 @@ class AppLocalizationsKo extends AppLocalizations {
       '변경 사항은 실행 취소되었지만, 채팅에서 업데이트된 단계를 저장하지 못했습니다.';
 
   @override
-  String get toolApprovalFullAccessScope => '상위 대화와 모든 하위 작업의 대기 중인 요청을 승인합니다.';
+  String get toolApprovalFullAccessScope =>
+      '일정 삭제를 제외하고 상위 대화와 모든 하위 작업의 대기 중인 요청이 승인됩니다.';
 
   @override
   String get appControlSubagentLimit =>

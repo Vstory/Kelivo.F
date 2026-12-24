@@ -2681,6 +2681,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageMoreSheetRenderWebView => 'Render Web View';
 
   @override
+  String get messageMoreSheetRegenerateSpeech => 'Regenerate Speech';
+
+  @override
+  String get ttsNoReadableText =>
+      'There’s no text to read aloud in this reply.';
+
+  @override
   String get messageMoreSheetNotImplemented => 'Not yet implemented';
 
   @override
@@ -6885,6 +6892,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Replay generated network audio without requesting the TTS service again.';
 
   @override
+  String get ttsSettingsRegenerateSpeechTitle => 'Show “Regenerate Speech”';
+
+  @override
+  String get ttsSettingsRegenerateSpeechDescription =>
+      'Add this action to the menu on assistant replies. Regenerating speech requests new audio from the TTS service and may incur charges.';
+
+  @override
   String get ttsSettingsTextSelectionSection => 'Text Selection';
 
   @override
@@ -6938,6 +6952,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ttsFloatingReplayTooltip => 'Replay';
+
+  @override
+  String get ttsFloatingInterrupted =>
+      'Read-aloud stopped. Tap Retry to continue from this section.';
 
   @override
   String get ttsFloatingRewind15Tooltip => 'Back 15 seconds';
@@ -7508,6 +7526,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantEditLocalToolCalendarCreateSubtitle =>
       'Create calendar events on this device with your confirmation, requires the calendar permission.';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateTitle => 'Edit Event';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateSubtitle =>
+      'Edit one-time events with calendar access. Full Access allows automatic edits.';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteTitle => 'Delete Event';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteSubtitle =>
+      'Delete one-time events with calendar access. You must confirm each deletion.';
+
+  @override
+  String get calendarApprovalTitle => 'Title';
+
+  @override
+  String get calendarApprovalDescription => 'Notes';
+
+  @override
+  String get calendarApprovalLocation => 'Location';
+
+  @override
+  String get calendarApprovalStart => 'Start';
+
+  @override
+  String get calendarApprovalEnd => 'End';
+
+  @override
+  String get calendarApprovalAllDay => 'All day';
+
+  @override
+  String get calendarApprovalTimed => 'Timed';
+
+  @override
+  String get calendarApprovalReminders => 'Reminders (minutes before start)';
+
+  @override
+  String get calendarApprovalEndExclusive => 'End date excluded';
 
   @override
   String get assistantEditLocalToolLocationTitle => 'Current Location';
@@ -20991,7 +21050,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolApprovalFullAccessScope =>
-      'Approves pending requests for the parent chat and all its subtasks.';
+      'Approves pending requests in the parent chat and its subtasks, except calendar deletions.';
 
   @override
   String get appControlSubagentLimit =>
