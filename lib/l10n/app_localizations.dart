@@ -4930,6 +4930,18 @@ abstract class AppLocalizations {
   /// **'Render Web View'**
   String get messageMoreSheetRenderWebView;
 
+  /// Action in an assistant reply’s More menu on desktop and mobile. Generate new audio for this reply with the selected network TTS service, replacing its cached speech without changing the reply text.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate Speech'**
+  String get messageMoreSheetRegenerateSpeech;
+
+  /// Brief notice after choosing Regenerate Speech on an assistant reply with no speakable text after text selection and Markdown cleanup, such as a code-only reply. No TTS request was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s no text to read aloud in this reply.'**
+  String get ttsNoReadableText;
+
   /// Placeholder status text indicating a feature is not yet available.
   ///
   /// In en, this message translates to:
@@ -12379,6 +12391,18 @@ abstract class AppLocalizations {
   /// **'Replay generated network audio without requesting the TTS service again.'**
   String get ttsSettingsCacheReplayDescription;
 
+  /// Switch under Reuse Audio for Replay in TTS playback settings. It controls whether the message menu shows the action named by messageMoreSheetRegenerateSpeech. Use the same action label in quotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show “Regenerate Speech”'**
+  String get ttsSettingsRegenerateSpeechTitle;
+
+  /// Subtitle for the Show Regenerate Speech switch in TTS settings. The switch adds an action to assistant reply menus. Only using the action requests fresh network speech and may cost money.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this action to the menu on assistant replies. Regenerating speech requests new audio from the TTS service and may incur charges.'**
+  String get ttsSettingsRegenerateSpeechDescription;
+
   /// Section header for settings controlling which parts of a reply are spoken.
   ///
   /// In en, this message translates to:
@@ -12474,6 +12498,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replay'**
   String get ttsFloatingReplayTooltip;
+
+  /// Warning shown when network text-to-speech playback fails. The Retry button on the floating player restarts the interrupted section of the message. No placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-aloud stopped. Tap Retry to continue from this section.'**
+  String get ttsFloatingInterrupted;
 
   /// Tooltip for the floating player's rewind button, seeking back 15 seconds.
   ///
@@ -13494,6 +13524,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create calendar events on this device with your confirmation, requires the calendar permission.'**
   String get assistantEditLocalToolCalendarCreateSubtitle;
+
+  /// Name of the assistant local tool for editing one calendar event, also shown in the chat approval card.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Event'**
+  String get assistantEditLocalToolCalendarUpdateTitle;
+
+  /// Assistant local tools row explaining the calendar permission, non-recurring scope, and automatic edits under Full Access.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit one-time events with calendar access. Full Access allows automatic edits.'**
+  String get assistantEditLocalToolCalendarUpdateSubtitle;
+
+  /// Name of the assistant local tool for deleting one calendar event, also shown in the chat approval card.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Event'**
+  String get assistantEditLocalToolCalendarDeleteTitle;
+
+  /// Assistant local tools row explaining that deleting a non-recurring calendar event always requires individual confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete one-time events with calendar access. You must confirm each deletion.'**
+  String get assistantEditLocalToolCalendarDeleteSubtitle;
+
+  /// Chat approval for editing a calendar event. Label for the old and new event titles.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get calendarApprovalTitle;
+
+  /// Chat approval for editing a calendar event. Label for the event notes that will change.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get calendarApprovalDescription;
+
+  /// Chat approval for editing a calendar event. Label for the old and new event locations.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get calendarApprovalLocation;
+
+  /// Chat approval for editing a calendar event. Label for the start date or time.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get calendarApprovalStart;
+
+  /// Chat approval for editing a calendar event. Label for the end date or time.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get calendarApprovalEnd;
+
+  /// Chat calendar approval. A date range without specific times, as opposed to a timed event.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get calendarApprovalAllDay;
+
+  /// Chat calendar approval. An event with specific times, as opposed to an all-day event.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed'**
+  String get calendarApprovalTimed;
+
+  /// Chat approval for editing a calendar event. Labels a list of reminder offsets in minutes before the event. Zero means at the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders (minutes before start)'**
+  String get calendarApprovalReminders;
+
+  /// Chat approval for an all-day calendar event. The displayed end date is the first day outside the event.
+  ///
+  /// In en, this message translates to:
+  /// **'End date excluded'**
+  String get calendarApprovalEndExclusive;
 
   /// Title of the Current Location local tool row in local tools settings; also the tool's display name in chat.
   ///
@@ -36209,10 +36317,10 @@ abstract class AppLocalizations {
   /// **'The change was undone, but the chat could not save the updated step.'**
   String get appControlUndoHistoryFailed;
 
-  /// Subtitle for full access in the tool approval and chat permissions menus. Switching also approves pending calls in the parent chat and all of its delegated subtasks.
+  /// Subtitle for full access in the tool approval and chat permissions menus. Switching also approves ordinary pending calls in the parent chat and its subtasks. Calendar deletions still need individual approval.
   ///
   /// In en, this message translates to:
-  /// **'Approves pending requests for the parent chat and all its subtasks.'**
+  /// **'Approves pending requests in the parent chat and its subtasks, except calendar deletions.'**
   String get toolApprovalFullAccessScope;
 
   /// Warning on the app control approval card when increasing the shared number of parallel subtasks or requests per subtask.

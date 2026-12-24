@@ -2726,6 +2726,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get messageMoreSheetRenderWebView => 'Отобразить веб-представление';
 
   @override
+  String get messageMoreSheetRegenerateSpeech => 'Создать речь заново';
+
+  @override
+  String get ttsNoReadableText => 'В этом ответе нет текста для озвучивания.';
+
+  @override
   String get messageMoreSheetNotImplemented => 'Пока не реализовано';
 
   @override
@@ -6987,6 +6993,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Повторно воспроизводить созданное сетевое аудио без нового запроса к сервису TTS.';
 
   @override
+  String get ttsSettingsRegenerateSpeechTitle =>
+      'Показывать «Создать речь заново»';
+
+  @override
+  String get ttsSettingsRegenerateSpeechDescription =>
+      'Добавляет это действие в меню ответов ассистента. При создании речи заново выполняется новый запрос к сервису TTS, что может повлечь расходы.';
+
+  @override
   String get ttsSettingsTextSelectionSection => 'Выбор текста';
 
   @override
@@ -7042,6 +7056,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ttsFloatingReplayTooltip => 'Повторить';
+
+  @override
+  String get ttsFloatingInterrupted =>
+      'Чтение вслух остановлено. Нажмите «Повторить», чтобы продолжить с этого раздела.';
 
   @override
   String get ttsFloatingRewind15Tooltip => 'Назад на 15 секунд';
@@ -7620,6 +7638,47 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get assistantEditLocalToolCalendarCreateSubtitle =>
       'Создание событий календаря на этом устройстве после вашего подтверждения, требуется разрешение на календарь.';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateTitle => 'Изменить событие';
+
+  @override
+  String get assistantEditLocalToolCalendarUpdateSubtitle =>
+      'Изменение разовых событий при доступе к календарю. Полный доступ позволяет изменять автоматически.';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteTitle => 'Удалить событие';
+
+  @override
+  String get assistantEditLocalToolCalendarDeleteSubtitle =>
+      'Удаление разовых событий при доступе к календарю. Каждое удаление требует вашего подтверждения.';
+
+  @override
+  String get calendarApprovalTitle => 'Название';
+
+  @override
+  String get calendarApprovalDescription => 'Заметки';
+
+  @override
+  String get calendarApprovalLocation => 'Место';
+
+  @override
+  String get calendarApprovalStart => 'Начало';
+
+  @override
+  String get calendarApprovalEnd => 'Окончание';
+
+  @override
+  String get calendarApprovalAllDay => 'Весь день';
+
+  @override
+  String get calendarApprovalTimed => 'С указанием времени';
+
+  @override
+  String get calendarApprovalReminders => 'Напоминания (минут до начала)';
+
+  @override
+  String get calendarApprovalEndExclusive => 'Дата окончания не включается';
 
   @override
   String get assistantEditLocalToolLocationTitle => 'Текущее местоположение';
@@ -21406,7 +21465,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get toolApprovalFullAccessScope =>
-      'Одобряет ожидающие запросы для родительского чата и всех его подзадач.';
+      'Одобряет ожидающие запросы в родительском чате и его подзадачах, кроме удаления событий календаря.';
 
   @override
   String get appControlSubagentLimit =>
