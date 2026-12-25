@@ -66,8 +66,8 @@ env:
   EXPECTED_CERT_SHA256: '8D1B6022D3E3BB837A3BA1870E0EEAC8650F9470B8287EDF549DACEC9E9E2A64'
   FLUTTER_VERSION: '3.47.6'
   JAVA_VERSION: '17'
-  # 与 build-ci-release.yml 同源：versionCode = 基数 + 运行序号，两处递增共用一套编号
-  CI_VERSION_CODE_BASE: '5000'
+  # 与 build-ci-release.yml 同源：versionCode = 基数 + 提交总数 × 2，两处共用一套编号
+  CI_VERSION_CODE_BASE: '5010'
 
 jobs:
   # 矩阵不能按 inputs 过滤（job 级 if 拿不到 matrix 上下文），故先算出一份 include 列表

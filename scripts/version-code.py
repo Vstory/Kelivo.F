@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Android 的 versionCode 是 int32；Google Play 再收紧到 2100000000
 MAX_CODE = 2100000000
-DEFAULT_BASE = 5000
+DEFAULT_BASE = 5010
 
 
 def run(cmd: list[str]) -> str:
