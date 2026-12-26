@@ -4191,6 +4191,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelSpecFormAudioMode => 'Audio';
 
   @override
+  String modelSpecFormRelayAudioTitle(String host) {
+    return 'Send audio to $host?';
+  }
+
+  @override
+  String get modelSpecFormRelayAudioMessage =>
+      'When you use this model, audio attachments from the current message and chat history will be sent to this third-party provider. This experimental feature may not work and may cost extra. Enable it only if you trust the provider.';
+
+  @override
   String get modelSpecFormVideoMode => 'Video';
 
   @override
@@ -4498,6 +4507,148 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modelSpecFormInvalidPriceTier =>
       'Use a different positive whole number for each threshold. Enter non-negative input and output prices for every tier, including the base price.';
+
+  @override
+  String get timePricingTitle => 'Time-based pricing';
+
+  @override
+  String get timePricingEnabled => 'Enable time-based pricing';
+
+  @override
+  String timePricingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count periods',
+      one: '1 period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timePricingZone => 'Billing time zone';
+
+  @override
+  String get timePricingLocal => 'Device time zone';
+
+  @override
+  String get timePricingBeijing => 'Beijing';
+
+  @override
+  String get timePricingSearch => 'Search cities or time zones';
+
+  @override
+  String get timePricingPeriods => 'Pricing periods';
+
+  @override
+  String get timePricingAdd => 'Add period';
+
+  @override
+  String get timePricingEdit => 'Edit period';
+
+  @override
+  String get timePricingRemove => 'Delete period';
+
+  @override
+  String get timePricingRemoved => 'Period deleted';
+
+  @override
+  String get timePricingInactive =>
+      'All requests use the regular price. Turning this off keeps your periods.';
+
+  @override
+  String get timePricingHint =>
+      'The time each request is sent determines its rate. Outside these periods and on excluded dates, regular prices apply.';
+
+  @override
+  String get timePricingEmpty =>
+      'Add at least one period or turn off time-based pricing.';
+
+  @override
+  String get timePricingExcluded => 'Excluded dates';
+
+  @override
+  String get timePricingExcludeHint =>
+      'Select dates to charge the regular price all day, such as public holidays.';
+
+  @override
+  String timePricingDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timePricingStart => 'Start time';
+
+  @override
+  String get timePricingEnd => 'End time';
+
+  @override
+  String get timePricingNoZones => 'No matching time zones';
+
+  @override
+  String get timePricingNextDay => 'Next day';
+
+  @override
+  String get timePricingNightHint =>
+      'Choose the days on which the period starts. It ends the following day.';
+
+  @override
+  String get timePricingWeekdays => 'Mon–Fri';
+
+  @override
+  String get timePricingWeekend => 'Sat–Sun';
+
+  @override
+  String get timePricingFactor => 'Price multiplier';
+
+  @override
+  String get timePricingFactorHint =>
+      'Use 2 for twice the regular price or 0.5 for half price.';
+
+  @override
+  String get timePricingInvalidFactor => 'Enter a non-negative multiplier.';
+
+  @override
+  String get timePricingSelectDay => 'Select at least one day.';
+
+  @override
+  String get timePricingEqualTimes => 'Start and end times must differ.';
+
+  @override
+  String timePricingOverlap(String period) {
+    return 'Overlaps $period. Change the time or days.';
+  }
+
+  @override
+  String get timePricingPreview => 'Cost preview';
+
+  @override
+  String get timePricingTime => 'Request time';
+
+  @override
+  String get timePricingRegular => 'Regular price';
+
+  @override
+  String get timePricingMissing => 'Set a model price to preview the cost.';
+
+  @override
+  String timePricingSample(String input, String output) {
+    return '$input in · $output out';
+  }
+
+  @override
+  String get timePricingInvalidTokens =>
+      'Use whole, non-negative token counts. Cache hits cannot exceed input.';
+
+  @override
+  String get timePricingSampleHint =>
+      'This preview uses the model’s listed prices. It sends no requests and does not affect usage statistics.';
 
   @override
   String get tokenUsagePriceTier => 'Pricing tier';
@@ -5937,6 +6088,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get displaySettingsPageShowThinkingCardsSubtitle =>
       'When off, thinking-process cards are hidden in chat.';
+
+  @override
+  String get displaySettingsShowThinkingTranslation =>
+      'Show thinking translation button';
+
+  @override
+  String get displaySettingsThinkingTranslationHint =>
+      'Show a translate button after each thinking step. Only tapping it sends that step to the translation model.';
+
+  @override
+  String get reasoningTranslationStart => 'Translate this thinking step';
+
+  @override
+  String get reasoningTranslationCollapse => 'Hide translation';
+
+  @override
+  String get reasoningTranslationExpand => 'Show translation';
+
+  @override
+  String get reasoningTranslationRetry => 'Translate again';
 
   @override
   String get displaySettingsPageShowToolCardsTitle => 'Show Tool Cards';
@@ -9377,7 +9548,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldBookEntryKeywordsLabel => 'Keywords';
 
   @override
-  String get worldBookEntryKeywordsHint => 'Type a keyword and tap + to add.';
+  String get worldBookEntryKeywordsHint =>
+      'Separate keywords with commas, then press + or Enter to add them.';
+
+  @override
+  String get worldBookEntryRegexHint =>
+      'Press + or Enter to add one pattern. Commas stay in the pattern.';
 
   @override
   String get worldBookEntryKeywordInputHint => 'Type a keyword';
@@ -18972,6 +19148,82 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe what to create. Sending the first prompt starts a topic for the result and later edits.';
 
   @override
+  String get creationReferenceMedia => 'References';
+
+  @override
+  String get creationAddMedia => 'Add reference';
+
+  @override
+  String get creationReferenceVideo => 'Reference video';
+
+  @override
+  String get creationPickVideo => 'Choose video';
+
+  @override
+  String get creationUseVideo => 'Use as reference video';
+
+  @override
+  String get creationVideoLink => 'Video URL';
+
+  @override
+  String get creationVideoLinkOrAsset => 'Video URL or asset ID';
+
+  @override
+  String get creationVideoLinkHint =>
+      'Only sent to this provider. Enter the link again to retry.';
+
+  @override
+  String creationVideoReenter(int index) {
+    return 'Re-enter video $index';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return 'Up to $count videos · ${seconds}s total';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return 'MP4 or MOV, $min–${max}s per clip, up to $size MB each.';
+  }
+
+  @override
+  String get creationVideoUnsupported =>
+      'Remove the video or switch to a model that accepts it.';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return 'Input and output videos can total up to ${seconds}s.';
+  }
+
+  @override
+  String get creationReferenceMediaDrop => 'Drop to add references';
+
+  @override
+  String creationKeptMedia(int count) {
+    return '$count references kept';
+  }
+
+  @override
+  String get creationRecentVideos => 'Recent videos';
+
+  @override
+  String get creationMediaUse => 'Reference mode';
+
+  @override
+  String get creationVideoLinkRequired => 'Use a video URL for this model.';
+
+  @override
+  String get creationVideoLinkMissing => 'Video link not saved';
+
+  @override
+  String get creationRecentVideosEmpty => 'No recent videos';
+
+  @override
+  String get creationVideoDifferentProvider =>
+      'Remove the video link or switch back to the provider where you added it.';
+
+  @override
   String get creationAddReference => 'Add reference image';
 
   @override
@@ -19014,7 +19266,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationVideoReferenceLimitHelp =>
-      'Set to zero to hide reference image mode for this video model.';
+      'Set to zero to disable reference images for this video model.';
 
   @override
   String creationKeptImageCount(int count) {
@@ -21260,4 +21512,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subagentSend => 'Send instructions';
+
+  @override
+  String get chatArchiveTitle => 'Archived chats';
+
+  @override
+  String get chatArchiveAction => 'Archive';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Archived $count chats',
+      one: 'Archived 1 chat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => 'Auto-delete';
+
+  @override
+  String get chatArchiveForever => 'Keep forever';
+
+  @override
+  String chatArchivePeriod(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return 'On this device, chats will be permanently deleted $days days after you archive them. This includes chats restored from backups. Chats already past this limit will be deleted now.';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return 'Archived $date';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return 'Deletes $date';
+  }
+
+  @override
+  String get chatArchiveRestore => 'Restore';
+
+  @override
+  String get chatArchiveRestored => 'Chat restored';
+
+  @override
+  String get chatArchiveDelete => 'Delete permanently';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return 'Permanently delete “$title” and all its messages? This cannot be undone.';
+  }
+
+  @override
+  String get chatArchiveEmpty => 'No archived chats';
+
+  @override
+  String get chatArchiveFailed =>
+      'Could not update the archive. Please try again.';
+
+  @override
+  String get chatArchiveBusy =>
+      'Wait for the replies to finish before archiving these chats.';
+
+  @override
+  String get chatArchiveOpenHint =>
+      'Restore this chat in Settings → Archived chats to open it.';
 }

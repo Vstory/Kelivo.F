@@ -4246,6 +4246,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get modelSpecFormAudioMode => 'Аудио';
 
   @override
+  String modelSpecFormRelayAudioTitle(String host) {
+    return 'Отправлять аудио на $host?';
+  }
+
+  @override
+  String get modelSpecFormRelayAudioMessage =>
+      'При использовании этой модели аудиовложения из текущего сообщения и истории чата будут отправлены этому стороннему провайдеру. Эта экспериментальная функция может не работать и может привести к дополнительным расходам. Включайте её, только если доверяете провайдеру.';
+
+  @override
   String get modelSpecFormVideoMode => 'Видео';
 
   @override
@@ -4555,6 +4564,154 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get modelSpecFormInvalidPriceTier =>
       'Укажите разные положительные целые числа для каждого порога. Введите неотрицательные цены ввода и вывода для каждого уровня, включая базовую цену.';
+
+  @override
+  String get timePricingTitle => 'Цены по времени';
+
+  @override
+  String get timePricingEnabled => 'Включить цены по времени';
+
+  @override
+  String timePricingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count периода',
+      many: '$count периодов',
+      few: '$count периода',
+      one: '$count период',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timePricingZone => 'Часовой пояс тарификации';
+
+  @override
+  String get timePricingLocal => 'Часовой пояс устройства';
+
+  @override
+  String get timePricingBeijing => 'Пекин';
+
+  @override
+  String get timePricingSearch => 'Поиск городов или часовых поясов';
+
+  @override
+  String get timePricingPeriods => 'Периоды тарификации';
+
+  @override
+  String get timePricingAdd => 'Добавить период';
+
+  @override
+  String get timePricingEdit => 'Изменить период';
+
+  @override
+  String get timePricingRemove => 'Удалить период';
+
+  @override
+  String get timePricingRemoved => 'Период удалён';
+
+  @override
+  String get timePricingInactive =>
+      'Все запросы тарифицируются по обычной цене. При отключении периоды сохранятся.';
+
+  @override
+  String get timePricingHint =>
+      'Тариф определяется временем отправки каждого запроса. Вне этих периодов и в исключённые даты действуют обычные цены.';
+
+  @override
+  String get timePricingEmpty =>
+      'Добавьте хотя бы один период или отключите цены по времени.';
+
+  @override
+  String get timePricingExcluded => 'Исключённые даты';
+
+  @override
+  String get timePricingExcludeHint =>
+      'Выберите даты, в которые весь день действует обычная цена, например государственные праздники.';
+
+  @override
+  String timePricingDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timePricingStart => 'Время начала';
+
+  @override
+  String get timePricingEnd => 'Время окончания';
+
+  @override
+  String get timePricingNoZones => 'Нет подходящих часовых поясов';
+
+  @override
+  String get timePricingNextDay => 'Следующий день';
+
+  @override
+  String get timePricingNightHint =>
+      'Выберите дни, в которые начинается период. Он заканчивается на следующий день.';
+
+  @override
+  String get timePricingWeekdays => 'Пн–Пт';
+
+  @override
+  String get timePricingWeekend => 'Сб–Вс';
+
+  @override
+  String get timePricingFactor => 'Множитель цены';
+
+  @override
+  String get timePricingFactorHint =>
+      'Укажите 2 для двойной цены или 0.5 для половины цены.';
+
+  @override
+  String get timePricingInvalidFactor => 'Введите неотрицательный множитель.';
+
+  @override
+  String get timePricingSelectDay => 'Выберите хотя бы один день.';
+
+  @override
+  String get timePricingEqualTimes =>
+      'Время начала и окончания должно различаться.';
+
+  @override
+  String timePricingOverlap(String period) {
+    return 'Пересекается с $period. Измените время или дни.';
+  }
+
+  @override
+  String get timePricingPreview => 'Предварительный расчёт стоимости';
+
+  @override
+  String get timePricingTime => 'Время запроса';
+
+  @override
+  String get timePricingRegular => 'Обычная цена';
+
+  @override
+  String get timePricingMissing =>
+      'Задайте цену модели, чтобы рассчитать стоимость.';
+
+  @override
+  String timePricingSample(String input, String output) {
+    return 'Ввод $input · вывод $output';
+  }
+
+  @override
+  String get timePricingInvalidTokens =>
+      'Используйте целые неотрицательные значения токенов. Попадания в кэш не могут превышать объём ввода.';
+
+  @override
+  String get timePricingSampleHint =>
+      'Расчёт выполняется по указанным ценам модели. Запросы не отправляются, статистика использования не изменяется.';
 
   @override
   String get tokenUsagePriceTier => 'Ценовой уровень';
@@ -6019,6 +6176,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get displaySettingsPageShowThinkingCardsSubtitle =>
       'Если выключено, карточки рассуждений скрыты в чате.';
+
+  @override
+  String get displaySettingsShowThinkingTranslation =>
+      'Показывать кнопку перевода рассуждений';
+
+  @override
+  String get displaySettingsThinkingTranslationHint =>
+      'Показывать кнопку перевода после каждого шага рассуждения. Только при нажатии на неё этот шаг отправляется модели перевода.';
+
+  @override
+  String get reasoningTranslationStart => 'Перевести этот шаг рассуждения';
+
+  @override
+  String get reasoningTranslationCollapse => 'Скрыть перевод';
+
+  @override
+  String get reasoningTranslationExpand => 'Показать перевод';
+
+  @override
+  String get reasoningTranslationRetry => 'Перевести заново';
 
   @override
   String get displaySettingsPageShowToolCardsTitle =>
@@ -9519,7 +9696,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get worldBookEntryKeywordsHint =>
-      'Введите ключевое слово и нажмите +, чтобы добавить.';
+      'Разделяйте ключевые слова запятыми, затем нажмите + или Enter, чтобы добавить их.';
+
+  @override
+  String get worldBookEntryRegexHint =>
+      'Нажмите + или Enter, чтобы добавить один шаблон. Запятые остаются в шаблоне.';
 
   @override
   String get worldBookEntryKeywordInputHint => 'Введите ключевое слово';
@@ -19326,6 +19507,84 @@ class AppLocalizationsRu extends AppLocalizations {
       'Опишите, что нужно создать. Отправка первого запроса создаст тему для результата и последующих правок.';
 
   @override
+  String get creationReferenceMedia => 'Референсы';
+
+  @override
+  String get creationAddMedia => 'Добавить референс';
+
+  @override
+  String get creationReferenceVideo => 'Референсное видео';
+
+  @override
+  String get creationPickVideo => 'Выбрать видео';
+
+  @override
+  String get creationUseVideo => 'Использовать как референсное видео';
+
+  @override
+  String get creationVideoLink => 'Ссылка на видео';
+
+  @override
+  String get creationVideoLinkOrAsset => 'Ссылка на видео или ID ресурса';
+
+  @override
+  String get creationVideoLinkHint =>
+      'Отправляется только этому провайдеру. Введите ссылку снова, чтобы повторить попытку.';
+
+  @override
+  String creationVideoReenter(int index) {
+    return 'Повторно введите ссылку на видео $index';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return 'До $count видео · всего $seconds с';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return 'MP4 или MOV, $min–$max с на клип, до $size МБ каждый.';
+  }
+
+  @override
+  String get creationVideoUnsupported =>
+      'Удалите видео или переключитесь на модель, которая его поддерживает.';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return 'Входные и выходные видео могут суммарно длиться до $seconds с.';
+  }
+
+  @override
+  String get creationReferenceMediaDrop =>
+      'Отпустите, чтобы добавить референсы';
+
+  @override
+  String creationKeptMedia(int count) {
+    return 'Сохранено референсов: $count';
+  }
+
+  @override
+  String get creationRecentVideos => 'Недавние видео';
+
+  @override
+  String get creationMediaUse => 'Режим референса';
+
+  @override
+  String get creationVideoLinkRequired =>
+      'Для этой модели используйте URL видео.';
+
+  @override
+  String get creationVideoLinkMissing => 'Ссылка на видео не сохранена';
+
+  @override
+  String get creationRecentVideosEmpty => 'Нет недавних видео';
+
+  @override
+  String get creationVideoDifferentProvider =>
+      'Удалите ссылку на видео или вернитесь к провайдеру, у которого вы её добавили.';
+
+  @override
   String get creationAddReference => 'Добавить референсное изображение';
 
   @override
@@ -19368,7 +19627,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get creationVideoReferenceLimitHelp =>
-      'Установите 0, чтобы скрыть режим референсных изображений для этой видеомодели.';
+      'Установите значение 0, чтобы отключить референсные изображения для этой видеомодели.';
 
   @override
   String creationKeptImageCount(int count) {
@@ -21685,4 +21944,86 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subagentSend => 'Отправить инструкции';
+
+  @override
+  String get chatArchiveTitle => 'Архив чатов';
+
+  @override
+  String get chatArchiveAction => 'В архив';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'В архив добавлено $count чата',
+      many: 'В архив добавлено $count чатов',
+      few: 'В архив добавлено $count чата',
+      one: 'В архив добавлен $count чат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => 'Автоудаление';
+
+  @override
+  String get chatArchiveForever => 'Хранить всегда';
+
+  @override
+  String chatArchivePeriod(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return 'На этом устройстве чаты будут безвозвратно удалены через $days дн. после архивации. Это касается и чатов, восстановленных из резервных копий. Чаты, у которых этот срок уже истёк, будут удалены сейчас.';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return 'В архиве с $date';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return 'Удаление $date';
+  }
+
+  @override
+  String get chatArchiveRestore => 'Восстановить';
+
+  @override
+  String get chatArchiveRestored => 'Чат восстановлен';
+
+  @override
+  String get chatArchiveDelete => 'Удалить навсегда';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return 'Безвозвратно удалить «$title» и все его сообщения? Это действие нельзя отменить.';
+  }
+
+  @override
+  String get chatArchiveEmpty => 'Нет архивных чатов';
+
+  @override
+  String get chatArchiveFailed =>
+      'Не удалось обновить архив. Попробуйте ещё раз.';
+
+  @override
+  String get chatArchiveBusy =>
+      'Дождитесь завершения ответов, прежде чем архивировать эти чаты.';
+
+  @override
+  String get chatArchiveOpenHint =>
+      'Восстановите этот чат в разделе «Настройки → Архивные чаты», чтобы открыть его.';
 }

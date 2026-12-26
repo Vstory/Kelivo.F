@@ -4083,6 +4083,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modelSpecFormAudioMode => '오디오';
 
   @override
+  String modelSpecFormRelayAudioTitle(String host) {
+    return '$host(으)로 오디오를 보낼까요?';
+  }
+
+  @override
+  String get modelSpecFormRelayAudioMessage =>
+      '이 모델을 사용하면 현재 메시지와 채팅 기록의 오디오 첨부 파일이 이 타사 공급자에게 전송됩니다. 이 실험적 기능은 작동하지 않을 수 있으며 추가 비용이 발생할 수 있습니다. 공급자를 신뢰하는 경우에만 활성화하세요.';
+
+  @override
   String get modelSpecFormVideoMode => '비디오';
 
   @override
@@ -4384,6 +4393,143 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get modelSpecFormInvalidPriceTier =>
       '각 임계값에는 서로 다른 양의 정수를 사용하세요. 기본 가격을 포함한 모든 구간에 음수가 아닌 입력 및 출력 가격을 입력하세요.';
+
+  @override
+  String get timePricingTitle => '시간대별 가격';
+
+  @override
+  String get timePricingEnabled => '시간대별 가격 사용';
+
+  @override
+  String timePricingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 시간대',
+      one: '1개 시간대',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timePricingZone => '청구 시간대';
+
+  @override
+  String get timePricingLocal => '기기 시간대';
+
+  @override
+  String get timePricingBeijing => '베이징';
+
+  @override
+  String get timePricingSearch => '도시 또는 시간대 검색';
+
+  @override
+  String get timePricingPeriods => '가격 시간대';
+
+  @override
+  String get timePricingAdd => '시간대 추가';
+
+  @override
+  String get timePricingEdit => '시간대 편집';
+
+  @override
+  String get timePricingRemove => '시간대 삭제';
+
+  @override
+  String get timePricingRemoved => '시간대가 삭제되었습니다';
+
+  @override
+  String get timePricingInactive => '모든 요청에 일반 가격이 적용됩니다. 끄더라도 설정한 시간대는 유지됩니다.';
+
+  @override
+  String get timePricingHint =>
+      '각 요청이 전송된 시각을 기준으로 가격이 결정됩니다. 시간대 외와 제외 날짜에는 일반 가격이 적용됩니다.';
+
+  @override
+  String get timePricingEmpty => '시간대를 하나 이상 추가하거나 시간대별 가격을 끄세요.';
+
+  @override
+  String get timePricingExcluded => '제외 날짜';
+
+  @override
+  String get timePricingExcludeHint => '공휴일처럼 하루 종일 일반 가격을 적용할 날짜를 선택하세요.';
+
+  @override
+  String timePricingDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+      one: '1일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timePricingStart => '시작 시간';
+
+  @override
+  String get timePricingEnd => '종료 시간';
+
+  @override
+  String get timePricingNoZones => '일치하는 시간대가 없습니다';
+
+  @override
+  String get timePricingNextDay => '다음 날';
+
+  @override
+  String get timePricingNightHint => '시간대가 시작되는 요일을 선택하세요. 종료 시각은 다음 날입니다.';
+
+  @override
+  String get timePricingWeekdays => '월–금';
+
+  @override
+  String get timePricingWeekend => '토–일';
+
+  @override
+  String get timePricingFactor => '가격 배율';
+
+  @override
+  String get timePricingFactorHint => '일반 가격의 두 배는 2, 반값은 0.5를 입력하세요.';
+
+  @override
+  String get timePricingInvalidFactor => '0 이상의 배율을 입력하세요.';
+
+  @override
+  String get timePricingSelectDay => '요일을 하나 이상 선택하세요.';
+
+  @override
+  String get timePricingEqualTimes => '시작 시각과 종료 시각이 달라야 합니다.';
+
+  @override
+  String timePricingOverlap(String period) {
+    return '$period과(와) 겹칩니다. 시간이나 요일을 조정하세요.';
+  }
+
+  @override
+  String get timePricingPreview => '비용 미리보기';
+
+  @override
+  String get timePricingTime => '요청 시각';
+
+  @override
+  String get timePricingRegular => '일반 가격';
+
+  @override
+  String get timePricingMissing => '비용을 미리보려면 모델 가격을 설정하세요.';
+
+  @override
+  String timePricingSample(String input, String output) {
+    return '입력 $input · 출력 $output';
+  }
+
+  @override
+  String get timePricingInvalidTokens =>
+      '토큰 수는 0 이상의 정수여야 하며, 캐시 적중은 입력량을 초과할 수 없습니다.';
+
+  @override
+  String get timePricingSampleHint =>
+      '모델에 표시된 가격으로 미리보기하며, 요청을 보내지 않고 사용량 통계에도 반영되지 않습니다.';
 
   @override
   String get tokenUsagePriceTier => '가격 구간';
@@ -5782,6 +5928,25 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get displaySettingsPageShowThinkingCardsSubtitle =>
       '끄면 채팅에서 사고 과정 카드가 숨겨집니다.';
+
+  @override
+  String get displaySettingsShowThinkingTranslation => '사고 번역 버튼 표시';
+
+  @override
+  String get displaySettingsThinkingTranslationHint =>
+      '각 사고 단계 뒤에 번역 버튼을 표시합니다. 버튼을 탭할 때만 해당 단계가 번역 모델로 전송됩니다.';
+
+  @override
+  String get reasoningTranslationStart => '이 사고 단계 번역';
+
+  @override
+  String get reasoningTranslationCollapse => '번역 숨기기';
+
+  @override
+  String get reasoningTranslationExpand => '번역 보기';
+
+  @override
+  String get reasoningTranslationRetry => '다시 번역';
 
   @override
   String get displaySettingsPageShowToolCardsTitle => '도구 카드 표시';
@@ -9105,7 +9270,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get worldBookEntryKeywordsLabel => '키워드';
 
   @override
-  String get worldBookEntryKeywordsHint => '키워드를 입력한 후 +를 눌러 추가하세요.';
+  String get worldBookEntryKeywordsHint =>
+      '키워드를 쉼표로 구분한 다음 + 또는 Enter를 눌러 추가하세요.';
+
+  @override
+  String get worldBookEntryRegexHint =>
+      '+ 또는 Enter를 눌러 패턴 하나를 추가하세요. 쉼표는 패턴에 그대로 유지됩니다.';
 
   @override
   String get worldBookEntryKeywordInputHint => '키워드 입력';
@@ -18377,6 +18547,80 @@ class AppLocalizationsKo extends AppLocalizations {
       '만들고 싶은 것을 설명하세요. 첫 프롬프트를 보내면 결과와 이후 수정을 위한 주제가 시작됩니다.';
 
   @override
+  String get creationReferenceMedia => '참조';
+
+  @override
+  String get creationAddMedia => '참조 추가';
+
+  @override
+  String get creationReferenceVideo => '참조 영상';
+
+  @override
+  String get creationPickVideo => '영상 선택';
+
+  @override
+  String get creationUseVideo => '참조 영상으로 사용';
+
+  @override
+  String get creationVideoLink => '영상 URL';
+
+  @override
+  String get creationVideoLinkOrAsset => '영상 URL 또는 에셋 ID';
+
+  @override
+  String get creationVideoLinkHint => '현재 공급자에게만 전송됩니다. 재시도하려면 링크를 다시 입력하세요.';
+
+  @override
+  String creationVideoReenter(int index) {
+    return '영상 $index 링크 다시 입력';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return '최대 $count개 영상 · 총 $seconds초';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return 'MP4 또는 MOV, 클립당 $min~$max초, 각 최대 $size MB.';
+  }
+
+  @override
+  String get creationVideoUnsupported => '영상을 제거하거나 해당 영상을 지원하는 모델로 전환하세요.';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return '입력 및 출력 영상은 총 $seconds초까지 가능합니다.';
+  }
+
+  @override
+  String get creationReferenceMediaDrop => '놓아서 참조 추가';
+
+  @override
+  String creationKeptMedia(int count) {
+    return '참조 $count개 유지됨';
+  }
+
+  @override
+  String get creationRecentVideos => '최근 동영상';
+
+  @override
+  String get creationMediaUse => '참조 모드';
+
+  @override
+  String get creationVideoLinkRequired => '이 모델에는 동영상 URL을 사용하세요.';
+
+  @override
+  String get creationVideoLinkMissing => '동영상 링크가 저장되지 않음';
+
+  @override
+  String get creationRecentVideosEmpty => '최근 동영상 없음';
+
+  @override
+  String get creationVideoDifferentProvider =>
+      '동영상 링크를 제거하거나 링크를 추가한 공급자로 다시 전환하세요.';
+
+  @override
   String get creationAddReference => '참조 이미지 추가';
 
   @override
@@ -18418,7 +18662,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creationVideoReferenceLimitHelp =>
-      '0으로 설정하면 이 비디오 모델의 참조 이미지 모드가 숨겨집니다.';
+      '0으로 설정하면 이 동영상 모델의 참조 이미지가 비활성화됩니다.';
 
   @override
   String creationKeptImageCount(int count) {
@@ -20584,4 +20828,77 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get subagentSend => '지시 보내기';
+
+  @override
+  String get chatArchiveTitle => '보관된 대화';
+
+  @override
+  String get chatArchiveAction => '보관';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개의 대화를 보관했습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => '자동 삭제';
+
+  @override
+  String get chatArchiveForever => '영구 보관';
+
+  @override
+  String chatArchivePeriod(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return '이 기기에서는 대화를 보관한 후 $days일이 지나면 영구 삭제합니다. 백업에서 복원된 대화도 포함됩니다. 이미 기간이 지난 대화는 지금 삭제됩니다.';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return '$date에 보관됨';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return '$date에 삭제됨';
+  }
+
+  @override
+  String get chatArchiveRestore => '복원';
+
+  @override
+  String get chatArchiveRestored => '대화를 복원했습니다';
+
+  @override
+  String get chatArchiveDelete => '영구 삭제';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return '“$title” 및 모든 메시지를 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
+  }
+
+  @override
+  String get chatArchiveEmpty => '보관된 대화가 없습니다';
+
+  @override
+  String get chatArchiveFailed => '보관을 업데이트할 수 없습니다. 다시 시도해 주세요.';
+
+  @override
+  String get chatArchiveBusy => '이 대화들을 보관하려면 답변이 완료될 때까지 기다려 주세요.';
+
+  @override
+  String get chatArchiveOpenHint => '이 대화를 열려면 설정 → 보관된 대화에서 복원하세요.';
 }
